@@ -26,10 +26,11 @@ const SITE = {
   ],
   // To use a photo of yourself: put it in the "media" folder and change the file name and caption here
   photo: ["media/at_work.jpg", "The camera from our bread quality prototype"],
+  // [label, main line, second line]
   quickFacts: [
-    ["Studying", "B.E. Electronics & Instrumentation, Ramaiah Institute of Technology"],
-    ["Interested in", "Product and program management, and AI"],
-    ["Based in", "Bengaluru, India"]
+    ["Studying", "Bachelor of Engineering (B.E.) in Electronics and Instrumentation Engineering", "M.S. Ramaiah Institute of Technology"],
+    ["Interested in", "Product Management, Program Management and Artificial Intelligence", ""],
+    ["Based in", "Bengaluru, Karnataka, India", ""]
   ],
   email: "samaythakur999@gmail.com",
   location: "Bengaluru, India",
