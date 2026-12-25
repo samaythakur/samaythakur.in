@@ -14,6 +14,9 @@
     list: ["Point", "Point"]
     table: [["Heading", "Heading"], ["Cell", "Cell"]]
     bars: [["Label", 124], ["Label", 80]]      (barUnit: "hours")
+    flow: [["Step", "What happens"], ["Step", "What happens"]]
+    files: [["Name", "What is in it", "https://link"]]
+  "brief" is the short review box at the top of the project page.
 */
 const GH = "https://github.com/samaythakur/";
 const SITE = {
@@ -50,18 +53,28 @@ const SITE = {
       type: "AI and data",
       featured: true,
       summary: "A Windows app that finds mold on bread from a photo, shows what it looked at, and asks a person when it isn’t sure.",
-      result: "Caught 343 of 352 moldy slices it had never seen",
+      result: "1 mistake in 98 photos it had not trained on",
       // Drag-to-compare picture at the top of the page: before, after, caption
       compare: ["media/hero_photo.jpg", "media/hero_heatmap.jpg", "Drag to see what SmartQC looked at. Red marks what the model relied on most."],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
       links: [["Source code", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Project report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"]],
-      facts: [["97.4%", "of moldy slices caught, in 352 new photos"], ["99.2%", "validation accuracy, 1 error in 129 images"], ["0.9997", "ROC-AUC on the validation set"]],
+      facts: [["99.0%", "correct on 98 photos it had not trained on"], ["0", "fresh slices wrongly rejected, out of 40"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
+      brief: [
+        ["Problem", "Small food producers check quality by eye. Inspection machines cost too much, and cloud AI sends their photos off-site."],
+        ["What I did", "Took it from problem definition to a trained model, a working Windows app and a written report."],
+        ["Outcome", "97 of 98 photos it had not trained on classified correctly. Unsure results go to a person."],
+        ["Main limit", "Trained and tested on bread only, and not yet run on a Snapdragon NPU."]
+      ],
       sections: [
-        { title: "Problem", text: ["Small food producers check quality by eye, which is slow and depends on attention. Industrial inspection hardware costs too much for them. Cloud AI adds delay, a cost for every scan, and production photos leaving the site.", "The goal was an inspection tool that runs entirely on a laptop the business might already own."] },
-        { title: "Approach", list: ["Fine-tuned MobileNetV2 on 649 labeled photos, 359 fresh and 290 moldy, split 80/20 for training and validation.", "Exported the model to ONNX and compiled it for Snapdragon X Elite with Qualcomm AI Hub.", "Built a PyQt5 desktop app with webcam and photo inspection, whole-folder inspection with CSV export, and a local history with a defect-rate trend."] },
-        { title: "Product decisions", table: [["What I saw", "What I built"], ["The model got a few unclear photos wrong", "An adjustable confidence threshold. Anything below it is marked uncertain and goes to a person."], ["Operators won’t trust a bare yes or no", "A Grad-CAM heatmap that shows which part of the image drove the result."], ["Real inspection isn’t one photo at a time", "Batch mode with a results table and export."]] },
-        { title: "Results on 352 new photos of moldy bread", bars: [["Caught as defective", 343], ["Sent to a person as uncertain", 6], ["Missed, marked good", 3]], barUnit: "photos", text: ["Every photo in this set shows moldy bread, so it measures how much mold the app catches. False alarms on fresh bread were measured separately: none among the 50 fresh validation images."] },
-        { title: "Limits and next steps", list: ["The model compiled for the Snapdragon NPU, but the app has only been run on a CPU so far.", "It knows only bread, and only good or defective. Next would be other products and specific defect types.", "The test sets are small compared with a real production line."] }
+        {title: "Problem", text: ["Checking food by eye is slow and depends on attention. Industrial inspection hardware is out of reach for small producers. Cloud AI adds delay, a cost for every scan, and production photos leaving the site.", "The goal was a tool that runs fully on a laptop the business might already own."]},
+        {title: "What success looked like", list: ["Tell good bread from moldy bread reliably.", "Work with no internet connection.", "Show why it made each decision.", "Handle a whole folder of photos, not just one."]},
+        {title: "How it works", flow: [["Capture", "Webcam frame or uploaded photo"], ["Prepare", "Resize to 224 × 224 and normalize"], ["Classify", "MobileNetV2 model through ONNX Runtime"], ["Check confidence", "Below 70% is marked uncertain"], ["Show and log", "Result, heatmap and saved history"]]},
+        {title: "How I built it", list: ["Data: 649 labeled photos, 297 fresh and 352 moldy, split 80/20 with a fixed random seed.", "Training: fine-tuned an ImageNet-trained MobileNetV2 for 12 epochs with Adam, using small flips, rotations and color changes. Kept the best epoch.", "Export: converted the model to ONNX and compiled it for Snapdragon X Elite with Qualcomm AI Hub.", "App: built the PyQt5 desktop app with live inspection, batch mode, CSV export, and history stored in SQLite."]},
+        {title: "Decisions and trade-offs", table: [["Decision", "Why"], ["MobileNetV2 instead of a larger model", "Small and fast enough for a laptop, and it needs less training data"], ["An uncertain result instead of a forced answer", "A wrong “good” is the costly mistake, so doubtful photos go to a person"], ["A heatmap for each result", "An operator can see what the model looked at before trusting it"], ["Everything stored locally", "No cost per scan, and photos never leave the site"]]},
+        {title: "Results", table: [["Test", "Result"], ["Original validation split, 129 photos", "128 correct, 99.2%"], ["Same split without copies, 98 photos", "97 correct, 99.0%"], ["Moldy slices in that set, 58 photos", "54 caught, 3 sent to a person, 1 missed"], ["Fresh slices in that set, 40 photos", "None wrongly rejected"]], text: ["Some photos appeared more than once in the dataset, so 31 validation photos had a copy or near copy in the training set. The 98-photo result leaves those out.", "An earlier batch run marked 343 of 352 moldy photos as defective. Most of those photos were also used for training, so I don’t count it as an independent test."]},
+        {title: "Limits", list: ["The validation photos were also used to pick the best epoch, so a fresh test set is still needed.", "The model compiled for the Snapdragon NPU, but every result here is from a laptop CPU.", "It knows only bread, and only good or defective."]},
+        {title: "What I would do next", list: ["Remove duplicate photos before splitting, then collect a separate test set from a real kitchen or bakery.", "Run it on Snapdragon hardware and measure speed.", "Try it with a few food producers before adding more products."]},
+        {title: "Check the work", files: [["Project report", "Method, results and limits", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["train.py", "Data split, model and training settings", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/train.py"], ["eval_metrics.py", "Reproduces the 129-photo validation result", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/eval_metrics.py"], ["smartqc_main.py", "The desktop app", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py"], ["Batch results", "Result and confidence for all 352 photos", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_batch_results.csv"]]}
       ],
       media: [
         ["media/defective_result.jpg", "The app marks a moldy slice as defective and logs each inspection"],
@@ -82,13 +95,24 @@ const SITE = {
       result: "9 workstreams, 138 tasks and 604 estimated hours",
       info: [["Made for", "CynLr engineering program management assignment"], ["When", "October 2026"], ["Tools", "Asana, Microsoft Excel"]],
       links: [["Files on GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/Report.pdf"]],
-      facts: [["138", "tasks: 41 activities and 97 subtasks"], ["604", "person-hours estimated"], ["21", "KPIs, leading and lagging"]],
+      facts: [["138", "tasks: 41 activities and 97 subtasks"], ["604", "person-hours estimated"], ["21", "KPIs: 13 leading and 8 lagging"]],
+      brief: [
+        ["Problem", "A robot had to track moving objects, then grasp them. Many teams and outside vendors had to work in the right order."],
+        ["What I did", "Turned the brief into a full program plan: work breakdown, dependencies, effort, risks, KPIs and review gates."],
+        ["Outcome", "A plan of nine workstreams and 604 estimated hours, documented in Asana, Excel and a report."],
+        ["Main limit", "It is a planning exercise. The robot was not built, and no dates or owners are assigned yet."]
+      ],
       sections: [
-        { title: "Problem", text: ["The brief was to show a robot tracking moving objects, then grasping them. That needs robotics, vision, software, mechanical, electronics, procurement and outside vendors to work in the right order.", "My job was the program plan, not the robot. I planned how the work would be organized, measured and delivered."] },
-        { title: "Approach", list: ["Split the work into two technical phases, with a review gate before the second one starts: go, no-go or revise.", "Built the full work breakdown in Asana across nine workstreams.", "Mapped dependencies inside the project, such as calibration before tracking, and outside it, such as imported parts and FANUC support.", "Estimated effort for 31 sub-activities and matched each to the skill it needs."] },
-        { title: "Estimated effort by workstream", bars: [["Phase 2: track and grasp", 192], ["Phase 1: track moving objects", 124], ["Hardware and integration", 80], ["Testing and validation", 64], ["External dependencies", 52], ["Program management", 40], ["Final review", 36], ["Risks and decisions", 16]], barUnit: "hours", text: ["Phase 2 carries almost a third of the effort, and it can’t start until Phase 1 passes review. That makes the gate the most important date in the plan."] },
-        { title: "How progress would be tracked", table: [["Area", "Example KPIs"], ["External dependencies", "Open blockers, average time to resolve one"], ["Development", "Milestones completed, integration defects resolved"], ["Infrastructure", "Robot, camera, conveyor and gripper readiness"], ["Testing", "Tracking, grasping and end-to-end success rates"], ["Delivery", "Milestones met, critical issues left at handover"]] },
-        { title: "Limits", list: ["Hours are planning estimates. The plan has not been run against real work.", "Tasks still need named owners and dates once a team is assigned."] }
+        {title: "Problem", text: ["The brief was a proof of concept for a robot that tracks moving objects and then grasps them. It needs robotics, vision, software, mechanical, electronics, procurement and outside vendors.", "My job was the program plan, not the robot: how the work would be organized, measured and delivered."]},
+        {title: "How I approached it", flow: [["Split into phases", "Track first, then track and grasp"], ["Break down the work", "9 workstreams, 138 tasks"], ["Map dependencies", "Inside the project and outside it"], ["Estimate effort", "31 sub-activities, matched to skills"], ["Set risks and KPIs", "What could slip, and how we would know"], ["Add review gates", "Go, no-go or revise"]]},
+        {title: "Program structure", table: [["Workstream", "Purpose"], ["Phase 1: track moving objects", "Show tracking with a robot, camera and conveyor"], ["Phase 2: track and grasp", "Add grasping, a gripper and a moving robot base"], ["Hardware and integration", "Bring the robot, conveyor and camera together safely"], ["Testing and validation", "Define test cases, run them and record performance"], ["External dependencies", "Vendors, imported parts and robot support"], ["Risks and decisions", "Record risks, constraints and decisions"], ["Program management", "Milestones, blockers and coordination"], ["Resource and effort planning", "Skills and hours for each activity"], ["Final review", "Results, findings and handover"]]},
+        {title: "Estimated effort by workstream", bars: [["Phase 2: track and grasp", 192], ["Phase 1: track moving objects", 124], ["Hardware and integration", 80], ["Testing and validation", 64], ["External dependencies", 52], ["Program management", 40], ["Final review", 36], ["Risks and decisions", 16]], barUnit: "hours", text: ["Phase 2 carries almost a third of the effort, so the plan puts a review before it. Money and time go into grasping only after tracking is shown to work."]},
+        {title: "Dependencies that set the order", list: ["Camera setup comes before calibration, and calibration before tracking development.", "Tracking works before it is connected to the robot.", "The Phase 1 review comes before Phase 2 work.", "Hardware integration comes before end-to-end testing.", "Outside the team: manufacturing partners, imported parts, robot software libraries and FANUC support."]},
+        {title: "Main risks", list: ["Imported parts and outside manufacturing take longer than planned.", "Robot software libraries don’t support what the project needs.", "Simulation tools are limited, so some problems appear only on real hardware.", "Tracking or grasping is not reliable enough in experiments."], text: ["The plan handles these with readiness checks, dependency tracking, escalation in reviews, and phase gates."]},
+        {title: "How progress would be measured", table: [["Area", "Example KPIs"], ["External dependencies", "Open blockers, average time to resolve one"], ["Research and development", "Milestones completed, integration defects resolved"], ["Infrastructure", "Robot, camera, conveyor and gripper readiness"], ["Testing", "Tracking, grasping and end-to-end success rates"], ["Delivery", "Milestones met, critical issues left at handover"]]},
+        {title: "Limits", list: ["Hours are planning estimates and have not been tested against real work.", "Tasks don’t have owners or dates yet.", "KPIs don’t have number targets yet."]},
+        {title: "What I would do next", list: ["Agree owners and dates with each team lead, then find the critical path.", "Set a pass mark for the Phase 1 review, such as a tracking success rate.", "Order parts with long delivery times early, instead of after Phase 1."]},
+        {title: "Check the work", files: [["Report", "The full plan in 12 pages", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Asana export", "All tasks and subtasks", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "Hours by activity, and all 21 KPIs", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
       ],
       media: [
         ["media/cynlr-epm-poc.jpg", "Asana dashboard for all 138 tasks"],
@@ -108,13 +132,23 @@ const SITE = {
       links: [["Full proposal", GH + "Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes on GitHub", GH + "Product-Space-Interview-Growth-Strategy"]],
       facts: [["3", "bets, chosen because each can be tested in weeks"], ["5", "experiments with a ship or kill rule"], ["90", "days, from baseline to scale"]],
       steps: ["Watch", "Practise", "Track"],
+      brief: [
+        ["Problem", "Learners watch an interview once and don’t come back."],
+        ["What I did", "Wrote a growth strategy: causes, target users, three bets, metrics, experiments and a 90-day plan."],
+        ["Outcome", "A 7-page proposal with five experiments, each with a clear rule to ship or stop."],
+        ["Main limit", "I had no access to the product or its data, so targets are hypotheses."]
+      ],
       sections: [
-        { title: "Problem", text: ["Interview content is free everywhere, so more videos won’t bring learners back. My view was that people return for progress and for access to practitioners."], table: [["Likely cause", "Answer in the plan"], ["Watching is passive", "A practice question after every interview"], ["No reason to return this week", "A weekly series in a fixed slot"], ["Is this advice trustworthy?", "Verified guests, a standard format and ratings"], ["Nothing fits my goal", "A shelf of interviews for the learner’s target role"]] },
-        { title: "The three bets", list: ["Interview-to-practice loop: answer the question the guest was asked, then compare answers.", "Role-based discovery first, then a weekly release.", "A credibility system, so trust is built into the product instead of claimed."] },
-        { title: "North Star metric", text: ["Weekly Returning Interview Learners: people who watch at least 60% of an interview or try a linked practice question, and who also engaged in an earlier week.", "I avoided raw views because autoplay and clips can inflate them. The 60% mark is a starting guess to be tuned with real data."] },
-        { title: "Experiments", table: [["Test", "Ship if"], ["Practice prompt after an interview", "20% start practising and 7-day return improves"], ["Role-based shelf", "Interview opens within 7 days rise 20%"], ["Verified badge and summary card", "Completion rises 10% or trust score rises 0.3"], ["Weekly release with reminder", "Week-4 retention improves 5 points over control"], ["Clip styles", "Keep the style with the best click-through"]] },
-        { title: "What I chose not to do", list: ["AI-generated interviews, because they risk trust before it is earned.", "Heavy gamification, before the core loop is proven.", "A paywall on everything, because it would hurt discovery."] },
-        { title: "Limits", text: ["I worked without access to the product or its data. Causes and targets are hypotheses, and the first 30 days of the plan exist to test them."] }
+        {title: "Problem", text: ["Interview content is free everywhere, so more videos won’t bring learners back. My view was that people return for progress and for access to practitioners."], table: [["Likely cause", "Answer in the plan"], ["Watching is passive", "A practice question after every interview"], ["No reason to return this week", "A weekly series in a fixed slot"], ["Is this advice trustworthy?", "Verified guests, a standard format and ratings"], ["Nothing fits my goal", "A shelf of interviews for the learner’s target role"]]},
+        {title: "Who it is for", table: [["Group", "Why"], ["Final-year students, first priority", "They have a deadline and want to know what interviewers look for"], ["Career switchers, first priority", "They need a believable path into product management"], ["Early-career product managers, second priority", "Good for long-term use, but less urgent"]]},
+        {title: "The three bets", list: ["Interview-to-practice loop: answer the question the guest was asked, then compare answers.", "Role-based discovery first, then a weekly release.", "A credibility system, so trust is built into the product instead of claimed."]},
+        {title: "The learner’s path", flow: [["Discover", "A shelf for the target role"], ["Watch", "A structured interview"], ["Practise", "Answer the same question"], ["Compare", "See the practitioner’s answer"], ["Track", "Progress and the next interview"], ["Ask", "Suggest a question for the next guest"]]},
+        {title: "How success is measured", text: ["North Star metric: Weekly Returning Interview Learners. These are people who watch at least 60% of an interview or try a linked practice question, and who also engaged in an earlier week.", "I avoided raw views because autoplay and clips can inflate them. Completion rate, content quality and production cost must not get worse while this grows."]},
+        {title: "Experiments", table: [["Test", "Ship if"], ["Practice prompt after an interview", "20% start practising and 7-day return improves"], ["Role-based shelf", "Interview opens within 7 days rise 20%"], ["Verified badge and summary card", "Completion rises 10% or trust score rises 0.3"], ["Weekly release with reminder", "Week-4 retention improves 5 points over control"], ["Clip styles", "Keep the style with the best click-through"]]},
+        {title: "The 90-day plan", flow: [["Days 1–30", "Measure the baseline, talk to 8–10 users, start three tests"], ["Days 31–60", "Start the weekly series, guest kits and clips"], ["Days 61–90", "Scale what worked and review the cost"]]},
+        {title: "What I chose not to do", list: ["AI-generated interviews, because they risk trust before it is earned.", "Heavy gamification, before the core loop is proven.", "A paywall on everything, because it would hurt discovery."]},
+        {title: "Limits", list: ["Causes and targets are hypotheses. The first 30 days exist to test them.", "Interview users may return more because they were already motivated, so a control group is needed.", "Free interviews could reduce paid course sales, so the plan tracks that too."]},
+        {title: "Check the work", files: [["Full proposal", "7 pages, with the complete reasoning", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes", "Short explanation of each section", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy"]]}
       ],
       media: [["media/product_space_summary.jpg", "Page 1: thesis, bets and likely causes"], ["media/product_space_loop.jpg", "Page 3: channels and the learner loop"], ["media/product_space_experiments.jpg", "Page 6: priorities and experiments"]]
     },
@@ -127,12 +161,22 @@ const SITE = {
       result: "1.62% average error, but only 52% of directions right",
       info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit-learn, yfinance"]],
       links: [["Source code", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"]],
-      facts: [["1.62%", "average price error (MAPE)"], ["0.91", "R² on the test period"], ["52%", "of up or down moves called right"]],
+      facts: [["1.62%", "average price error (MAPE)"], ["52%", "of up or down moves called right"], ["274", "trading days in the test period"]],
+      brief: [
+        ["Problem", "Can a neural network use past prices to say something useful about tomorrow’s NIFTY 50 close?"],
+        ["What we did", "Collected six years of data, analyzed it, trained an LSTM and tested it on the most recent period."],
+        ["Outcome", "1.62% average price error, but only 52% of up or down moves called right."],
+        ["Main limit", "It was not compared with a simple guess, so it should not be used for trading."]
+      ],
       sections: [
-        { title: "Problem", text: ["Can a neural network learn enough from past prices to say something useful about tomorrow’s NIFTY 50 close?"] },
-        { title: "Approach", list: ["Collected and cleaned 2019–2024 price data with yfinance.", "Explored it with moving averages, RSI, MACD, Bollinger Bands, correlation and sector returns.", "Trained a two-layer LSTM on 60-day windows of closing prices.", "Tested on the most recent 20% of the data, kept in time order."] },
-        { title: "What the results mean", text: ["The predicted line follows the real one closely, so the price error looks small. But the model called the direction right only 52% of the time, close to a coin toss.", "Tomorrow’s price is usually near today’s, so a low error alone proves little. That is why I report both numbers."] },
-        { title: "Limits and next steps", list: ["The indicators were used for analysis only. The model sees just closing prices.", "It should be compared with the simplest guess: tomorrow equals today.", "It is a learning project, not a trading tool."] }
+        {title: "Problem", text: ["Prices move every day, and a chart can make almost any model look good. The question was whether an LSTM can learn something useful from past prices, and how to judge that fairly."]},
+        {title: "How it works", flow: [["Collect", "1,477 trading days, 2019 to 2024"], ["Clean and add indicators", "1,428 days left"], ["Explore", "Trends, correlation and sectors"], ["Make windows", "60 days in, next day out"], ["Train", "Oldest 80% of the data"], ["Test", "Most recent 20%"]]},
+        {title: "How we built it", list: ["Data: daily NIFTY 50 prices from Yahoo Finance.", "Analysis: moving averages, RSI, MACD, Bollinger Bands, correlation and sector returns.", "Model: two LSTM layers (128 and 64 units) with dropout, then two dense layers.", "Training: up to 50 epochs, stopping early when validation stopped improving.", "Testing: 1,094 windows for training and 274 later ones for testing, never shuffled."]},
+        {title: "Decisions and trade-offs", table: [["Decision", "Why"], ["Split by date instead of at random", "A random split would let the model see the future"], ["Closing price as the only input", "Keeps the first model simple, but leaves the indicators unused"], ["Report direction as well as price error", "Direction shows whether the model is useful, not just close"]]},
+        {title: "Results", table: [["Measure", "Test period"], ["Average percentage error (MAPE)", "1.62%"], ["Average error", "383 points"], ["RMSE", "458 points"], ["R²", "0.91"], ["Direction called right", "52%"]], text: ["The predicted line follows the real one closely, so the error looks small. But tomorrow’s price is usually near today’s, and 52% on direction is close to a coin toss."]},
+        {title: "Limits", list: ["There is no comparison with the simplest guess, that tomorrow equals today.", "Prices were scaled using the full period before splitting, which gives the model a small hint about the future.", "One index and one test period are not enough to generalize."]},
+        {title: "What I would do next", list: ["Add the simple baseline first. If the model can’t beat it, stop there.", "Scale using training data only.", "Feed in the indicators and test on several time periods."]},
+        {title: "Check the work", files: [["Notebook", "All code and outputs, start to finish", "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Demonstration.ipynb"], ["Report", "Written course report", "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf"]]}
       ],
       media: [["media/result.jpg", "Actual and predicted price, with training loss"], ["media/image2.jpg", "Moving averages, Bollinger Bands and sector returns"], ["media/image1.jpg", "Feature correlation and daily returns"]]
     },
@@ -146,11 +190,21 @@ const SITE = {
       info: [["Made for", "Course project, sixth semester"], ["When", "2025–26"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
       links: [["Files on GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
       facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
+      brief: [
+        ["Problem", "Power plant machines must start in a strict order. Starting them by hand invites mistakes."],
+        ["What we did", "Wrote a ladder logic program that starts nine machines in sequence and stops them together."],
+        ["Outcome", "19 rungs of logic, with a 5-second wait between machines, documented in a report."],
+        ["Main limit", "It moves on after a set time, without checking sensors."]
+      ],
       sections: [
-        { title: "Problem", text: ["Power plant machines have to start in a strict order. A burner that lights before there is airflow is dangerous. Doing this by hand invites mistakes, so the order belongs in the control program."] },
-        { title: "How it works", list: ["Pressing Start latches a control relay, so the system stays on after the button is released.", "The induced draft fan starts first, to get air moving through the furnace.", "A 5-second on-delay timer then releases each next machine, and only if the one before it is on.", "Pressing Stop drops the relay, which switches off every output and resets the sequence."] },
-        { title: "Startup order", table: [["Stage", "Machines"], ["Air", "Induced draft fan, forced draft fan"], ["Heat", "Burner, boiler heater"], ["Power", "Steam valve, generator"], ["Cooling and fuel", "Cooling pump, conveyor, ash pump"]] },
-        { title: "Limits and next steps", list: ["Stages advance on time alone. A real plant would also check sensors for pressure, flow and temperature.", "Next steps would be an operator screen, remote monitoring and fault handling."] }
+        {title: "Problem", text: ["Power plant machines have to start in a strict order. A burner that lights before there is airflow is dangerous. Doing this by hand invites mistakes, so the order belongs in the control program."]},
+        {title: "Startup sequence", flow: [["Induced draft fan", "Gets air moving"], ["Forced draft fan", "Feeds air to the furnace"], ["Burner", "Lights the fuel"], ["Boiler heater", "Makes steam"], ["Steam valve", "Lets steam through"], ["Generator", "Produces power"], ["Cooling pump", "Cools the steam"], ["Conveyor", "Keeps fuel coming"], ["Ash pump", "Clears the waste"]]},
+        {title: "How the logic works", list: ["Pressing Start latches a control relay, so the system stays on after the button is released.", "Each machine starts a 5-second on-delay timer. When it finishes, the next machine starts.", "A machine can start only if the one before it is on.", "Pressing Stop drops the relay, which switches off every output and resets the sequence."]},
+        {title: "Decisions and trade-offs", table: [["Decision", "Why"], ["One relay controls everything", "A single Stop shuts down every machine at once"], ["Fixed 5-second waits", "Easy to test and explain, but they don’t prove a machine is ready"], ["One timer for each stage", "Each wait can be changed without touching the others"]]},
+        {title: "Results", text: ["The program covers all nine machines with 8 timers and 19 rungs. A full startup takes about 40 seconds. The report includes every rung and the input and output map."]},
+        {title: "Limits", list: ["Stages advance on time alone. A real plant would also check pressure, flow and temperature.", "There is no fault handling if a machine fails to start.", "It is a course project and was not connected to a real plant."]},
+        {title: "What I would do next", list: ["Replace waits with sensor checks at the burner and boiler first, where a mistake is most dangerous.", "Add an operator screen, alarms and a controlled shutdown order."]},
+        {title: "Check the work", files: [["Report", "Every rung, timer and address", "https://github.com/samaythakur/Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"], ["Repository", "Report and walkthrough video", "https://github.com/samaythakur/Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"]]}
       ],
       media: [["media/plc_sequence.png", "Startup sequence"], ["media/plc_ladder_1.png", "Ladder logic, rungs 0 to 7"], ["media/plc_ladder_2.png", "Ladder logic, rungs 8 to 18"], ["media/plc_demo.mp4", "Walkthrough of the program, 3 min 35 s", "media/plc_demo_poster.jpg"]]
     },
@@ -163,12 +217,22 @@ const SITE = {
       result: "Working prototype with light, buzzer and web alerts",
       info: [["Made for", "Mini project, B.E. EIE"], ["When", "June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
       links: [["Source code", GH + "AI-Based-Bread-Quality-Indicator-System"]],
-      facts: [["2", "signals combined: gas and image"], ["3", "alerts: LED, buzzer and dashboard"], ["Local", "runs over Wi-Fi with no cloud service"]],
+      facts: [["2", "signals combined: gas and image"], ["5 s", "between image checks"], ["3", "alerts: LED, buzzer and dashboard"]],
+      brief: [
+        ["Problem", "A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it."],
+        ["What we did", "Combined both on low-cost hardware, with an image model running on a laptop."],
+        ["Outcome", "A working prototype that raises a light, a buzzer and a web alert."],
+        ["Main limit", "We did not measure how often the whole system is right."]
+      ],
       sections: [
-        { title: "Problem", text: ["A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it. Using both covers more cases than either one alone."] },
-        { title: "How it works", list: ["The MQ-135 sensor tracks gases released as bread spoils, including ammonia, CO₂ and VOCs.", "The ESP32-CAM takes a photo, and a MobileNetV2 model running on a laptop labels it fresh or moldy.", "Both readings are combined into one decision.", "If the bread is spoiled, a red LED and buzzer switch on and the Flask dashboard updates over Wi-Fi."] },
-        { title: "Results", text: ["The prototype ran in real time. Gas readings rose clearly as samples went from fresh to moldy, and the image model told the two apart.", "SmartQC, built later, covers the image side with full measurements."] },
-        { title: "Limits", list: ["The gas threshold is fixed and would need calibration for other rooms and breads.", "Image results depend on lighting and camera position."] }
+        {title: "Problem", text: ["A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it. Using both covers more cases than either one alone."]},
+        {title: "How it works", flow: [["Sense", "The MQ-135 checks for spoilage gases"], ["Capture", "The ESP32-CAM takes a photo every 5 seconds"], ["Classify", "A laptop labels it fresh or moldy"], ["Decide", "Either signal is enough to mark it spoiled"], ["Alert", "Red LED, buzzer and dashboard"]]},
+        {title: "How we built it", list: ["Hardware: ESP32-CAM, MQ-135 gas sensor, green and red LEDs, a buzzer and a breadboard power module.", "Image model: MobileNetV2 with frozen layers and a small new classifier, trained on 128 × 128 photos.", "Server: a Flask app on a laptop receives each photo over Wi-Fi and returns the result.", "Dashboard: a web page shows the live camera, both signals and the final decision."]},
+        {title: "Decisions and trade-offs", table: [["Decision", "Why"], ["Spoiled if either signal says so", "Missing spoiled food is worse than a false alarm"], ["Run the image model on a laptop", "The ESP32-CAM is too small for this model"], ["Keep the gas check on the board", "It still works if the laptop can’t be reached"]]},
+        {title: "Results", text: ["The prototype ran in real time and raised alerts on spoiled samples. The demo videos show the camera, the web page and the alerts working together."]},
+        {title: "Limits", list: ["Overall accuracy was not measured, only shown in demos.", "The gas sensor gives a yes or no signal, so it can’t show how spoiled the bread is.", "Image results depend on lighting and camera position."]},
+        {title: "What I would do next", list: ["Test the full system on a fixed set of fresh and spoiled samples, and count false alarms.", "Use the sensor’s analog reading and calibrate it for the room."], text: ["The image side was taken further in SmartQC, with measured results."]},
+        {title: "Check the work", files: [["Report", "Design, wiring and code", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Report%20%26%20PPT/Report.pdf"], ["Image model and server", "Training code and Flask server", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Software%20Implementation/Bread%20CNN%20Code.py"], ["Repository", "Dataset, hardware photos and demo videos", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System"]]}
       ],
       media: [["media/bread-quality-indicator.jpg", "The full setup on the test board"], ["media/bread_camera.jpg", "ESP32-CAM module"], ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"], ["media/demo.mp4", "Dashboard demo, 10 s", "media/demo_poster.jpg"]]
     },
@@ -181,11 +245,22 @@ const SITE = {
       result: "Pump switches on and off with no one watching",
       info: [["Made for", "CPS & IoT internship, MSRIT"], ["When", "August 2024"], ["Team", "4 students"], ["Tools", "Arduino Uno, ESP8266, ultrasonic sensor, C/C++"]],
       links: [["Files on GitHub", GH + "Automatic-Water-Level-Control-System"], ["Report", GH + "Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"]],
-      facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["2", "failures prevented: overflow and dry running"]],
+      facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["Automatic", "pump switching, with no one watching"]],
+      brief: [
+        ["Problem", "Tanks overflow when someone forgets to switch off the pump."],
+        ["What we did", "Built a controller that measures the water level and switches the pump by itself."],
+        ["Outcome", "A bench prototype tested at different water levels and edge cases."],
+        ["Main limit", "It was tested on a bench, not on a real tank."]
+      ],
       sections: [
-        { title: "Problem", text: ["Tanks overflow when someone forgets the pump, and pumps get damaged when they run dry. Both come from relying on a person to watch the level."] },
-        { title: "How it works", list: ["An ultrasonic sensor sends a pulse and times its echo to find the water level.", "Below the lower threshold, the pump turns on.", "At the upper threshold, the pump turns off.", "The control logic is written in C++ on an Arduino Uno."] },
-        { title: "Results", text: ["The bench prototype was tested at different water levels and at edge cases, to check both the readings and the pump switching."] }
+        {title: "Problem", text: ["Tanks overflow when someone forgets the pump, and running a pump dry can damage it. Both come from relying on a person to watch the level."]},
+        {title: "How it works", flow: [["Measure", "The sensor sends a sound pulse and times the echo"], ["Calculate", "The Arduino turns that time into a water level"], ["Compare", "The level is checked against two thresholds"], ["Switch", "The pump turns on or off"], ["Repeat", "The level is checked continuously"]]},
+        {title: "How we built it", list: ["Hardware: Arduino Uno, ultrasonic sensor, a small pump and a breadboard circuit.", "Logic: threshold rules written in C++.", "The circuit was simulated first, then wired on the bench."]},
+        {title: "Decisions and trade-offs", table: [["Decision", "Why"], ["Ultrasonic sensor instead of a float switch", "It never touches the water, so it won’t corrode"], ["Two thresholds instead of one", "Stops the pump from switching on and off around a single level"]]},
+        {title: "Results", text: ["The prototype was tested at different water levels and at edge cases, to check both the readings and the pump switching."]},
+        {title: "Limits", list: ["Test readings were not recorded, so accuracy can’t be stated.", "There is no separate sensor on the supply side to detect a dry source."]},
+        {title: "What I would do next", list: ["Log readings against a ruler to measure accuracy.", "Add a backup float switch and a supply-side sensor.", "Send an alert when the pump runs but the level doesn’t rise."]},
+        {title: "Check the work", files: [["Report", "Components, working principle and safety", "https://github.com/samaythakur/Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"], ["Repository", "Hardware photos, code screenshots and demo video", "https://github.com/samaythakur/Automatic-Water-Level-Control-System"]]}
       ],
       media: [["media/water-level-control.jpg", "Arduino, sensor and pump on the bench"], ["media/water_simulation.jpg", "Circuit simulation before the build"]]
     },
@@ -199,10 +274,17 @@ const SITE = {
       info: [["Made for", "Practice project"], ["Tools", "Python, Tkinter"]],
       links: [["Source code", GH + "Tic-Tac-Toe"]],
       facts: [["2", "players, taking turns"], ["8", "winning lines checked after every move"], ["Auto", "reset after a win or draw"]],
+      brief: [
+        ["Goal", "Learn how desktop interfaces respond to clicks."],
+        ["What I did", "Built a two-player game with win and draw detection in Python."],
+        ["Outcome", "A working game in one short file."],
+        ["Main limit", "It has no computer opponent."]
+      ],
       sections: [
-        { title: "Goal", text: ["To learn how desktop interfaces respond to clicks, and how to keep a game’s state separate from what is on screen."] },
-        { title: "How it works", list: ["The board is a 3×3 grid of buttons, backed by a 3×3 list that holds the moves.", "A click on a filled square is ignored.", "After each move, the game checks rows, columns and both diagonals for a win, then checks for a draw."] },
-        { title: "Next steps", list: ["A computer opponent and score tracking."] }
+        {title: "Goal", text: ["To learn how desktop interfaces respond to clicks, and how to keep a game’s state separate from what is on screen."]},
+        {title: "How it works", flow: [["Click", "A player picks a square"], ["Validate", "Filled squares are ignored"], ["Update", "The move is saved and drawn"], ["Check", "Rows, columns, diagonals, then a draw"], ["Continue", "Switch player, or show the result and reset"]]},
+        {title: "Limits and next steps", list: ["Add a computer opponent and score tracking.", "Add automatic tests for the win and draw checks."]},
+        {title: "Check the work", files: [["Source code", "The full game in one file", "https://github.com/samaythakur/Tic-Tac-Toe/blob/main/Software%20Implementation/Tic%20Tac%20Toe.py"]]}
       ],
       media: [["media/tic_tac_toe.png", "The game in progress"]]
     }
