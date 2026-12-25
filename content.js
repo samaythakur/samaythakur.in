@@ -25,7 +25,7 @@ const SITE = {
   resume: "https://drive.google.com/file/d/1CQnJ8iC1TqzUYJR4Q5R9A9c20UGOqPTE/view",
   linkedin: "https://linkedin.com/in/samaythakur",
   github: "https://github.com/samaythakur",
-  heroCaption: "Drag to compare a slice of bread with SmartQC’s view of it. Red marks what the model relied on most.",
+  heroCaption: "Drag to see what SmartQC looked at. The lit areas are what the model relied on most.",
   heroProject: "smartqc",
 
   about: [
