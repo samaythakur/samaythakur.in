@@ -23,7 +23,7 @@ const GH = "https://github.com/samaythakur/";
 const SITE = {
   name: "Samay Thakur",
   // The opening of the homepage, in your own voice
-  hello: "Hi, I’m Samay.",
+  hello: "Hi, I’m Samay Thakur.",
   intro: [
     "I’m a final-year engineering student in Bengaluru. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
     "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation."
