@@ -79,8 +79,8 @@ const SITE = {
       featured: true,
       summary: "An open-ended robotics brief, tracking and grasping moving objects, turned into a program plan teams could start from.",
       result: "9 workstreams, 138 tasks and 604 estimated hours",
-      info: [["Made for", "CynLr engineering program management assignment"], ["When", "August – September 2026"], ["Tools", "Asana, Microsoft Excel"]],
-      links: [["Files on GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Report.pdf"]],
+      info: [["Made for", "CynLr engineering program management assignment"], ["When", "October 2026"], ["Tools", "Asana, Microsoft Excel"]],
+      links: [["Files on GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/Report.pdf"]],
       facts: [["138", "tasks: 41 activities and 97 subtasks"], ["604", "person-hours estimated"], ["21", "KPIs, leading and lagging"]],
       sections: [
         { title: "Problem", text: ["The brief was to show a robot tracking moving objects, then grasping them. That needs robotics, vision, software, mechanical, electronics, procurement and outside vendors to work in the right order.", "My job was the program plan, not the robot. I planned how the work would be organized, measured and delivered."] },
