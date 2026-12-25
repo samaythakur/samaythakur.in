@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samay Thakur portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Three featured case studies and three more projects each open as their own page with problem, approach, results and limits, followed by education, skills linked to projects, certificates and contact. White pages with a draggable bread photo and AI heatmap, lavender and orange.">
-<meta name="description" content="Samay Thakur, Electronics & Instrumentation Engineering student in Bengaluru. Case studies in AI, product and program management, and hardware.">
+<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Eight projects shown as picture cards each open as their own page with problem, approach, results and limits, followed by education, skills linked to projects, certificates and contact. White pages with a draggable bread photo and AI heatmap, lavender and orange.">
+<meta name="description" content="Samay Thakur, Electronics & Instrumentation Engineering student in Bengaluru. Case studies in AI, product and program management, and automation.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23b9b4ff'/><circle cx='16' cy='16' r='8' fill='%23ff5b24'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
@@ -69,21 +69,17 @@ button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(
 
 <style>
 .block{padding-block:clamp(44px,6vw,80px)}.block>h2{margin-bottom:28px}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}#rest{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,60px);row-gap:clamp(40px,4vw,52px)}
 .card{display:flex;flex-direction:column;position:relative}.card a::after{content:"";position:absolute;inset:0}
 .pic{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#fff}.pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .steps{list-style:none;height:100%;background:#b9b4ff;color:#17143a;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
 .steps li{padding:12px;font-weight:600;font-size:19px;font-stretch:84%;border-left:1.5px solid #17143a;display:flex;align-items:end;height:100%}
 .steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:var(--hot)}
-.card h3{margin-top:18px}.card h3 a,.more h3 a{text-decoration-color:transparent}.card:hover h3 a,.more li:hover h3 a{text-decoration-color:var(--hot)}
+.card h3{margin-top:18px}.card h3 a{text-decoration-color:transparent}.card:hover .pic{border-color:var(--hot)}.card:hover h3 a{text-decoration-color:var(--hot)}
 .card .soft{font-size:15px}.card .sum{margin-block:10px 14px}.card b{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;line-height:1.4}
-.more{list-style:none;margin-top:clamp(36px,5vw,60px);border-bottom:1px solid var(--line)}
-.more li{position:relative;border-top:1px solid var(--line);padding-block:20px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:6px 32px;align-items:start}
-.more a::after{content:"";position:absolute;inset:0}.more b{font-weight:600;line-height:1.45}.more .soft{font-size:15px}
-@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr);gap:40px}.more li{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:601px) and (max-width:900px){.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:28px;align-content:start}.card .pic{grid-row:1/6}.card h3{margin-top:0}}
+@media(max-width:900px){#rest{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feat,#rest{grid-template-columns:minmax(0,1fr);gap:40px}}
 </style>
-<section class="wrap block" id="projects"><h2>Projects</h2><div class="feat" id="feat"></div><ul class="more" id="rest"></ul></section>
+<section class="wrap block" id="projects"><h2>Projects</h2><div class="feat" id="feat"></div><div class="feat" id="rest"></div></section>
 
 <style>
 .tint{background:var(--pale)}
@@ -158,8 +154,9 @@ const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 
 // Homepage
 $('herolink').href='#'+S.heroProject;
-$('feat').innerHTML=P.filter(p=>p.featured).map(p=>{const m=pics(p)[0];return `<article class="card"><div class="pic">${m?`<img src="${e(m[0])}" alt="">`:p.steps?steps(p):''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`}).join('');
-$('rest').innerHTML=P.filter(p=>!p.featured).map(p=>`<li><div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span></div><p>${e(p.summary)}</p><b>${e(p.result)}</b></li>`).join('');
+const card=p=>{const m=pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
+$('feat').innerHTML=P.filter(p=>p.featured).map(card).join('');
+$('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
 const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><b>${e(t[1])}</b>${e(t[2])}${t[3]?`<br>${e(t[3])}`:''}</div></li>`).join('');
 $('edu').innerHTML=rec(S.education);$('exp').innerHTML=rec(S.experience);$('act').innerHTML=rec(S.activities);
@@ -174,17 +171,17 @@ const sec=(s,i)=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<se
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table><thead><tr>${s.table[0].map(c=>`<th scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody>${s.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null;
-const page=p=>{open=p;const im=pics(p),n=P[(P.indexOf(p)+1)%P.length],g=p.media.length>1;
+const page=p=>{open=p;const im=pics(p),top=p.steps?null:im[0],n=P[(P.indexOf(p)+1)%P.length],g=p.media.some(m=>m!==top);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}"><img src="${e(m[0])}" alt="${e(m[1])}"></button>`;
  const gt=p.media.some(isVid)?'Images and video':'Images';
  const titles=[...p.sections.map(s=>s.title),...(g?[gt]:[])];
  $('case').innerHTML=`<p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="soft">${e(p.subtitle)}</p><p class="lead">${e(p.summary)}</p><div class="row">${p.links.map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
  <dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>
- ${im[0]?`<figure class="cover">${shot(im[0])}<figcaption>${e(im[0][1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
+ ${top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="body"><ul class="toc" aria-label="On this page">${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul>
- <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==im[0]).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
+ <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
  <nav class="next" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`};
 
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];
