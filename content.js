@@ -18,19 +18,27 @@
 const GH = "https://github.com/samaythakur/";
 const SITE = {
   name: "Samay Thakur",
-  headline: "Samay Thakur builds AI tools and plans the programs behind them.",
-  intro: "I’m a final-year Electronics & Instrumentation Engineering student at M.S. Ramaiah Institute of Technology. My projects cover machine learning, product and program planning, and industrial automation.",
+  // The opening of the homepage, in your own voice
+  hello: "Hi, I’m Samay.",
+  intro: [
+    "I’m a final-year engineering student in Bengaluru. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
+    "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation with my classmates."
+  ],
+  // To use a photo of yourself: put it in the "media" folder and change the file name and caption here
+  photo: ["media/at_work.jpg", "The camera from our bread quality prototype"],
+  quickFacts: [
+    ["Studying", "B.E. Electronics & Instrumentation, Ramaiah Institute of Technology"],
+    ["Interested in", "Product and program management, and AI"],
+    ["Based in", "Bengaluru, India"]
+  ],
   email: "samaythakur999@gmail.com",
   location: "Bengaluru, India",
   resume: "https://drive.google.com/file/d/1CQnJ8iC1TqzUYJR4Q5R9A9c20UGOqPTE/view",
   linkedin: "https://linkedin.com/in/samaythakur",
   github: "https://github.com/samaythakur",
-  heroCaption: "Drag to see what SmartQC looked at. Red marks what the model relied on most.",
-  heroProject: "smartqc",
-
   about: [
-    "I’m interested in the space where technology, people and ideas come together.",
-    "Engineering taught me to approach problems with curiosity, logic and structure. My interest in products pushes me to think about user experience, how systems scale, and the decisions behind tools that work."
+    "Engineering taught me to approach problems with curiosity, logic and structure.",
+    "Working on products made me think more about the people who will use what I make."
   ],
 
   projects: [
@@ -42,6 +50,8 @@ const SITE = {
       featured: true,
       summary: "A Windows app that finds mold on bread from a photo, shows what it looked at, and asks a person when it isn’t sure.",
       result: "Caught 343 of 352 moldy slices it had never seen",
+      // Drag-to-compare picture at the top of the page: before, after, caption
+      compare: ["media/hero_photo.jpg", "media/hero_heatmap.jpg", "Drag to see what SmartQC looked at. Red marks what the model relied on most."],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
       links: [["Source code", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Project report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"]],
       facts: [["97.4%", "of moldy slices caught, in 352 new photos"], ["99.2%", "validation accuracy, 1 error in 129 images"], ["0.9997", "ROC-AUC on the validation set"]],
