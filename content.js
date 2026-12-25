@@ -5,7 +5,7 @@
   ADD A PROJECT:   copy one whole { ... } block inside "projects", paste it, change the words.
                    Give it a new "id" (small letters and dashes only). Its page is made for you.
   REORDER:         move a block up or down.
-  FEATURE IT:      featured: true  gives it a large card on the homepage.
+  FEATURE IT:      featured: true  gives it a large card at the top. Two looks best.
   HIDE IT:         add  hidden: true,
   ADD AN IMAGE:    put the file in the "media" folder, then add ["media/file.jpg", "Caption"] to "media".
 
@@ -19,7 +19,7 @@ const GH = "https://github.com/samaythakur/";
 const SITE = {
   name: "Samay Thakur",
   headline: "Samay Thakur builds AI tools and plans the programs behind them.",
-  intro: "I’m a final-year Electronics & Instrumentation Engineering student at M.S. Ramaiah Institute of Technology. My projects cover machine learning, product and program planning, and hardware.",
+  intro: "I’m a final-year Electronics & Instrumentation Engineering student at M.S. Ramaiah Institute of Technology. My projects cover machine learning, product and program planning, and industrial automation.",
   email: "samaythakur999@gmail.com",
   location: "Bengaluru, India",
   resume: "https://drive.google.com/file/d/1CQnJ8iC1TqzUYJR4Q5R9A9c20UGOqPTE/view",
@@ -91,7 +91,6 @@ const SITE = {
       title: "Product Space growth strategy",
       subtitle: "Product strategy proposal",
       type: "Product and program",
-      featured: true,
       summary: "A plan to turn interviews people watch once into something they come back to practise every week.",
       result: "3 bets, 5 experiments and a 90-day plan",
       info: [["Made for", "Product Space, as a candidate proposal"], ["When", "October 2026"], ["Methods", "Jobs-to-be-Done, RICE, North Star metric, A/B test design"]],
@@ -106,7 +105,7 @@ const SITE = {
         { title: "What I chose not to do", list: ["AI-generated interviews, because they risk trust before it is earned.", "Heavy gamification, before the core loop is proven.", "A paywall on everything, because it would hurt discovery."] },
         { title: "Limits", text: ["I worked without access to the product or its data. Causes and targets are hypotheses, and the first 30 days of the plan exist to test them."] }
       ],
-      media: []
+      media: [["media/product_space_summary.jpg", "Page 1: thesis, bets and likely causes"], ["media/product_space_loop.jpg", "Page 3: channels and the learner loop"], ["media/product_space_experiments.jpg", "Page 6: priorities and experiments"]]
     },
     {
       id: "nifty-50-prediction",
@@ -125,6 +124,24 @@ const SITE = {
         { title: "Limits and next steps", list: ["The indicators were used for analysis only. The model sees just closing prices.", "It should be compared with the simplest guess: tomorrow equals today.", "It is a learning project, not a trading tool."] }
       ],
       media: [["media/result.jpg", "Actual and predicted price, with training loss"], ["media/image2.jpg", "Moving averages, Bollinger Bands and sector returns"], ["media/image1.jpg", "Feature correlation and daily returns"]]
+    },
+    {
+      id: "thermal-power-plant-plc",
+      title: "Thermal power plant automation",
+      subtitle: "Sequential control in PLC ladder logic",
+      type: "Automation",
+      summary: "A PLC program that starts nine power plant machines in a safe order from one button, and stops them all with another.",
+      result: "9 machines started in sequence, 5 seconds apart",
+      info: [["Made for", "Course project, sixth semester"], ["When", "2025–26"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
+      links: [["Files on GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
+      facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
+      sections: [
+        { title: "Problem", text: ["Power plant machines have to start in a strict order. A burner that lights before there is airflow is dangerous. Doing this by hand invites mistakes, so the order belongs in the control program."] },
+        { title: "How it works", list: ["Pressing Start latches a control relay, so the system stays on after the button is released.", "The induced draft fan starts first, to get air moving through the furnace.", "A 5-second on-delay timer then releases each next machine, and only if the one before it is on.", "Pressing Stop drops the relay, which switches off every output and resets the sequence."] },
+        { title: "Startup order", table: [["Stage", "Machines"], ["Air", "Induced draft fan, forced draft fan"], ["Heat", "Burner, boiler heater"], ["Power", "Steam valve, generator"], ["Cooling and fuel", "Cooling pump, conveyor, ash pump"]] },
+        { title: "Limits and next steps", list: ["Stages advance on time alone. A real plant would also check sensors for pressure, flow and temperature.", "Next steps would be an operator screen, remote monitoring and fault handling."] }
+      ],
+      media: [["media/plc_sequence.png", "Startup sequence"], ["media/plc_ladder_1.png", "Ladder logic, rungs 0 to 7"], ["media/plc_ladder_2.png", "Ladder logic, rungs 8 to 18"], ["media/plc_demo.mp4", "Walkthrough of the program, 3 min 35 s", "media/plc_demo_poster.jpg"]]
     },
     {
       id: "bread-quality-indicator",
@@ -160,6 +177,23 @@ const SITE = {
         { title: "Results", text: ["The bench prototype was tested at different water levels and at edge cases, to check both the readings and the pump switching."] }
       ],
       media: [["media/water-level-control.jpg", "Arduino, sensor and pump on the bench"], ["media/water_simulation.jpg", "Circuit simulation before the build"]]
+    },
+    {
+      id: "tic-tac-toe",
+      title: "Tic-Tac-Toe",
+      subtitle: "A small desktop game in Python",
+      type: "Software",
+      summary: "A two-player game with a clickable board that spots wins and draws, then resets for the next round.",
+      result: "Playable game built with Python and Tkinter",
+      info: [["Made for", "Practice project"], ["Tools", "Python, Tkinter"]],
+      links: [["Source code", GH + "Tic-Tac-Toe"]],
+      facts: [["2", "players, taking turns"], ["8", "winning lines checked after every move"], ["Auto", "reset after a win or draw"]],
+      sections: [
+        { title: "Goal", text: ["To learn how desktop interfaces respond to clicks, and how to keep a game’s state separate from what is on screen."] },
+        { title: "How it works", list: ["The board is a 3×3 grid of buttons, backed by a 3×3 list that holds the moves.", "A click on a filled square is ignored.", "After each move, the game checks rows, columns and both diagonals for a win, then checks for a draw."] },
+        { title: "Next steps", list: ["A computer opponent and score tracking."] }
+      ],
+      media: [["media/tic_tac_toe.png", "The game in progress"]]
     }
   ],
 
@@ -187,7 +221,7 @@ const SITE = {
     ["Product", "User segments, North Star metrics, RICE prioritization, experiment design", ["product-space-growth", "smartqc"]],
     ["Machine learning", "Python, PyTorch, TensorFlow/Keras, computer vision, transfer learning, model evaluation, ONNX", ["smartqc", "nifty-50-prediction", "bread-quality-indicator"]],
     ["Data analysis", "Pandas, NumPy, scikit-learn, exploratory analysis, time-series forecasting", ["nifty-50-prediction"]],
-    ["Embedded systems", "C/C++, Arduino, ESP32, ESP8266, sensors", ["bread-quality-indicator", "water-level-control"]]
+    ["Automation and embedded", "PLC ladder logic, Studio 5000, C/C++, Arduino, ESP32, ESP8266, sensors", ["thermal-power-plant-plc", "bread-quality-indicator", "water-level-control"]]
   ],
   alsoFamiliar: "SQL, Tableau, Power BI, PowerPoint, Git and GitHub, NLP, large language models, generative and agentic AI, prompt engineering",
   coursework: "Data structures and algorithms, object-oriented programming, databases, operating systems, computer networks"
