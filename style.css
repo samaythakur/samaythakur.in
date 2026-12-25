@@ -152,5 +152,6 @@ body{padding-top:56px}html{scroll-padding-top:72px}html.still{overflow:hidden}h1
 #peek{border-radius:28px 28px 0 0}#peek .in{text-align:center}#peek .facts{display:none}#peek .in h2{font-size:28px}
 #feat .card h3,.case .head h1,#peek .in h2{font-stretch:84%;letter-spacing:-.02em}#feat .card h3{font-size:32px}
 .case .head .btn{padding-inline:14px;min-width:200px;max-width:100%}.case .head .btn:last-child{font-size:16px}
-.open .wrap{align-content:flex-start;padding-top:6px}html{scroll-padding-top:40px}#case{--x:0}.sec{scroll-margin-top:32px}
+.open .wrap{align-content:flex-start;padding-top:6px}html{scroll-padding-top:40px}.sec{scroll-margin-top:32px}
+.case .head h1{font-size:clamp(30px,9.4vw,42px)}
 }
