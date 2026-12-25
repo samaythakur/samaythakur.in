@@ -32,7 +32,7 @@ const sec=(s,i)=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<se
  ${(s.text||[]).map(t=>`<p>${e(t)}</p>`).join('')}
  ${s.flow?`<ol class="flow">${s.flow.map(f=>`<li><b>${e(f[0])}</b><span>${e(f[1])}</span></li>`).join('')}</ol>`:''}${s.qa?`<div class="qa">${s.qa.map(q=>`<details><summary>${e(q[0])}</summary><p>${e(q[1])}</p></details>`).join('')}</div>`:''}${s.files?`<ul class="files">${s.files.map(f=>`<li><a href="${e(f[2])}">${e(f[0])}</a><span>${e(f[1])}</span></li>`).join('')}</ul>`:''}
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
- ${s.table?`<table><thead><tr>${s.table[0].map(c=>`<th scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody>${s.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
+ ${s.table?`<table role="table"><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null;
 const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],g=p.media.some(m=>m!==top);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}"><img src="${e(m[0])}" alt="${e(m[1])}"></button>`;
@@ -44,7 +44,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  ${p.brief?`<dl class="brief">${p.brief.map(b=>`<div><dt>${e(b[0])}</dt><dd>${e(b[1])}</dd></div>`).join('')}</dl>`:''}
  ${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
- <div class="body"><ul class="toc" aria-label="On this page">${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul>
+ <div class="body"><details class="jump"><summary>Jump to a section</summary><ul>${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul></details><ul class="toc" aria-label="On this page">${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul>
  <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
  <nav class="next" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`};
 
@@ -68,7 +68,7 @@ $('homepage').addEventListener('click',v=>{
  v.preventDefault();const m=pics(p)[0],g=p.links[0];
  $('peek').innerHTML=`<div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="${e(m[1])}">`:''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
- <div class="row"><a class="btn main" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
+ <div class="row acts"><a class="btn main" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
  outside();$('peek').showModal();$('peek').scrollTop=0});
 $('peek').onclick=v=>{if(v.target===$('peek')||v.target.closest('[data-shut]'))$('peek').close()};
 const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)mark(x.target.id)}),{rootMargin:'-30% 0px -60%'});
@@ -79,9 +79,13 @@ let cur=[],at=0;
 const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt=$('cap').textContent=cur[at][1];$('prev').hidden=$('next').hidden=cur.length<2};
 $('case').onclick=v=>{const s=v.target.closest('.shot'),t=v.target.closest('[data-s]');
  if(s){cur=pics(open);show(+s.dataset.i);$('box').showModal()}
- if(t)$('sec'+t.dataset.s).scrollIntoView()};
+ if(t){const j=t.closest('.jump');if(j)j.open=false;$('sec'+t.dataset.s).scrollIntoView()}};
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
 $('box').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};
+
+// Swipe between pictures on a phone (one finger only, so pinch to zoom still works)
+let sx=null;$('box').addEventListener('touchstart',v=>{sx=v.touches.length===1?v.touches[0].clientX:null},{passive:true});
+$('box').addEventListener('touchend',v=>{if(sx===null||cur.length<2||(window.visualViewport&&visualViewport.scale>1.05))return;const d=v.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
 
 $('case').addEventListener('input',v=>{const l=v.target.closest('.lens');if(l)l.style.setProperty('--x',v.target.value+'%')});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.email);$('copy').textContent='Email copied'}catch{$('copy').textContent='Select the address above to copy it'}setTimeout(()=>$('copy').textContent='Copy email',2500)};
