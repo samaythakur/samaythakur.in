@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samay Thakur portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Eight projects shown as picture cards each open as their own page with problem, approach, results and limits, followed by education, skills linked to projects, certificates and contact. Black and white pages with a draggable bread photo that shows where an AI model looked.">
+<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Eight projects shown as picture cards each open as their own page with problem, approach, results and limits, followed by education, skills linked to projects, certificates and contact. White and light gray pages with black text, full-color project pictures, blue links, and a draggable bread photo with an AI heatmap.">
 <meta name="description" content="Samay Thakur, Electronics & Instrumentation Engineering student in Bengaluru. Case studies in AI, product and program management, and automation.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32'/><circle cx='16' cy='16' r='8' fill='%23fff'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d1d1f'/><circle cx='16' cy='16' r='8' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#595959,#b0b0b0);--field:light-dark(#c4c4c4,#5c5c5c);--pale:light-dark(#f4f4f4,#141414);--line:light-dark(#dedede,#333)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#626267,#a1a1a6);--field:light-dark(#c7c7cc,#48484a);--pale:light-dark(#f5f5f7,#161617);--line:light-dark(#dcdce0,#333336);--blue:light-dark(#0066cc,#4ba3ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -19,14 +19,14 @@ h1,h2,h3{font-stretch:84%;font-weight:600;line-height:1.1;letter-spacing:-.012em
 h1{font-size:clamp(34px,4vw,54px);line-height:1.05}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:clamp(22px,2vw,27px)}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}img,video{display:block;max-width:100%}
 .wrap{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
-button,.btn{font:inherit;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;min-height:44px;padding:8px 18px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.main:hover{background:var(--bg);color:var(--ink)}
+button,.btn{font:inherit;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;min-height:44px;padding:8px 18px;border-radius:22px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.main{background:#0066cc;border-color:#0066cc;color:#fff}.btn.main:hover{background:#0055ab;border-color:#0055ab;color:#fff}
 button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}h1:focus{outline:0}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.soft{color:var(--soft)}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--bg);padding:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pic img,.shot img,video:not(.on){filter:grayscale(1)}@media(hover:hover){.card:hover .pic img,.shot:hover img{filter:none}}
+figcaption a,.rec a,.next a,.crumb a{color:var(--blue);text-decoration:none}figcaption a:hover,.rec a:hover,.next a:hover,.crumb a:hover{text-decoration:underline}:focus-visible{outline-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -49,7 +49,7 @@ button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,64px)}
 .hero .say{display:grid;gap:22px}.hero .say>p{font-size:19px;max-width:52ch}
-.lens{position:relative;aspect-ratio:1;overflow:hidden;--x:46%;background:#fff;border:1px solid var(--line)}
+.lens{position:relative;aspect-ratio:1;overflow:hidden;--x:46%;background:#fff;border:1px solid var(--line);border-radius:18px}
 .lens img{position:absolute;inset:0;width:100%;height:100%}
 .lens .heat{clip-path:inset(0 0 0 var(--x))}
 .lens i{position:absolute;inset-block:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #000}
@@ -63,22 +63,22 @@ button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(
   <div class="say"><h1 data-t="headline"></h1><p data-t="intro"></p>
   <div class="row"><a class="btn main" href="#projects">See projects</a><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a></div></div>
   <figure><div class="lens" id="lens">
-    <img src="media/hero_photo_bw.jpg" alt="A slice of bread with patches of mold"><img class="heat" src="media/hero_focus.jpg" alt="The same slice in shadow, lit most brightly over the largest patch of mold">
+    <img src="media/hero_photo.jpg" alt="A slice of bread with patches of mold"><img class="heat" src="media/hero_heatmap.jpg" alt="The same slice with a heatmap, hottest over the largest patch of mold">
     <i></i><input id="wipe" type="range" min="4" max="96" value="46" aria-label="Compare the photo with the model’s view"></div>
     <figcaption><span data-t="heroCaption"></span> <a id="herolink">Read the case study</a></figcaption></figure>
 </section>
 
 <style>
 .block{padding-block:clamp(44px,6vw,80px)}.block>h2{margin-bottom:28px}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}#rest{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,60px);row-gap:clamp(40px,4vw,52px)}
-.card{display:flex;flex-direction:column;position:relative}.card a::after{content:"";position:absolute;inset:0}
-.pic{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#fff}.pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.steps{list-style:none;height:100%;background:#ececec;color:#000;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
-.steps li{padding:12px;font-weight:600;font-size:19px;font-stretch:84%;border-left:1.5px solid #000;display:flex;align-items:end;height:100%}
-.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:#000;color:#fff}
-.card h3{margin-top:18px}.card h3 a{text-decoration-color:transparent}.card:hover .pic{border-color:var(--ink)}.card:hover h3 a{text-decoration-color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#rest{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.card{display:flex;flex-direction:column;position:relative;background:var(--pale);border-radius:18px;overflow:hidden;padding-bottom:24px}.card>:not(.pic){margin-inline:clamp(18px,2vw,28px)}.card:focus-within{outline:3px solid var(--blue);outline-offset:3px}.card a:focus-visible{outline:0}.card a::after{content:"";position:absolute;inset:0}
+.pic{aspect-ratio:16/10;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}.pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.steps{list-style:none;height:100%;background:#e3e3e8;color:#1d1d1f;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
+.steps li{padding:12px;font-weight:600;font-size:19px;font-stretch:84%;border-left:1.5px solid #1d1d1f;display:flex;align-items:end;height:100%}
+.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:#0066cc;color:#fff;border-color:#0066cc}
+.card h3{margin-top:24px}.card h3 a{text-decoration:none}.card:hover h3 a{color:var(--blue)}
 .card .soft{font-size:15px}.card .sum{margin-block:10px 14px}.card b{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;line-height:1.4}
-@media(max-width:900px){#rest{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feat,#rest{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:900px){#rest{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feat,#rest{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap block" id="projects"><h2>Projects</h2><div class="feat" id="feat"></div><div class="feat" id="rest"></div></section>
 
@@ -105,16 +105,16 @@ button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(
 <style>
 .crumb{padding-block:20px 0}.case .head{padding-block:20px 32px;display:grid;gap:14px}.case .head .lead{font-size:20px;line-height:1.5;max-width:60ch}
 .sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px 32px;padding-block:22px;border-block:1px solid var(--line)}.sheet dt{font-size:15px;color:var(--soft)}.sheet dd{line-height:1.45}
-.cover{margin-top:36px}.cover .shot{aspect-ratio:auto;max-height:560px}.cover .shot img{max-height:560px;object-fit:contain}.cover .steps{height:300px}
+.cover{margin-top:36px}.cover .shot{aspect-ratio:auto;max-height:560px}.cover .shot img{max-height:560px;object-fit:contain}.cover .steps{height:300px;border-radius:12px;overflow:hidden}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:32px}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dd{font-size:clamp(23px,3.4vw,44px);font-weight:600;font-stretch:84%;line-height:1.15}.facts dt{font-size:16px;line-height:1.4;color:var(--soft);max-width:26ch}
 .body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:40px clamp(24px,5vw,72px);border-top:1px solid var(--line);padding-block:40px}
 .toc{position:sticky;top:100px;align-self:start;list-style:none;font-size:16px}.toc button{border:0;font-weight:400;text-align:left;padding:6px 0;min-height:40px;border-radius:0}.toc button:hover{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:2px;text-underline-offset:5px}
 .sec{display:grid;gap:16px;scroll-margin-top:8px}.sec+.sec{margin-top:48px}.sec p,.sec ul{max-width:68ch}.sec ul{padding-left:1.1em}.sec li+li{margin-top:8px}.sec li::marker{color:var(--ink)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);width:50%}th{font-weight:600;border-color:var(--ink)}
-.bars{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr) max-content;gap:10px 16px;align-items:center}.bars i{display:block;height:22px;background:var(--field);min-width:2px}.bars i.top1{background:var(--ink)}.bars span{line-height:1.3}.bars b{font-variant-numeric:tabular-nums}
-.shot{padding:0;border:1px solid var(--line);border-radius:0;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fff;justify-content:center}.shot:hover{background:#fff;border-color:var(--ink)}.shot img{width:100%;height:100%;object-fit:contain}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}.pics figcaption,.cover figcaption{font-size:15px;color:var(--soft);margin-top:8px}.pics video{width:100%;aspect-ratio:16/10;background:#000}
+.bars{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr) max-content;gap:10px 16px;align-items:center}.bars i{display:block;height:22px;background:var(--field);min-width:2px}.bars i.top1{background:var(--blue)}.bars span{line-height:1.3}.bars b{font-variant-numeric:tabular-nums}
+.shot{padding:0;border:1px solid var(--line);border-radius:12px;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fff;justify-content:center}.shot:hover{background:#fff;border-color:var(--ink)}.shot img{width:100%;height:100%;object-fit:contain}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}.pics figcaption,.cover figcaption{font-size:15px;color:var(--soft);margin-top:8px}.pics video{border-radius:12px;width:100%;aspect-ratio:16/10;background:#000}
 .next{border-top:1px solid var(--line);padding-block:28px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
 @media(max-width:560px){.facts dt{font-size:15px}.bars{grid-template-columns:minmax(0,1fr) max-content;gap:2px 12px}.bars span{grid-column:1/-1;margin-top:8px}}
@@ -124,7 +124,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 <style>
 .end{background:#000;color:#fff;border-top:1px solid var(--line)}.end :focus-visible,dialog :focus-visible{outline-color:#fff}.end .wrap{padding-block:clamp(44px,6vw,76px) 28px}
 .end .mail{display:inline-block;font-size:clamp(22px,3.6vw,42px);font-weight:600;font-stretch:84%;line-height:1.2;margin-block:12px 24px;overflow-wrap:anywhere}
-.end .btn:hover,.end button:hover{background:#fff;border-color:#fff;color:#000}.end small{display:block;margin-top:44px;font-size:15px;color:#bdbdbd}
+.end .btn:not(.main):hover{background:#fff;border-color:#fff;color:#000}.end small{display:block;margin-top:44px;font-size:15px;color:#bdbdbd}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#000;color:#fff}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain;padding:16px}
 dialog .row{padding:12px 16px;justify-content:space-between}dialog button:hover{background:#fff;color:#000}
@@ -132,7 +132,7 @@ dialog .row{padding:12px 16px;justify-content:space-between}dialog button:hover{
 </style>
 <footer class="end" id="contact"><div class="wrap">
   <h2>Contact</h2><a class="mail" id="mail"></a>
-  <div class="row"><button id="copy">Copy email</button><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a><a class="btn" data-h="resume">Resume</a></div>
+  <div class="row"><button id="copy" class="btn main">Copy email</button><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a><a class="btn" data-h="resume">Resume</a></div>
   <small id="foot"></small>
 </div></footer>
 <dialog id="box" aria-label="Image viewer"><img id="big" alt=""><div class="row"><span id="cap"></span><span class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></span></div></dialog>
@@ -182,7 +182,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps?null:im[0],n=P[(P.indexOf(p)+
  ${top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="body"><ul class="toc" aria-label="On this page">${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul>
- <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><p class="soft">Select an image to see it larger and in color.</p><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
+ <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
  <nav class="next" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`};
 
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];
@@ -204,7 +204,6 @@ const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt
 $('case').onclick=v=>{const s=v.target.closest('.shot'),t=v.target.closest('[data-s]');
  if(s){cur=pics(open);show(+s.dataset.i);$('box').showModal()}
  if(t)$('sec'+t.dataset.s).scrollIntoView()};
-$('case').addEventListener('play',v=>v.target.classList.add('on'),true);
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
 $('box').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};
 
