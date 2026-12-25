@@ -2,179 +2,193 @@
   THIS IS THE ONLY FILE YOU NEED TO EDIT.
   Change the words between the quotes, save, and the site updates.
 
-  Add a project:   copy one { ... } block inside "projects", paste it, change the words.
-  Reorder:         move a block up or down. The page follows this order.
-  Hide a project:  add   hidden: true,   inside its block.
-  Add an image:    put the file in the "media" folder, then add a line to that project's "media" list.
-  Project "type":  must be one of the names in "filters".
+  ADD A PROJECT:   copy one whole { ... } block inside "projects", paste it, change the words.
+                   Give it a new "id" (small letters and dashes only). Its page is made for you.
+  REORDER:         move a block up or down.
+  FEATURE IT:      featured: true  gives it a large card on the homepage.
+  HIDE IT:         add  hidden: true,
+  ADD AN IMAGE:    put the file in the "media" folder, then add ["media/file.jpg", "Caption"] to "media".
+
+  A project's "sections" can use any of these:
+    text: ["Paragraph", "Paragraph"]
+    list: ["Point", "Point"]
+    table: [["Heading", "Heading"], ["Cell", "Cell"]]
+    bars: [["Label", 124], ["Label", 80]]      (barUnit: "hours")
 */
+const GH = "https://github.com/samaythakur/";
 const SITE = {
   name: "Samay Thakur",
-  headline: "Samay Thakur is an engineering student who builds AI tools and plans the programs behind them.",
-  intro: "Final-year Electronics & Instrumentation Engineering at M.S. Ramaiah Institute of Technology, Bengaluru.",
+  headline: "Samay Thakur builds AI tools and plans the programs behind them.",
+  intro: "I’m a final-year Electronics & Instrumentation Engineering student at M.S. Ramaiah Institute of Technology. My projects cover machine learning, product and program planning, and hardware.",
   email: "samaythakur999@gmail.com",
   location: "Bengaluru, India",
   resume: "https://drive.google.com/file/d/1CQnJ8iC1TqzUYJR4Q5R9A9c20UGOqPTE/view",
   linkedin: "https://linkedin.com/in/samaythakur",
   github: "https://github.com/samaythakur",
+  heroCaption: "Drag to compare a slice of bread with SmartQC’s view of it. Red marks what the model relied on most.",
+  heroProject: "smartqc",
 
-  heroCaption: "Drag to see where SmartQC looked before it called this slice defective, 99.9% sure.",
-
-  about: "I’m interested in the space where technology, people and ideas come together. Engineering taught me to approach problems with curiosity, logic and structure. My interest in products pushes me to think about user experience, how systems scale, and the decisions behind tools that work.",
-
-  filters: ["AI and data", "Product and program", "Hardware"],
+  about: [
+    "I’m interested in the space where technology, people and ideas come together.",
+    "Engineering taught me to approach problems with curiosity, logic and structure. My interest in products pushes me to think about user experience, how systems scale, and the decisions behind tools that work."
+  ],
 
   projects: [
     {
+      id: "smartqc",
       title: "SmartQC",
+      subtitle: "On-device visual quality inspection",
       type: "AI and data",
-      summary: "A desktop app that spots mold on bread from a photo, shows why it decided, and asks a person when it isn’t sure.",
-      context: "Built for the Qualcomm Snapdragon AI Lab Challenge",
-      facts: [
-        ["97.4%", "correct on 352 real-world images"],
-        ["99.2%", "validation accuracy"],
-        ["0.9997", "ROC-AUC"]
+      featured: true,
+      summary: "A Windows app that finds mold on bread from a photo, shows what it looked at, and asks a person when it isn’t sure.",
+      result: "Caught 343 of 352 moldy slices it had never seen",
+      info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
+      links: [["Source code", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Project report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"]],
+      facts: [["97.4%", "of moldy slices caught, in 352 new photos"], ["99.2%", "validation accuracy, 1 error in 129 images"], ["0.9997", "ROC-AUC on the validation set"]],
+      sections: [
+        { title: "Problem", text: ["Small food producers check quality by eye, which is slow and depends on attention. Industrial inspection hardware costs too much for them. Cloud AI adds delay, a cost for every scan, and production photos leaving the site.", "The goal was an inspection tool that runs entirely on a laptop the business might already own."] },
+        { title: "Approach", list: ["Fine-tuned MobileNetV2 on 649 labeled photos, 359 fresh and 290 moldy, split 80/20 for training and validation.", "Exported the model to ONNX and compiled it for Snapdragon X Elite with Qualcomm AI Hub.", "Built a PyQt5 desktop app with webcam and photo inspection, whole-folder inspection with CSV export, and a local history with a defect-rate trend."] },
+        { title: "Product decisions", table: [["What I saw", "What I built"], ["The model got a few unclear photos wrong", "An adjustable confidence threshold. Anything below it is marked uncertain and goes to a person."], ["Operators won’t trust a bare yes or no", "A Grad-CAM heatmap that shows which part of the image drove the result."], ["Real inspection isn’t one photo at a time", "Batch mode with a results table and export."]] },
+        { title: "Results on 352 new photos of moldy bread", bars: [["Caught as defective", 343], ["Sent to a person as uncertain", 6], ["Missed, marked good", 3]], barUnit: "photos", text: ["Every photo in this set shows moldy bread, so it measures how much mold the app catches. False alarms on fresh bread were measured separately: none among the 50 fresh validation images."] },
+        { title: "Limits and next steps", list: ["The model compiled for the Snapdragon NPU, but the app has only been run on a CPU so far.", "It knows only bread, and only good or defective. Next would be other products and specific defect types.", "The test sets are small compared with a real production line."] }
       ],
-      details: [
-        "Defined the problem, target users, success criteria and evaluation approach, and owned it from scoping through implementation and evaluation.",
-        "Built a PyQt5 desktop app with image classification, Grad-CAM heatmaps, batch inspection with CSV export, and an SQLite inspection history with trend tracking.",
-        "Fine-tuned MobileNetV2 and optimized it for on-device Snapdragon NPU deployment through Qualcomm AI Hub.",
-        "Added a confidence threshold that flags uncertain predictions for manual review, keeping a human in the loop."
-      ],
-      tools: "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, Scikit-learn, SQLite",
-      code: "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection",
       media: [
-        ["media/defective_result.jpg", "The app flags a moldy slice as defective"],
-        ["media/gradcam_result.png", "Grad-CAM heatmap beside the inspected photo"],
-        ["media/confusion_matrix_clean.jpg", "Confusion matrix: 1 miss in 129 validation images"],
-        ["media/roc_curve_clean.jpg", "ROC curve"],
+        ["media/defective_result.jpg", "The app marks a moldy slice as defective and logs each inspection"],
+        ["media/gradcam_result.png", "Heatmap beside the inspected photo"],
+        ["media/confusion_matrix_clean.jpg", "Confusion matrix on 129 validation images"],
+        ["media/roc_curve_clean.jpg", "ROC curve on the validation set"],
+        ["media/smartqc_training.jpg", "Training log over 12 epochs"],
         ["media/SmartQC_Demo.mp4", "Project demo, 2 min 48 s", "media/SmartQC_Demo_poster.jpg"]
       ]
     },
     {
+      id: "cynlr-program-plan",
       title: "CynLr robotics program plan",
+      subtitle: "Engineering program management case study",
       type: "Product and program",
-      summary: "An open-ended robotics brief, tracking and grasping moving objects, turned into a plan a team could start on.",
-      facts: [
-        ["9", "workstreams, 41 activities and 97 subtasks"],
-        ["604", "person-hours estimated"],
-        ["21", "KPIs, leading and lagging"]
+      featured: true,
+      summary: "An open-ended robotics brief, tracking and grasping moving objects, turned into a program plan teams could start from.",
+      result: "9 workstreams, 138 tasks and 604 estimated hours",
+      info: [["Made for", "CynLr engineering program management assignment"], ["When", "August – September 2026"], ["Tools", "Asana, Microsoft Excel"]],
+      links: [["Files on GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Report.pdf"]],
+      facts: [["138", "tasks: 41 activities and 97 subtasks"], ["604", "person-hours estimated"], ["21", "KPIs, leading and lagging"]],
+      sections: [
+        { title: "Problem", text: ["The brief was to show a robot tracking moving objects, then grasping them. That needs robotics, vision, software, mechanical, electronics, procurement and outside vendors to work in the right order.", "My job was the program plan, not the robot. I planned how the work would be organized, measured and delivered."] },
+        { title: "Approach", list: ["Split the work into two technical phases, with a review gate before the second one starts: go, no-go or revise.", "Built the full work breakdown in Asana across nine workstreams.", "Mapped dependencies inside the project, such as calibration before tracking, and outside it, such as imported parts and FANUC support.", "Estimated effort for 31 sub-activities and matched each to the skill it needs."] },
+        { title: "Estimated effort by workstream", bars: [["Phase 2: track and grasp", 192], ["Phase 1: track moving objects", 124], ["Hardware and integration", 80], ["Testing and validation", 64], ["External dependencies", 52], ["Program management", 40], ["Final review", 36], ["Risks and decisions", 16]], barUnit: "hours", text: ["Phase 2 carries almost a third of the effort, and it can’t start until Phase 1 passes review. That makes the gate the most important date in the plan."] },
+        { title: "How progress would be tracked", table: [["Area", "Example KPIs"], ["External dependencies", "Open blockers, average time to resolve one"], ["Development", "Milestones completed, integration defects resolved"], ["Infrastructure", "Robot, camera, conveyor and gripper readiness"], ["Testing", "Tracking, grasping and end-to-end success rates"], ["Delivery", "Milestones met, critical issues left at handover"]] },
+        { title: "Limits", list: ["Hours are planning estimates. The plan has not been run against real work.", "Tasks still need named owners and dates once a team is assigned."] }
       ],
-      details: [
-        "Planned across robotics, CV/ML, software, mechanical, electronics, procurement and external vendors.",
-        "Built the plan in Asana with task owners, dependencies, milestones, risks, and Go, No-Go or Revise decision gates for Phase 1.",
-        "Defined KPIs for dependency resolution, development progress, infrastructure readiness, testing and delivery.",
-        "Designed a monitoring and escalation framework: milestone reviews, dependency resolution, effort reassessment and resource reallocation."
-      ],
-      tools: "Asana, Microsoft Excel",
-      code: "https://github.com/samaythakur/CynLr-EPM-PoC",
       media: [
         ["media/cynlr-epm-poc.jpg", "Asana dashboard for all 138 tasks"],
-        ["media/asana_overview.png", "The nine workstreams in Asana"]
+        ["media/cynlr_phase1.jpg", "Phase 1 activities"],
+        ["media/cynlr_phase2.jpg", "Phase 2 activities"],
+        ["media/asana_overview.png", "The nine workstreams"]
       ]
     },
     {
-      title: "Product Space interview growth strategy",
+      id: "product-space-growth",
+      title: "Product Space growth strategy",
+      subtitle: "Product strategy proposal",
       type: "Product and program",
-      summary: "A strategy for turning interviews people watch once into something they come back to practise.",
-      facts: [
-        ["3", "bets: passive viewing, finding your role, trust"],
-        ["60%", "watch threshold for the North Star metric"],
-        ["90", "days of experiments, ranked with RICE"]
-      ],
-      details: [
-        "Built on one idea: content is everywhere, but access to practitioners and clear progress are scarce.",
-        "Turned static interviews into an interactive learning unit: watch, practise, track.",
-        "Defined the North Star metric as Weekly Returning Interview Learners (WRIL).",
-        "Identified the main segments with Jobs-to-be-Done, then set three value pillars: insider signal, role-model proof and applied practice.",
-        "Structured a full-funnel KPI dashboard and a 30/60/90-day experiment plan."
-      ],
-      code: "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy",
+      featured: true,
+      summary: "A plan to turn interviews people watch once into something they come back to practise every week.",
+      result: "3 bets, 5 experiments and a 90-day plan",
+      info: [["Made for", "Product Space, as a candidate proposal"], ["When", "October 2026"], ["Methods", "Jobs-to-be-Done, RICE, North Star metric, A/B test design"]],
+      links: [["Full proposal", GH + "Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes on GitHub", GH + "Product-Space-Interview-Growth-Strategy"]],
+      facts: [["3", "bets, chosen because each can be tested in weeks"], ["5", "experiments with a ship or kill rule"], ["90", "days, from baseline to scale"]],
       steps: ["Watch", "Practise", "Track"],
+      sections: [
+        { title: "Problem", text: ["Interview content is free everywhere, so more videos won’t bring learners back. My view was that people return for progress and for access to practitioners."], table: [["Likely cause", "Answer in the plan"], ["Watching is passive", "A practice question after every interview"], ["No reason to return this week", "A weekly series in a fixed slot"], ["Is this advice trustworthy?", "Verified guests, a standard format and ratings"], ["Nothing fits my goal", "A shelf of interviews for the learner’s target role"]] },
+        { title: "The three bets", list: ["Interview-to-practice loop: answer the question the guest was asked, then compare answers.", "Role-based discovery first, then a weekly release.", "A credibility system, so trust is built into the product instead of claimed."] },
+        { title: "North Star metric", text: ["Weekly Returning Interview Learners: people who watch at least 60% of an interview or try a linked practice question, and who also engaged in an earlier week.", "I avoided raw views because autoplay and clips can inflate them. The 60% mark is a starting guess to be tuned with real data."] },
+        { title: "Experiments", table: [["Test", "Ship if"], ["Practice prompt after an interview", "20% start practising and 7-day return improves"], ["Role-based shelf", "Interview opens within 7 days rise 20%"], ["Verified badge and summary card", "Completion rises 10% or trust score rises 0.3"], ["Weekly release with reminder", "Week-4 retention improves 5 points over control"], ["Clip styles", "Keep the style with the best click-through"]] },
+        { title: "What I chose not to do", list: ["AI-generated interviews, because they risk trust before it is earned.", "Heavy gamification, before the core loop is proven.", "A paywall on everything, because it would hurt discovery."] },
+        { title: "Limits", text: ["I worked without access to the product or its data. Causes and targets are hypotheses, and the first 30 days of the plan exist to test them."] }
+      ],
       media: []
     },
     {
+      id: "nifty-50-prediction",
       title: "NIFTY 50 price prediction",
+      subtitle: "Time-series forecasting with an LSTM",
       type: "AI and data",
-      summary: "An LSTM that predicts the next day’s closing price, with an honest look at where it falls short.",
-      facts: [
-        ["1.62%", "average price error (MAPE)"],
-        ["0.91", "R² on the held-out test set"],
-        ["52%", "of up or down moves called right, close to a coin toss"]
+      summary: "A model that predicts the next day’s closing price, and a clear look at where it falls short.",
+      result: "1.62% average error, but only 52% of directions right",
+      info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit-learn, yfinance"]],
+      links: [["Source code", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"]],
+      facts: [["1.62%", "average price error (MAPE)"], ["0.91", "R² on the test period"], ["52%", "of up or down moves called right"]],
+      sections: [
+        { title: "Problem", text: ["Can a neural network learn enough from past prices to say something useful about tomorrow’s NIFTY 50 close?"] },
+        { title: "Approach", list: ["Collected and cleaned 2019–2024 price data with yfinance.", "Explored it with moving averages, RSI, MACD, Bollinger Bands, correlation and sector returns.", "Trained a two-layer LSTM on 60-day windows of closing prices.", "Tested on the most recent 20% of the data, kept in time order."] },
+        { title: "What the results mean", text: ["The predicted line follows the real one closely, so the price error looks small. But the model called the direction right only 52% of the time, close to a coin toss.", "Tomorrow’s price is usually near today’s, so a low error alone proves little. That is why I report both numbers."] },
+        { title: "Limits and next steps", list: ["The indicators were used for analysis only. The model sees just closing prices.", "It should be compared with the simplest guess: tomorrow equals today.", "It is a learning project, not a trading tool."] }
       ],
-      details: [
-        "Built an end-to-end Python pipeline on 2019–2024 NIFTY 50 data, from cleaning through evaluation.",
-        "Engineered MA20/MA50, RSI, MACD and Bollinger Bands, with stationarity testing, correlation and sector-performance analysis.",
-        "Trained a two-layer LSTM on 60-day sliding windows with a chronological 80/20 split.",
-        "Reported directional accuracy alongside price error, because it shows the limits of using the model in practice."
-      ],
-      tools: "Python, TensorFlow/Keras, LSTM, Pandas, NumPy, Scikit-learn, yfinance",
-      code: "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python",
-      media: [
-        ["media/result.jpg", "Actual and predicted price, with training loss"],
-        ["media/image2.jpg", "Moving averages, Bollinger Bands and sector returns"],
-        ["media/image1.jpg", "Feature correlation and daily returns"]
-      ]
+      media: [["media/result.jpg", "Actual and predicted price, with training loss"], ["media/image2.jpg", "Moving averages, Bollinger Bands and sector returns"], ["media/image1.jpg", "Feature correlation and daily returns"]]
     },
     {
+      id: "bread-quality-indicator",
       title: "Bread quality indicator",
+      subtitle: "Gas sensing and camera AI on low-cost hardware",
       type: "Hardware",
-      summary: "A gas sensor and a small camera that work together to catch spoiled bread, without needing the cloud.",
-      facts: [
-        ["2", "signals combined: gas level and camera image"],
-        ["Live", "alerts by LED, buzzer and web dashboard"]
+      summary: "A gas sensor and a small camera that work together to catch spoiled bread and raise an alert.",
+      result: "Working prototype with light, buzzer and web alerts",
+      info: [["Made for", "Mini project, B.E. EIE"], ["When", "June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
+      links: [["Source code", GH + "AI-Based-Bread-Quality-Indicator-System"]],
+      facts: [["2", "signals combined: gas and image"], ["3", "alerts: LED, buzzer and dashboard"], ["Offline", "keeps working without the cloud"]],
+      sections: [
+        { title: "Problem", text: ["A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it. Using both covers more cases than either one alone."] },
+        { title: "How it works", list: ["The MQ-135 sensor tracks gases released as bread spoils, including ammonia, CO₂ and VOCs.", "The ESP32-CAM takes a photo, and a MobileNetV2 model labels it fresh or moldy.", "Both readings are combined into one decision.", "If the bread is spoiled, a red LED and buzzer switch on and the Flask dashboard updates over Wi-Fi."] },
+        { title: "Results", text: ["The prototype ran in real time. Gas readings rose clearly as samples went from fresh to moldy, and the image model told the two apart.", "SmartQC, built later, covers the image side with full measurements."] },
+        { title: "Limits", list: ["The gas threshold is fixed and would need calibration for other rooms and breads.", "Image results depend on lighting and camera position."] }
       ],
-      details: [
-        "Combined an MQ-135 gas sensor and an ESP32-CAM with a MobileNetV2 image classifier.",
-        "The sensor monitors spoilage-related gases (ammonia, CO₂, VOCs) while the camera images are classified as fresh or moldy.",
-        "Runs in standalone edge-AI mode without continuous cloud connectivity."
-      ],
-      tools: "Python, TensorFlow/Keras, MobileNetV2, Arduino IDE, ESP32-CAM, MQ-135, Flask",
-      code: "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System",
-      media: [
-        ["media/bread-quality-indicator.jpg", "ESP32-CAM, gas sensor and buzzer on the test board"],
-        ["media/demo.mp4", "Software demo, 10 s", "media/demo_poster.jpg"]
-      ]
+      media: [["media/bread-quality-indicator.jpg", "The full setup on the test board"], ["media/bread_camera.jpg", "ESP32-CAM module"], ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"], ["media/demo.mp4", "Dashboard demo, 10 s", "media/demo_poster.jpg"]]
     },
     {
+      id: "water-level-control",
       title: "Automatic water level control",
+      subtitle: "Embedded sensing and pump control",
       type: "Hardware",
       summary: "An Arduino that measures a tank without touching the water and switches the pump by itself.",
-      facts: [
-        ["On/off", "pump control with no one watching"],
-        ["2", "failures prevented: overflow and dry running"]
+      result: "Pump switches on and off with no one watching",
+      info: [["Made for", "CPS & IoT internship, MSRIT"], ["When", "August 2024"], ["Team", "4 students"], ["Tools", "Arduino Uno, ESP8266, ultrasonic sensor, C/C++"]],
+      links: [["Files on GitHub", GH + "Automatic-Water-Level-Control-System"], ["Report", GH + "Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"]],
+      facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["2", "failures prevented: overflow and dry running"]],
+      sections: [
+        { title: "Problem", text: ["Tanks overflow when someone forgets the pump, and pumps get damaged when they run dry. Both come from relying on a person to watch the level."] },
+        { title: "How it works", list: ["An ultrasonic sensor sends a pulse and times its echo to find the water level.", "Below the lower threshold, the pump turns on.", "At the upper threshold, the pump turns off.", "The control logic is written in C++ on an Arduino Uno."] },
+        { title: "Results", text: ["The bench prototype was tested at different water levels and at edge cases, to check both the readings and the pump switching."] }
       ],
-      details: [
-        "Used an ultrasonic sensor for non-contact water-level measurement.",
-        "Wrote threshold-based control logic in C++ to switch the pump.",
-        "Tested different water levels and edge cases to check the readings and the pump control."
-      ],
-      tools: "Arduino Uno, ESP8266, ultrasonic sensor, C/C++",
-      code: "https://github.com/samaythakur/Automatic-Water-Level-Control-System",
-      media: [["media/water-level-control.jpg", "Arduino, sensor and pump on the bench"]]
+      media: [["media/water-level-control.jpg", "Arduino, sensor and pump on the bench"], ["media/water_simulation.jpg", "Circuit simulation before the build"]]
     }
   ],
 
-  // Work and study, newest first: [dates, title, place, note]
-  timeline: [
-    ["Oct 2023 – present", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "CGPA 7.25 after semester 6, with 7.95 in semester 6"],
+  // [dates, title, place, note]
+  experience: [
+    ["Aug 2024", "CPS & IoT intern", "Intra-institutional internship, MSRIT", "Built and tested an automatic water level control system in a team of four, using Arduino, an ultrasonic sensor and C++."]
+  ],
+  education: [
+    ["Oct 2023 – present", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "CGPA 7.25 after six semesters. Latest semester: 7.95."],
+    ["Mar 2019 – Jun 2022", "CBSE Class X and XII", "Sunbeam School Varuna, Varanasi", "Class X 89.6%, Class XII 74.2%"]
+  ],
+  activities: [
     ["Nov 2023 – Oct 2027", "Student member", "Instrument Society of India, IISc Bangalore Chapter", ""],
-    ["Aug 2024", "CPS & IoT intern", "Intra-institutional internship, MSRIT", "Built and tested the automatic water level control system"],
-    ["Mar 2019 – Jun 2022", "CBSE Class X and XII", "Sunbeam School Varuna, Varanasi", "Class X 89.6%, Class XII 74.2%"],
-    ["Community", "Blood-donation volunteer", "School and community drives", "Organized and supported drives and helped engage donors"]
+    ["Community", "Blood-donation volunteer", "School and community drives", "Organized and supported drives and helped engage donors."]
   ],
-
-  skills: [
-    ["Product and program", "Asana, program planning, cross-functional planning, dependency and risk management, milestone and KPI tracking, resource planning"],
-    ["Data and analytics", "SQL, Microsoft Excel, Tableau, Power BI, PowerPoint, exploratory data analysis, time-series forecasting, model evaluation"],
-    ["AI", "Machine learning, computer vision, deep learning, NLP, large language models, generative AI, agentic AI, prompt engineering"],
-    ["Programming", "Python, C/C++, Git, GitHub"],
-    ["Computer science", "Data structures and algorithms, object-oriented programming, databases, operating systems, computer networks"]
-  ],
-
   // [title, issuer and date, link to verify]
   certificates: [
     ["Git & GitHub: The Practical Guide", "Udemy, July 2026", "https://www.udemy.com/certificate/UC-d708a4ac-2c94-4422-9fc0-f583b640116c/"],
     ["Learn C++ Programming: Beginner to Advance", "Udemy, June 2026", "https://www.udemy.com/certificate/UC-85875885-9317-49a5-896c-d19e5ea16865/"]
-  ]
+  ],
+
+  // [group, skills, ids of the projects that show them]
+  skills: [
+    ["Program management", "Work breakdown, dependency and risk management, milestone and KPI tracking, resource planning, Asana, Excel", ["cynlr-program-plan"]],
+    ["Product", "User segments, North Star metrics, RICE prioritization, experiment design", ["product-space-growth", "smartqc"]],
+    ["Machine learning", "Python, PyTorch, TensorFlow/Keras, computer vision, transfer learning, model evaluation, ONNX", ["smartqc", "nifty-50-prediction", "bread-quality-indicator"]],
+    ["Data analysis", "Pandas, NumPy, scikit-learn, exploratory analysis, time-series forecasting", ["nifty-50-prediction"]],
+    ["Embedded systems", "C/C++, Arduino, ESP32, ESP8266, sensors", ["bread-quality-indicator", "water-level-control"]]
+  ],
+  alsoFamiliar: "SQL, Tableau, Power BI, PowerPoint, Git and GitHub, NLP, large language models, generative and agentic AI, prompt engineering",
+  coursework: "Data structures and algorithms, object-oriented programming, databases, operating systems, computer networks"
 };
