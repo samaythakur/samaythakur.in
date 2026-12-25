@@ -1,1279 +1,197 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Samay Thakur — Portfolio</title>
-
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samay Thakur portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Visitors filter six AI, product and hardware projects, open details and images, and find a resume and contact links. Opens on a draggable before-and-after picture of a bread slice and an AI heatmap, in lavender, white and orange.">
+<meta name="description" content="Samay Thakur, Electronics & Instrumentation Engineering student in Bengaluru. AI, product and program management, and hardware projects.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23b9b4ff'/><circle cx='16' cy='16' r='8' fill='%23ff5b24'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
-/* ── BASE ARCHITECTURAL DESIGN SYSTEM ── */
-:root {
-  --bg-page: #f8f9fa;
-  --bg-card: #ffffff;
-  --bg-surface: #f1f3f5;
-  --border-color: #111111;
-  --border-subtle: #d0d7de;
-  --text-primary: #111111;
-  --text-muted: #484f58;
-  --font-sans: 'Inter', sans-serif;
-  --font-head: 'Space Grotesk', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-  --shadow-card: 4px 4px 0px #111111;
-}
-
-[data-theme="dark"] {
-  --bg-page: #0d1117;
-  --bg-card: #161b22;
-  --bg-surface: #21262d;
-  --border-color: #ffffff;
-  --border-subtle: #30363d;
-  --text-primary: #f0f6fc;
-  --text-muted: #8b949e;
-  --shadow-card: 4px 4px 0px #ffffff;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  font-size: 14px;
-  overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* ── LAYOUT STRUCTURE ── */
-.app-container {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  position: relative;
-}
-
-/* SIDEBAR BACKDROP FOR MOBILE */
-.sidebar-backdrop {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 95;
-}
-
-.sidebar-backdrop.active {
-  display: block;
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: 270px;
-  min-width: 270px;
-  background: var(--bg-card);
-  border-right: 2px solid var(--border-color);
-  padding: 1.75rem 1.25rem;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  z-index: 100;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.app-container.sidebar-closed .sidebar {
-  transform: translateX(-100%);
-}
-
-.profile-avatar {
-  width: 72px;
-  height: 72px;
-  border: 2px solid var(--border-color);
-  background: var(--text-primary);
-  color: var(--bg-card);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-head);
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  box-shadow: 3px 3px 0px var(--border-color);
-}
-
-.sidebar-name {
-  font-family: var(--font-head);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.15;
-  text-transform: uppercase;
-  margin-bottom: 0.35rem;
-}
-
-.sidebar-title {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-bottom: 1.25rem;
-  line-height: 1.35;
-}
-
-.sidebar-nav {
-  list-style: none;
-  margin-bottom: 1.5rem;
-  border-top: 2px solid var(--border-color);
-  padding-top: 1rem;
-}
-
-.sidebar-nav li {
-  margin-bottom: 0.4rem;
-}
-
-.sidebar-nav a {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 8px;
-  border: 1px solid transparent;
-  transition: all 0.15s ease;
-}
-
-.sidebar-nav a:hover {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  border-color: var(--border-color);
-}
-
-.sidebar-contact {
-  border-top: 2px solid var(--border-color);
-  padding-top: 1rem;
-  font-size: 0.78rem;
-}
-
-.sidebar-contact-item {
-  margin-bottom: 0.6rem;
-  word-break: break-all;
-}
-
-.sidebar-contact-label {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  display: block;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-bottom: 1px;
-}
-
-.contact-btn {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  border: 2px solid var(--border-color);
-  padding: 4px 8px;
-  background: var(--bg-card);
-  color: var(--text-primary);
-  transition: all 0.15s ease;
-  display: inline-block;
-  margin-top: 4px;
-}
-
-.contact-btn:hover {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  box-shadow: 2px 2px 0px var(--border-color);
-}
-
-/* MAIN CONTENT */
-.main-content {
-  margin-left: 270px;
-  flex: 1;
-  padding: 1.5rem 2.5rem 2.5rem 2.5rem;
-  width: calc(100% - 270px);
-  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.app-container.sidebar-closed .main-content {
-  margin-left: 0;
-  width: 100%;
-}
-
-/* TOP UTILITY BAR */
-.top-utility-bar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.5rem;
-  position: sticky;
-  top: 0;
-  z-index: 90;
-  background: var(--bg-page);
-  padding: 10px 0;
-}
-
-.utility-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.utility-icon-btn {
-  background: var(--bg-card);
-  border: 2px solid var(--border-color);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 12px;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  transition: all 0.15s ease;
-  min-width: 40px;
-  height: 40px;
-  box-shadow: 2px 2px 0px var(--border-color);
-}
-
-.utility-icon-btn:hover {
-  background: var(--text-primary);
-  color: var(--bg-card);
-}
-
-/* SEARCH OVERLAY BAR */
-.search-overlay {
-  display: none;
-  background: var(--bg-card);
-  border: 2px solid var(--border-color);
-  padding: 0.6rem 1rem;
-  margin-bottom: 1.5rem;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 3px 3px 0px var(--border-color);
-}
-
-.search-overlay.active {
-  display: flex;
-}
-
-.search-input {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  background: transparent;
-  color: var(--text-primary);
-}
-
-.search-close-btn {
-  background: none;
-  border: none;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  cursor: pointer;
-  font-size: 1rem;
-  color: var(--text-primary);
-}
-
-mark.search-highlight {
-  background-color: var(--text-primary);
-  color: var(--bg-card);
-  padding: 0 3px;
-}
-
-/* SECTIONS */
-.section {
-  margin-bottom: 2.5rem;
-}
-
-.section.search-hidden {
-  display: none !important;
-}
-
-.section-header {
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 0.4rem;
-  margin-bottom: 1.25rem;
-}
-
-.section-title {
-  font-family: var(--font-head);
-  font-size: 1.35rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-}
-
-/* PROJECT CARDS */
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.project-card {
-  border: 2px solid var(--border-color);
-  background: var(--bg-card);
-  padding: 1.25rem;
-}
-
-.project-card.search-hidden {
-  display: none !important;
-}
-
-.project-title {
-  font-family: var(--font-head);
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 0.2rem;
-}
-
-.project-subtitle {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 0.8rem;
-  text-transform: uppercase;
-}
-
-.project-desc {
-  color: var(--text-muted);
-  font-size: 0.88rem;
-  margin-bottom: 1rem;
-}
-
-.project-desc ul {
-  padding-left: 1rem;
-}
-
-.project-desc li {
-  margin-bottom: 0.35rem;
-}
-
-/* MEDIA CONTAINERS */
-.project-image-container {
-  margin-top: 0.8rem;
-  margin-bottom: 0.8rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.8rem;
-}
-
-.project-media-item {
-  width: 100%;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  padding: 4px;
-}
-
-.project-media-item img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border: 1px solid var(--border-color);
-  display: block;
-  cursor: zoom-in;
-}
-
-.project-media-item video {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border: 1px solid var(--border-color);
-  display: block;
-  background: #000000;
-}
-
-.project-image-title {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-top: 0.3rem;
-  text-transform: uppercase;
-}
-
-.project-link {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border: 1px solid var(--border-color);
-  padding: 4px 10px;
-  background: var(--bg-card);
-  margin-top: 0.4rem;
-  transition: all 0.15s ease;
-}
-
-.project-link:hover {
-  background: var(--text-primary);
-  color: var(--bg-card);
-}
-
-/* TABLES */
-.academic-table {
-  width: 100%;
-  border-collapse: collapse;
-  box-shadow: 3px 3px 0px var(--border-color);
-  table-layout: fixed;
-  font-size: 0.85rem;
-}
-
-.academic-table tr.search-hidden {
-  display: none !important;
-}
-
-.academic-table th, .academic-table td {
-  border: 1px solid var(--border-color);
-  padding: 0.75rem 0.9rem;
-  text-align: left;
-  vertical-align: top;
-  word-wrap: break-word;
-}
-
-.academic-table th {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.academic-table td.year {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  width: 140px;
-  background: var(--bg-surface);
-}
-
-/* TECHNICAL SKILLS GRID */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.skill-box {
-  border: 1px solid var(--border-color);
-  background: var(--bg-card);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.skill-box.search-hidden {
-  display: none !important;
-}
-
-.skill-box-title {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.4rem;
-  margin-bottom: 0.6rem;
-}
-
-.skill-list {
-  list-style: none;
-}
-
-.skill-list li {
-  margin-bottom: 0.35rem;
-  font-size: 0.82rem;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.skill-list li::before {
-  content: "—";
-  font-family: var(--font-mono);
-  font-weight: 700;
-}
-
-/* FOOTER */
-footer {
-  border-top: 2px solid var(--border-color);
-  padding-top: 1.25rem;
-  margin-top: 2.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* LIGHTBOX MODAL */
-.lightbox-modal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.9);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  cursor: zoom-out;
-  padding: 1.5rem;
-}
-
-.lightbox-modal.active {
-  display: flex;
-}
-
-.lightbox-modal img {
-  max-width: 90%;
-  max-height: 90%;
-  border: 2px solid #ffffff;
-  object-fit: contain;
-}
-
-/* RESPONSIVE & MOBILE DESIGN ADJUSTMENTS */
-.table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-@media (max-width: 900px) {
-  /* Mobile Sidebar Off-canvas Drawer */
-  .sidebar {
-    width: 280px;
-    max-width: 85vw;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 100;
-    box-shadow: 4px 0px 12px rgba(0, 0, 0, 0.2);
-  }
-
-  .main-content {
-    margin-left: 0 !important;
-    width: 100% !important;
-    padding: 1rem 1.25rem 2rem 1.25rem;
-  }
-
-  .search-overlay {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .search-close-btn {
-    align-self: flex-end;
-  }
-
-  .project-image-container {
-    grid-template-columns: 1fr;
-  }
-
-  .academic-table {
-    min-width: 550px;
-  }
-
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    flex-direction: column;
-    gap: 6px;
-  }
-}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131126);--ink:light-dark(#17143a,#f1efff);--soft:light-dark(#524e78,#b7b2dc);--field:light-dark(#b9b4ff,#2b2663);--line:light-dark(#d9d6f3,#393466);--hot:#ff5b24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-stretch:82%;font-weight:600;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+a{color:inherit;text-underline-offset:4px}img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+button,.btn{font:inherit;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;min-height:44px;padding:8px 18px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#17143a}
+button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--bg);padding:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
-<div class="app-container" id="appContainer">
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);min-height:64px}
+.top b{margin-right:auto;font-stretch:82%;font-size:20px}
+.top a:not(.btn){text-decoration:none;padding-block:10px}.top a:not(.btn):hover,.top a[aria-current]{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:3px;text-underline-offset:8px}
+@media(max-width:680px){.top .wrap{flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding-block:8px 2px}.top .btn{order:1}.top .wrap::after{content:"";order:2;width:100%}.top a:not(.btn){order:3;font-size:16px}html{scroll-padding-top:120px}}
+</style>
+<header class="top"><nav class="wrap" aria-label="Main">
+  <b data-t="name"></b>
+  <a href="#projects">Projects</a><a href="#background">Background</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a class="btn main" data-h="resume">Resume</a>
+</nav></header>
 
-  <!-- MOBILE BACKDROP -->
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<style>
+.hero{background:var(--field);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46vw,680px))}
+.hero .say{padding:clamp(32px,5vw,72px) clamp(24px,4vw,64px) clamp(32px,5vw,72px) max(clamp(16px,4vw,48px),calc((100vw - 1240px)/2 + 48px));display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(34px,4.1vw,58px)}.hero p{max-width:46ch}
+.lens{position:relative;aspect-ratio:1;max-height:calc(100vh - 64px);width:100%;overflow:hidden;--x:46%;background:#fff;touch-action:pan-y}
+.lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lens .heat{clip-path:inset(0 0 0 var(--x))}
+.lens i{position:absolute;inset-block:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--hot)}
+.lens i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--hot);box-shadow:inset 0 0 0 13px var(--hot),inset 0 0 0 22px #fff}
+.lens input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.lens:focus-within{outline:3px solid var(--hot);outline-offset:-3px}
+.lens p{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:12px 18px;background:#17143a;color:#fff;font-size:15px;pointer-events:none}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero .say{padding:32px 16px 28px}.lens{max-height:none;aspect-ratio:1/1.16}.lens img{height:auto;aspect-ratio:1;bottom:auto}}
+</style>
+<main>
+<section class="hero">
+  <div class="say">
+    <h1 data-t="headline"></h1>
+    <p data-t="intro"></p>
+    <div class="row"><a class="btn main" href="#projects">See projects</a><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a></div>
+  </div>
+  <div class="lens" id="lens">
+    <img src="media/hero_photo.jpg" alt="A slice of bread with patches of mold">
+    <img class="heat" src="media/hero_heatmap.jpg" alt="The same slice with a heatmap, hottest over the largest patch of mold">
+    <i></i><input id="wipe" type="range" min="4" max="96" value="46" aria-label="Compare the photo with the heatmap">
+    <p data-t="heroCaption"></p>
+  </div>
+</section>
 
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar">
-    <div>
-      <div class="profile-avatar">ST</div>
-      <h1 class="sidebar-name">Samay Thakur</h1>
-      <div class="sidebar-title">
-        B.E. Electronics & Instrumentation Engineering<br/>
-        M.S. Ramaiah Institute of Technology, Bengaluru
-      </div>
+<style>
+.work{padding-block:clamp(56px,8vw,104px)}
+.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.chips button{border-color:var(--line);font-weight:500}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.proj{border-top:2px solid var(--ink);padding-block:28px 44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,4vw,56px);align-items:start}
+.proj[hidden]{display:none}
+.proj h3{font-size:clamp(26px,2.8vw,36px)}.proj .sum{font-size:19px;line-height:1.45;margin-top:12px;max-width:56ch}.proj .ctx{color:var(--soft);margin-top:6px}
+.shot{padding:0;border:1px solid var(--line);border-radius:0;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.shot:hover{background:#fff;border-color:var(--hot)}.shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.steps{list-style:none;margin:0;padding:0;aspect-ratio:16/10;background:var(--field);display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
+.steps li{padding:14px;font-weight:600;font-size:clamp(16px,1.7vw,22px);font-stretch:82%;border-left:1.5px solid var(--ink);display:flex;align-items:end}
+.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:66%}.steps li:nth-child(3){height:100%;background:var(--hot);color:#17143a}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:22px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dd{font-size:clamp(24px,2.5vw,32px);font-weight:600;font-stretch:82%;line-height:1.15;font-variant-numeric:tabular-nums}.facts dt{font-size:15px;line-height:1.35;color:var(--soft)}
+.more{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,4vw,56px)}.more[hidden]{display:none}
+.more ul{padding-left:1.1em;max-width:68ch}.more li+li{margin-top:8px}.more li::marker{color:var(--hot)}
+.more .tools{color:var(--soft)}.more .tools b{color:var(--ink);display:block}
+.pics{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.pics figcaption{font-size:15px;color:var(--soft);margin-top:6px}.pics .shot img{object-fit:contain;object-position:center}.pics video{width:100%;aspect-ratio:16/10;background:#000}
+@media(max-width:800px){.proj,.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="work wrap" id="projects">
+  <div class="head"><h2>Projects</h2><div class="row chips" id="chips" role="group" aria-label="Filter projects"></div></div>
+  <div id="list"></div>
+</section>
 
-      <ul class="sidebar-nav">
-        <li><a href="#about" class="nav-link"><span>ABOUT</span> <span>→</span></a></li>
-        <li><a href="#projects" class="nav-link"><span>PROJECTS</span> <span>→</span></a></li>
-        <li><a href="#experience" class="nav-link"><span>EXPERIENCE</span> <span>→</span></a></li>
-        <li><a href="#education" class="nav-link"><span>ACADEMICS</span> <span>→</span></a></li>
-        <li><a href="#skills" class="nav-link"><span>SKILLS</span> <span>→</span></a></li>
-        <li><a href="#certificates" class="nav-link"><span>CERTIFICATIONS</span> <span>→</span></a></li>
-        <li><a href="#activities" class="nav-link"><span>ACTIVITIES</span> <span>→</span></a></li>
-      </ul>
-    </div>
+<style>
+.back{background:var(--field)}.back .wrap{padding-block:clamp(56px,8vw,104px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(24px,4vw,56px)}
+.back .about{margin-top:20px;max-width:48ch}
+.back ul{list-style:none}.back li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 20px;padding-block:18px;border-top:1.5px solid var(--ink)}
+.back li b{display:block;font-size:19px;line-height:1.3}
+@media(max-width:800px){.back .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.back li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="back" id="background"><div class="wrap">
+  <div><h2>Background</h2><p class="about" data-t="about"></p></div>
+  <ul id="time"></ul>
+</div></section>
 
-    <div class="sidebar-contact">
-      <div class="sidebar-contact-item">
-        <span class="sidebar-contact-label">Location</span>
-        Bengaluru, India
-      </div>
-      <div class="sidebar-contact-item">
-        <span class="sidebar-contact-label">Email</span>
-        <a href="mailto:samaythakur999@gmail.com" style="text-decoration: underline;">samaythakur999@gmail.com</a>
-      </div>
-      <div class="sidebar-contact-item" style="margin-top: 1rem; display: flex; gap: 6px; flex-wrap: wrap;">
-        <a href="https://drive.google.com/file/d/1CQnJ8iC1TqzUYJR4Q5R9A9c20UGOqPTE/view?usp=drive_link/preview" target="_blank" class="contact-btn">RESUME ↗</a>
-        <a href="https://linkedin.com/in/samaythakur" target="_blank" class="contact-btn">LINKEDIN ↗</a>
-        <a href="https://github.com/samaythakur" target="_blank" class="contact-btn">GITHUB ↗</a>
-      </div>
-    </div>
-  </aside>
+<style>
+.sk{padding-block:clamp(56px,8vw,104px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(24px,5vw,80px)}
+.sk dl{margin-top:24px}.sk dl div{padding-block:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 20px}.sk dt{font-weight:600}
+.sk ul{list-style:none;margin-top:24px}.sk li{border-top:1px solid var(--line);padding-block:14px}.sk li b{display:block}
+@media(max-width:800px){.sk{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.sk dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sk wrap" id="skills">
+  <div><h2>Skills</h2><dl id="skl"></dl></div>
+  <div><h2>Certificates</h2><ul id="cert"></ul></div>
+</section>
+</main>
 
-  <!-- MAIN CONTENT AREA -->
-  <main class="main-content" id="mainContent">
+<style>
+.end{background:var(--hot);color:#17143a}.end .wrap{padding-block:clamp(48px,7vw,88px) 28px}
+.end .mail{display:block;font-size:clamp(23px,5vw,60px);font-weight:600;font-stretch:78%;letter-spacing:-.015em;line-height:1.15;margin-block:16px 24px;overflow-wrap:anywhere}
+.end .btn:hover,.end button:hover{background:#17143a;border-color:#17143a;color:#fff}.end :focus-visible{outline-color:#17143a}
+.end small{display:block;margin-top:56px;font-size:15px}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#0c0a1f;color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog img{width:100%;height:100%;object-fit:contain;padding:16px}
+dialog .row{padding:12px 16px;justify-content:space-between}dialog button:hover{background:#fff;color:#17143a}
+</style>
+<footer class="end" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <a class="mail" id="mail"></a>
+  <div class="row"><button id="copy">Copy email</button><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a><a class="btn" data-h="resume">Resume</a></div>
+  <small id="foot"></small>
+</div></footer>
+<dialog id="box" aria-label="Image viewer"><img id="big" alt=""><div class="row"><span id="cap"></span><span class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></span></div></dialog>
+<noscript><p class="wrap">Samay Thakur, samaythakur999@gmail.com. Turn on JavaScript to see the projects, or visit <a href="https://github.com/samaythakur">github.com/samaythakur</a>.</p></noscript>
 
-    <!-- TOP UTILITY BAR -->
-    <div class="top-utility-bar">
-      <div class="utility-actions">
-        <button class="utility-icon-btn" id="sidebarToggleBtn" title="Toggle Sidebar">☰</button>
-        <button class="utility-icon-btn" id="searchBtn" title="Search">🔍</button>
-        <button class="utility-icon-btn" id="themeToggleBtn" title="Toggle Theme">🌙</button>
-      </div>
-    </div>
-
-    <!-- SEARCH OVERLAY INPUT -->
-    <div class="search-overlay" id="searchOverlay">
-      <span style="font-family: var(--font-mono); font-weight: 700; font-size: 0.75rem; white-space: nowrap;">[SEARCH SPECIFICATIONS]:</span>
-      <input type="text" class="search-input" id="searchInput" placeholder="Type term (e.g. PyTorch, Certifications, C++, Excel, LSTM, MSRIT, Asana)..." />
-      <button class="search-close-btn" id="closeSearchBtn">✕</button>
-    </div>
-
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="section-header">
-        <h3 class="section-title">ABOUT</h3>
-      </div>
-      <p style="font-size: 0.95rem; line-height: 1.6;">
-        I am Samay Thakur, an Electronics & Instrumentation Engineering undergraduate at M.S. Ramaiah Institute of Technology, Bengaluru. I’m interested in the space where technology, people, and ideas come together. My engineering background shapes the way I approach problems with curiosity, logic, and structure, while my interest in products pushes me to think deeply about user experiences, system scalability, and the strategic decisions behind building effective tools.
-      </p>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="section-header">
-        <h3 class="section-title">PROJECTS</h3>
-      </div>
-
-      <div class="project-list">
-        
-        <!-- SmartQC -->
-        <article class="project-card">
-          <h4 class="project-title">SmartQC: On-Device Visual Quality Inspection</h4>
-          <div class="project-subtitle">Qualcomm | Snapdragon® AI Lab Challenge</div>
-
-          <div class="project-desc">
-            <ul>
-              <li>Defined the problem statement, target users, success criteria, and evaluation approach for an AI bread-mold inspection tool, owning it from scoping through implementation and evaluation.</li>
-              <li>Built a PyQt5 desktop app combining image classification, Grad-CAM explainability, batch inspection with CSV export, and SQLite-based inspection history with trend tracking.</li>
-              <li>Fine-tuned MobileNetV2 to 99.2% validation accuracy (0.9997 ROC-AUC) and optimized it for on-device Snapdragon NPU deployment via Qualcomm AI Hub.</li>
-              <li>Validated on 352 uncurated real-world images (97.4% field accuracy) and added a confidence threshold that flags low-confidence predictions for manual review, keeping a human in the loop where the model is unsure.</li>
-              <li><strong>Tools/Technologies:</strong> Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, Scikit-learn, SQLite</li>
-            </ul>
-          </div>
-
-          <div class="project-image-container">
-            <div class="project-media-item">
-              <img src="defective_result.jpg" alt="SmartQC Defective Result" class="clickable-image">
-              <div class="project-image-title">DEFECTIVE RESULT</div>
-            </div>
-            <div class="project-media-item">
-              <img src="gradcam_result.png" alt="SmartQC Grad-CAM" class="clickable-image">
-              <div class="project-image-title">GRAD-CAM EXPLAINABILITY</div>
-            </div>
-            <div class="project-media-item">
-              <img src="confusion_matrix_clean.jpg" alt="SmartQC Confusion Matrix" class="clickable-image">
-              <div class="project-image-title">CONFUSION MATRIX</div>
-            </div>
-            <div class="project-media-item">
-              <img src="roc_curve_clean.jpg" alt="SmartQC ROC Curve" class="clickable-image">
-              <div class="project-image-title">ROC CURVE</div>
-            </div>
-            <div class="project-media-item">
-              <video controls preload="metadata">
-                <source src="SmartQC_Demo.mp4" type="video/mp4">
-              </video>
-              <div class="project-image-title">PROJECT DEMO</div>
-            </div>
-          </div>
-
-          <a href="https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection" target="_blank" class="project-link">View Source Repository ↗</a>
-        </article>
-
-        <!-- Product Space -->
-        <article class="project-card">
-          <h4 class="project-title">Product Space Interview Growth Strategy</h4>
-          <div class="project-desc">
-            <ul>
-              <li>Executive Summary: Formulated a growth strategy rooted in the thesis that content is ubiquitous, but access to practitioners and clear progress are scarce. Transformed static interviews into an interactive Watch → Practise → Track learning unit. Designed three strategic bets addressing passive consumption, role-based discovery, and credibility/trust gaps. Defined the North Star metric as Weekly Returning Interview Learners (WRIL) with a 60% watch threshold.</li>
-              <li>Target Users & Strategy: Identified primary segments using Jobs-to-be-Done (JTBD) principles. Engineered three value pillars: Insider Signal, Role-Model Proof, and Applied Practice. Structured a full-funnel KPI dashboard and leveraged a RICE prioritization matrix to guide 30/60/90-day experiment execution.</li>
-            </ul>
-          </div>
-          <a href="https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy" target="_blank" class="project-link">View Source Repository ↗</a>
-        </article>
-
-        <!-- CynLr EPM PoC -->
-        <article class="project-card">
-          <h4 class="project-title">CynLr EPM PoC</h4>
-          <div class="project-desc">
-            <ul>
-              <li>Structured an open-ended robotics PoC (moving-object tracking and track-and-grasp) into an executable program plan across robotics, CV/ML, software, mechanical, electronics, procurement, and external vendors.</li>
-              <li>Built the plan in Asana: 9 workstreams, 41 activities, 97 subtasks, with task ownership, dependencies, milestones, risks, and Phase 1 Go/No-Go/Revise decision gates.</li>
-              <li>Estimated 604 person-hours across 9 activities and 31 subactivities, and defined 21 lead and lag KPIs covering dependency resolution, development progress, infrastructure readiness, testing, and delivery.</li>
-              <li>Designed a monitoring and escalation framework (milestone reviews, dependency resolution, effort reassessment, resource reallocation) to track quality and integration readiness.</li>
-              <li><strong>Tools/Technologies:</strong> Asana, Microsoft Excel</li>
-            </ul>
-          </div>
-          <div class="project-image-container">
-            <div class="project-media-item">
-              <img src="asana_overview.png" alt="Asana Overview" class="clickable-image">
-              <div class="project-image-title">ASANA OVERVIEW</div>
-            </div>
-            <div class="project-media-item">
-              <img src="cynlr-epm-poc.jpg" alt="Asana Dashboard" class="clickable-image">
-              <div class="project-image-title">ASANA DASHBOARD</div>
-            </div>
-          </div>
-          <a href="https://github.com/samaythakur/CynLr-EPM-PoC" target="_blank" class="project-link">View Source Repository ↗</a>
-        </article>
-
-        <!-- Bread Quality -->
-        <article class="project-card">
-          <h4 class="project-title">AI-Based Bread Quality Indicator System</h4>
-          <div class="project-desc">
-            <ul>
-              <li>Built a hybrid embedded system for real-time bread spoilage detection, combining an MQ-135 gas sensor and an ESP32-CAM with a MobileNetV2-based image classification model, with alerts delivered through LED/buzzer indicators and a Flask web dashboard.</li>
-              <li>The MQ-135 sensor continuously monitored spoilage-related gases (ammonia, CO₂, VOCs). Alongside this, the ESP32-CAM captured images analyzed by a MobileNetV2 model to classify samples as fresh or moldy. Operated in standalone edge-AI mode without requiring continuous cloud connectivity.</li>
-              <li><strong>Tools/Technologies:</strong> Python, TensorFlow/Keras, MobileNetV2, Arduino IDE, ESP32-CAM, MQ-135 gas sensor, Flask</li>
-            </ul>
-          </div>
-          <div class="project-image-container">
-            <div class="project-media-item">
-              <img src="bread-quality-indicator.jpg" alt="Hardware Setup" class="clickable-image">
-              <div class="project-image-title">HARDWARE SETUP</div>
-            </div>
-            <div class="project-media-item">
-              <video controls preload="metadata">
-                <source src="demo.mp4" type="video/mp4">
-              </video>
-              <div class="project-image-title">SOFTWARE DEMO</div>
-            </div>
-          </div>
-          <a href="https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System" target="_blank" class="project-link">View Source Repository ↗</a>
-        </article>
-
-        <!-- Stock Prediction -->
-        <article class="project-card">
-          <h4 class="project-title">Stock Market Price Prediction & Analysis</h4>
-          <div class="project-desc">
-            <ul>
-              <li>Developed an end-to-end Python pipeline to process 2019-2024 NIFTY 50 OHLCV data, engineer technical indicators, train an LSTM model, and evaluate next-day closing-price predictions.</li>
-              <li>Engineered MA20/MA50, RSI, MACD, and Bollinger Bands features, conducting stationarity testing, correlation analysis, and sector-performance analysis to examine market patterns.</li>
-              <li>Trained a two-layer TensorFlow/Keras LSTM using 60-day sliding windows and a chronological 80/20 train-test split, achieving 1.62% MAPE and 0.91 R² on the held-out test set.</li>
-              <li>Independently managed the project lifecycle, from data preparation and model development to evaluation, documentation, and GitHub delivery; identified approximately 52% directional accuracy, highlighting limitations in practical forecasting performance.</li>
-              <li><strong>Tools/Technologies:</strong> Python, TensorFlow/Keras, LSTM, Pandas, NumPy, Scikit-learn, yfinance</li>
-            </ul>
-          </div>
-          <div class="project-image-container">
-            <div class="project-media-item">
-              <img src="image1.jpg" alt="Technical Indicators" class="clickable-image">
-              <div class="project-image-title">TECHNICAL INDICATORS</div>
-            </div>
-            <div class="project-media-item">
-              <img src="image2.jpg" alt="EDA Chart" class="clickable-image">
-              <div class="project-image-title">EXPLORATORY DATA ANALYSIS</div>
-            </div>
-            <div class="project-media-item">
-              <img src="result.jpg" alt="Model Forecast Result" class="clickable-image">
-              <div class="project-image-title">MODEL FORECAST RESULT</div>
-            </div>
-          </div>
-          <a href="https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python" target="_blank" class="project-link">View Source Repository ↗</a>
-        </article>
-
-        <!-- Automatic Water Level -->
-        <article class="project-card">
-          <h4 class="project-title">Automatic Water Level Control System</h4>
-          <div class="project-desc">
-            <ul>
-              <li>Designed a real-time water-level monitoring and automated pump-control system using Arduino Uno and an ultrasonic sensor for non-contact water-level measurement.</li>
-              <li>Implemented C++ threshold-based control logic to automate pump ON/OFF operations, helping prevent tank overflow and dry-running conditions.</li>
-              <li>Validated system behavior across different water levels and edge cases to verify reliable sensor readings and automated pump control.</li>
-              <li><strong>Tools/Technologies:</strong> Arduino Uno, ESP8266, Ultrasonic Sensor, C/C++</li>
-            </ul>
-          </div>
-          <div class="project-image-container">
-            <div class="project-media-item">
-              <img src="water-level-control.jpg" alt="Hardware Schematic" class="clickable-image">
-              <div class="project-image-title">HARDWARE SCHEMATIC</div>
-            </div>
-          </div>
-          <a href="https://github.com/samaythakur/Automatic-Water-Level-Control-System" target="_blank" class="project-link">View Source Repository ↗</a>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="section-header">
-        <h3 class="section-title">EXPERIENCE</h3>
-      </div>
-
-      <div class="table-scroll">
-        <table class="academic-table">
-          <thead>
-            <tr>
-              <th style="width: 20%;">Period</th>
-              <th style="width: 30%;">Role & Organization</th>
-              <th style="width: 50%;">Description & Key Contributions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="year">Aug 2024</td>
-              <td>
-                <strong>CPS & IoT Intern</strong><br/>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Intra Institutional Internship, MSRIT</span>
-              </td>
-              <td>
-                • Designed a real-time water-level monitoring and automated pump-control system using Arduino Uno and an ultrasonic sensor.<br/>
-                • Implemented C++ threshold-based control logic to automate pump ON/OFF operations, preventing tank overflow and dry-running conditions.<br/>
-                • Validated system behavior across varying water levels and edge cases.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ACADEMICS -->
-    <section id="education" class="section">
-      <div class="section-header">
-        <h3 class="section-title">ACADEMICS</h3>
-      </div>
-
-      <div class="table-scroll">
-        <table class="academic-table">
-          <thead>
-            <tr>
-              <th style="width: 22%;">Timeline</th>
-              <th style="width: 38%;">Degree / Qualification</th>
-              <th style="width: 25%;">Institution</th>
-              <th style="width: 15%;">Performance</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="year">Oct 2023 – Present</td>
-              <td>Bachelor of Engineering (B.E.) in Electronics and Instrumentation Engineering</td>
-              <td>M.S. Ramaiah Institute of Technology, Bengaluru</td>
-              <td><strong>CGPA: 7.95</strong></td>
-            </tr>
-            <tr>
-              <td class="year">Mar 2019 – Jun 2022</td>
-              <td>Grade XII (CBSE) & Grade X (CBSE)</td>
-              <td>Sunbeam School Varuna, Varanasi</td>
-              <td>Class X: 89.6% | Class XII: 74.2%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SKILLS MATRIX -->
-    <section id="skills" class="section">
-      <div class="section-header">
-        <h3 class="section-title">SKILLS</h3>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-box">
-          <div class="skill-box-title">Product & Program Management</div>
-          <ul class="skill-list">
-            <li>Asana</li>
-            <li>Program Planning</li>
-            <li>Cross-Functional Planning</li>
-            <li>Dependency & Risk Management</li>
-            <li>Milestone & KPI Tracking</li>
-            <li>Resource Planning</li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <div class="skill-box-title">Data & Analytics</div>
-          <ul class="skill-list">
-            <li>SQL</li>
-            <li>Microsoft Excel</li>
-            <li>Tableau</li>
-            <li>Power BI</li>
-            <li>Microsoft PowerPoint</li>
-            <li>Exploratory Data Analysis</li>
-            <li>Time-Series Forecasting</li>
-            <li>Model Evaluation</li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <div class="skill-box-title">AI Engineering</div>
-          <ul class="skill-list">
-            <li>Machine Learning (ML)</li>
-            <li>Computer Vision (CV)</li>
-            <li>Deep Learning (DL)</li>
-            <li>Natural Language Processing (NLP)</li>
-            <li>Large Language Models (LLMs)</li>
-            <li>Generative AI (GenAI)</li>
-            <li>Agentic AI</li>
-            <li>Prompt Engineering</li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <div class="skill-box-title">Technical</div>
-          <ul class="skill-list">
-            <li>Python</li>
-            <li>C/C++</li>
-            <li>Git</li>
-            <li>GitHub</li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <div class="skill-box-title">Concepts</div>
-          <ul class="skill-list">
-            <li>Data Structures & Algorithms (DSA)</li>
-            <li>Object-Oriented Programming (OOP)</li>
-            <li>Database Management Systems (DBMS)</li>
-            <li>Operating Systems (OS)</li>
-            <li>Computer Networks (CN)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section id="certificates" class="section">
-      <div class="section-header">
-        <h3 class="section-title">CERTIFICATIONS</h3>
-      </div>
-
-      <div class="table-scroll">
-        <table class="academic-table">
-          <thead>
-            <tr>
-              <th style="width: 20%;">Date</th>
-              <th style="width: 40%;">Certificate Title</th>
-              <th style="width: 20%;">Issuing Authority</th>
-              <th style="width: 20%;">Credential Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="year">Jul 2026</td>
-              <td><strong>Git & GitHub - The Practical Guide</strong></td>
-              <td>Udemy</td>
-              <td>
-                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); display: block;">ID: UC-d708a4ac-2c94-4422-9fc0-f583b640116c</span>
-                <a href="https://www.udemy.com/certificate/UC-d708a4ac-2c94-4422-9fc0-f583b640116c/" target="_blank" style="text-decoration: underline; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;">VERIFY CREDENTIAL ↗</a>
-              </td>
-            </tr>
-            <tr>
-              <td class="year">Jun 2026</td>
-              <td><strong>Learn C++ Programming - Beginner to Advance</strong></td>
-              <td>Udemy</td>
-              <td>
-                <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); display: block;">ID: UC-85875885-9317-49a5-896c-d19e5ea16865</span>
-                <a href="https://www.udemy.com/certificate/UC-85875885-9317-49a5-896c-d19e5ea16865/" target="_blank" style="text-decoration: underline; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;">VERIFY CREDENTIAL ↗</a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ACTIVITIES -->
-    <section id="activities" class="section">
-      <div class="section-header">
-        <h3 class="section-title">ACTIVITIES</h3>
-      </div>
-
-      <ul style="padding-left: 1.2rem; font-size: 0.95rem;">
-        <li style="margin-bottom: 0.6rem;">
-          <strong>Student Member:</strong> Instrument Society of India (ISOI), IISc Bangalore Chapter (Nov 2023 – Oct 2027).
-        </li>
-        <li style="margin-bottom: 0.6rem;">
-          <strong>Community Volunteer:</strong> Organized and supported blood-donation drives through school and community initiatives, facilitating donor engagement and community welfare.
-        </li>
-      </ul>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <span>Copyright © 2026 Samay Thakur. All rights reserved.</span>
-      <span>Bengaluru, India</span>
-    </footer>
-
-  </main>
-</div>
-
-<!-- LIGHTBOX MODAL -->
-<div class="lightbox-modal" id="lightboxModal">
-  <img id="lightboxImg" src="" alt="Expanded View">
-</div>
-
-<!-- SCRIPTS -->
+<script src="content.js"></script>
 <script>
-const appContainer = document.getElementById('appContainer');
-const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
-const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+{
+const $=i=>document.getElementById(i), S=SITE;
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+for(const n of document.querySelectorAll('[data-t]')) n.textContent=S[n.dataset.t];
+for(const n of document.querySelectorAll('[data-h]')) n.href=S[n.dataset.h];
+$('mail').textContent=S.email; $('mail').href='mailto:'+S.email;
+$('foot').textContent=`© ${new Date().getFullYear()} ${S.name}, ${S.location}`;
 
-// Auto-adjust initial sidebar state based on screen size (Open on desktop/tablet, closed on mobile)
-function applyInitialLayout() {
-  if (window.innerWidth <= 900) {
-    appContainer.classList.add('sidebar-closed');
-    sidebarToggleBtn.textContent = '☰';
-  } else {
-    appContainer.classList.remove('sidebar-closed');
-    sidebarToggleBtn.textContent = '✕';
-  }
-}
+const P=S.projects.filter(p=>!p.hidden), isVid=m=>/\.(mp4|webm)$/i.test(m[0]);
+const pics=p=>(p.media||[]).filter(m=>!isVid(m));
+const shot=(p,i,m)=>`<button class="shot" data-p="${p}" data-i="${i}" aria-label="Enlarge: ${e(m[1])}"><img loading="lazy" src="${e(m[0])}" alt="${e(m[1])}"></button>`;
+$('list').innerHTML=P.map((p,n)=>{
+  const im=pics(p), rest=(p.media||[]).filter(m=>m!==im[0]);
+  return `<article class="proj" data-type="${e(p.type)}">
+  ${im[0]?shot(n,0,im[0]):p.steps?`<ol class="steps">${p.steps.map(s=>`<li>${e(s)}</li>`).join('')}</ol>`:'<div></div>'}
+  <div><h3>${e(p.title)}</h3>${p.context?`<p class="ctx">${e(p.context)}</p>`:''}<p class="sum">${e(p.summary)}</p>
+  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
+  <div class="row"><button class="open" aria-expanded="false" aria-controls="more${n}" aria-label="Show details of ${e(p.title)}">Show details</button>${p.code?`<a class="btn" href="${e(p.code)}" aria-label="View ${e(p.title)} on GitHub">View on GitHub</a>`:''}</div></div>
+  <div class="more" id="more${n}" hidden><p class="tools">${p.tools?`<b>Tools</b>${e(p.tools)}`:''}</p><ul>${p.details.map(d=>`<li>${e(d)}</li>`).join('')}</ul>
+  ${rest.length?`<div class="pics">${rest.map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(n,im.indexOf(m),m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div>`:''}</div>
+  </article>`}).join('');
 
-applyInitialLayout();
+$('chips').innerHTML=['All',...S.filters].map((f,i)=>`<button aria-pressed="${!i}" data-f="${e(f)}">${e(f)}</button>`).join('');
+$('chips').onclick=v=>{const b=v.target.closest('button');if(!b)return;
+  for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);
+  for(const a of $('list').children)a.hidden=b.dataset.f!=='All'&&a.dataset.type!==b.dataset.f};
 
-function toggleSidebar() {
-  appContainer.classList.toggle('sidebar-closed');
-  const isClosed = appContainer.classList.contains('sidebar-closed');
-  sidebarToggleBtn.textContent = isClosed ? '☰' : '✕';
-  
-  if (window.innerWidth <= 900) {
-    if (!isClosed) {
-      sidebarBackdrop.classList.add('active');
-    } else {
-      sidebarBackdrop.classList.remove('active');
-    }
-  }
-}
+$('time').innerHTML=S.timeline.map(t=>`<li><span>${e(t[0])}</span><div><b>${e(t[1])}</b>${e(t[2])}${t[3]?`<br>${e(t[3])}`:''}</div></li>`).join('');
+$('skl').innerHTML=S.skills.map(k=>`<div><dt>${e(k[0])}</dt><dd>${e(k[1])}</dd></div>`).join('');
+$('cert').innerHTML=S.certificates.map(c=>`<li><b>${e(c[0])}</b>${e(c[1])}. <a href="${e(c[2])}">Verify certificate</a></li>`).join('');
 
-if (sidebarToggleBtn) {
-  sidebarToggleBtn.addEventListener('click', toggleSidebar);
-}
+let cur=[],at=0;
+const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt=$('cap').textContent=cur[at][1];$('prev').hidden=$('next').hidden=cur.length<2};
+$('list').onclick=v=>{
+  const o=v.target.closest('.open'),s=v.target.closest('.shot');
+  if(o){const m=$(o.getAttribute('aria-controls')),on=m.hidden;m.hidden=!on;o.setAttribute('aria-expanded',on);
+    const w=on?'Hide details':'Show details';o.textContent=w;o.setAttribute('aria-label',o.getAttribute('aria-label').replace(/^\S+ details/,w));
+    if(!on)m.querySelectorAll('video').forEach(x=>x.pause())}
+  if(s){cur=pics(P[s.dataset.p]);show(+s.dataset.i);$('box').showModal()}};
+$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
+$('box').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};
+$('box').onclick=v=>{if(v.target===$('big'))$('box').close()};
 
-if (sidebarBackdrop) {
-  sidebarBackdrop.addEventListener('click', toggleSidebar);
-}
-
-// Close mobile sidebar on navigating to a section link
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    if (window.innerWidth <= 900 && !appContainer.classList.contains('sidebar-closed')) {
-      toggleSidebar();
-    }
-  });
-});
-
-// Lightbox
-const lightboxModal = document.getElementById('lightboxModal');
-const lightboxImg = document.getElementById('lightboxImg');
-
-document.querySelectorAll('.clickable-image').forEach(img => {
-  img.addEventListener('click', () => {
-    lightboxImg.src = img.src;
-    lightboxModal.classList.add('active');
-  });
-});
-
-lightboxModal.addEventListener('click', () => {
-  lightboxModal.classList.remove('active');
-});
-
-// Theme Switcher (Starts in Light Mode)
-const themeToggleBtn = document.getElementById('themeToggleBtn');
-themeToggleBtn.addEventListener('click', () => {
-  const currentTheme = document.documentElement.getAttribute('data-theme');
-  const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', targetTheme);
-  themeToggleBtn.textContent = targetTheme === 'dark' ? '☀️' : '🌙';
-});
-
-// Search Filter - Non-destructive content filtering
-const searchBtn = document.getElementById('searchBtn');
-const searchOverlay = document.getElementById('searchOverlay');
-const closeSearchBtn = document.getElementById('closeSearchBtn');
-const searchInput = document.getElementById('searchInput');
-const mainContent = document.getElementById('mainContent');
-
-searchBtn.addEventListener('click', () => {
-  searchOverlay.classList.add('active');
-  searchInput.focus();
-});
-
-closeSearchBtn.addEventListener('click', () => {
-  searchOverlay.classList.remove('active');
-  searchInput.value = '';
-  resetSearchFilter();
-});
-
-searchInput.addEventListener('input', (e) => {
-  const query = e.target.value.trim().toLowerCase();
-  if (query.length < 2) {
-    resetSearchFilter();
-    return;
-  }
-  performSearchFilter(query);
-});
-
-function performSearchFilter(query) {
-  clearHighlights();
-
-  const sections = document.querySelectorAll('.section');
-
-  sections.forEach(section => {
-    const sectionText = section.innerText.toLowerCase();
-    const matchesSection = sectionText.includes(query);
-
-    const projectCards = section.querySelectorAll('.project-card');
-    let matchedCardsCount = 0;
-    projectCards.forEach(card => {
-      if (card.innerText.toLowerCase().includes(query)) {
-        card.classList.remove('search-hidden');
-        matchedCardsCount++;
-      } else {
-        card.classList.add('search-hidden');
-      }
-    });
-
-    const tableRows = section.querySelectorAll('.academic-table tbody tr');
-    let matchedRowsCount = 0;
-    tableRows.forEach(row => {
-      if (row.innerText.toLowerCase().includes(query)) {
-        row.classList.remove('search-hidden');
-        matchedRowsCount++;
-      } else {
-        row.classList.add('search-hidden');
-      }
-    });
-
-    const skillBoxes = section.querySelectorAll('.skill-box');
-    let matchedBoxesCount = 0;
-    skillBoxes.forEach(box => {
-      if (box.innerText.toLowerCase().includes(query)) {
-        box.classList.remove('search-hidden');
-        matchedBoxesCount++;
-      } else {
-        box.classList.add('search-hidden');
-      }
-    });
-
-    if (matchesSection) {
-      section.classList.remove('search-hidden');
-      if (projectCards.length > 0 && matchedCardsCount === 0) {
-        projectCards.forEach(card => card.classList.remove('search-hidden'));
-      }
-      if (tableRows.length > 0 && matchedRowsCount === 0) {
-        tableRows.forEach(row => row.classList.remove('search-hidden'));
-      }
-      if (skillBoxes.length > 0 && matchedBoxesCount === 0) {
-        skillBoxes.forEach(box => box.classList.remove('search-hidden'));
-      }
-      highlightMatches(section, query);
-    } else {
-      section.classList.add('search-hidden');
-    }
-  });
-}
-
-function resetSearchFilter() {
-  clearHighlights();
-  document.querySelectorAll('.section, .project-card, .academic-table tbody tr, .skill-box').forEach(el => {
-    el.classList.remove('search-hidden');
-  });
-}
-
-function highlightMatches(element, query) {
-  const textNodes = getTextNodes(element);
-  textNodes.forEach(node => {
-    const parent = node.parentNode;
-    if (['SCRIPT', 'STYLE', 'INPUT', 'MARK'].includes(parent.tagName) || parent.id === 'searchOverlay') return;
-    
-    const text = node.nodeValue;
-    const lowerText = text.toLowerCase();
-    const index = lowerText.indexOf(query);
-
-    if (index !== -1) {
-      const span = document.createElement('span');
-      const before = text.substring(0, index);
-      const match = text.substring(index, index + query.length);
-      const after = text.substring(index + query.length);
-
-      span.innerHTML = `${before}<mark class="search-highlight">${match}</mark>${after}`;
-      parent.replaceChild(span, node);
-    }
-  });
-}
-
-function clearHighlights() {
-  const marks = mainContent.querySelectorAll('mark.search-highlight');
-  marks.forEach(mark => {
-    const parent = mark.parentNode;
-    parent.replaceChild(document.createTextNode(mark.textContent), mark);
-    parent.normalize();
-  });
-}
-
-function getTextNodes(element) {
-  let textNodes = [];
-  for (let node of element.childNodes) {
-    if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '') {
-      textNodes.push(node);
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      textNodes = textNodes.concat(getTextNodes(node));
-    }
-  }
-  return textNodes;
+$('wipe').oninput=v=>$('lens').style.setProperty('--x',v.target.value+'%');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.email);$('copy').textContent='Email copied'}catch{$('copy').textContent='Select the address above to copy it'}setTimeout(()=>$('copy').textContent='Copy email',2500)};
+const links=[...document.querySelectorAll('.top a[href^="#"]')];
+const io=new IntersectionObserver(n=>n.forEach(x=>{if(x.isIntersecting)links.forEach(l=>l.hash==='#'+x.target.id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -60%'});
+links.forEach(l=>io.observe($(l.hash.slice(1))));
 }
 </script>
-
 </body>
 </html>
