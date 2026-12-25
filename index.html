@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samay Thakur portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Eight projects shown as picture cards each open as their own page with problem, approach, results and limits, followed by education, skills linked to projects, certificates and contact. White and light gray pages with black text, full-color project pictures, blue links, and a draggable bread photo with an AI heatmap.">
+<meta name="claude:search" content="Personal portfolio website of Samay Thakur, an engineering student in Bengaluru. Eight projects shown as picture cards each open as their own page with problem, approach, results and limits, followed by education, skills linked to projects, certificates and contact. White and light gray pages with black text, full-color project pictures, blue links, and a short personal introduction beside a project photo.">
 <meta name="description" content="Samay Thakur, Electronics & Instrumentation Engineering student in Bengaluru. Case studies in AI, product and program management, and automation.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d1d1f'/><circle cx='16' cy='16' r='8' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ figcaption a,.rec a,.next a,.crumb a{color:var(--blue);text-decoration:none}figc
 <main id="homepage">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,64px)}
-.hero .say{display:grid;gap:22px}.hero .say>p{font-size:19px;max-width:52ch}
+.hero .say{display:grid;gap:22px}.hero h1{font-size:clamp(44px,6vw,80px)}.hi{display:grid;gap:14px;font-size:20px;line-height:1.55;max-width:46ch}.hero figure img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:18px}.quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;border-top:1px solid var(--line);padding-top:22px}.quick dt{font-size:15px;color:var(--soft)}.quick dd{line-height:1.45}
 .lens{position:relative;aspect-ratio:1;overflow:hidden;--x:46%;background:#fff;border:1px solid var(--line);border-radius:18px}
 .lens img{position:absolute;inset:0;width:100%;height:100%}
 .lens .heat{clip-path:inset(0 0 0 var(--x))}
@@ -56,16 +56,14 @@ figcaption a,.rec a,.next a,.crumb a{color:var(--blue);text-decoration:none}figc
 .lens i::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;border:3px solid #000}
 .lens input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .lens:focus-within{outline:3px solid var(--ink);outline-offset:3px}
-.hero figcaption{font-size:15px;color:var(--soft);margin-top:10px}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero .say>p{font-size:17px}}
+.hero figcaption,.cover figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hi{font-size:18px}.quick{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap hero" id="home">
-  <div class="say"><h1 data-t="headline"></h1><p data-t="intro"></p>
-  <div class="row"><a class="btn main" href="#projects">See projects</a><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a></div></div>
-  <figure><div class="lens" id="lens">
-    <img src="media/hero_photo.jpg" alt="A slice of bread with patches of mold"><img class="heat" src="media/hero_heatmap.jpg" alt="The same slice with a heatmap, hottest over the largest patch of mold">
-    <i></i><input id="wipe" type="range" min="4" max="96" value="46" aria-label="Compare the photo with the model’s view"></div>
-    <figcaption><span data-t="heroCaption"></span> <a id="herolink">Read the case study</a></figcaption></figure>
+  <div class="say"><h1 data-t="hello"></h1><div class="hi" id="intro"></div>
+  <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" data-h="linkedin">LinkedIn</a><a class="btn" data-h="github">GitHub</a></div></div>
+  <figure id="photo"></figure>
+  <dl class="quick" id="quick"></dl>
 </section>
 
 <style>
@@ -105,7 +103,7 @@ figcaption a,.rec a,.next a,.crumb a{color:var(--blue);text-decoration:none}figc
 <style>
 .crumb{padding-block:20px 0}.case .head{padding-block:20px 32px;display:grid;gap:14px}.case .head .lead{font-size:20px;line-height:1.5;max-width:60ch}
 .sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px 32px;padding-block:22px;border-block:1px solid var(--line)}.sheet dt{font-size:15px;color:var(--soft)}.sheet dd{line-height:1.45}
-.cover{margin-top:36px}.cover .shot{aspect-ratio:auto;max-height:560px}.cover .shot img{max-height:560px;object-fit:contain}.cover .steps{height:300px;border-radius:12px;overflow:hidden}
+.cover{margin-top:36px}.cover .lens{max-width:520px}.cover .shot{aspect-ratio:auto;max-height:560px}.cover .shot img{max-height:560px;object-fit:contain}.cover .steps{height:300px;border-radius:12px;overflow:hidden}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:32px}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.facts dd{font-size:clamp(23px,3.4vw,44px);font-weight:600;font-stretch:84%;line-height:1.15}.facts dt{font-size:16px;line-height:1.4;color:var(--soft);max-width:26ch}
 .body{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:40px clamp(24px,5vw,72px);border-top:1px solid var(--line);padding-block:40px}
@@ -154,7 +152,9 @@ const steps=p=>`<ol class="steps">${p.steps.map(s=>`<li>${e(s)}</li>`).join('')}
 const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 
 // Homepage
-$('herolink').href='#'+S.heroProject;
+$('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
+$('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}"><figcaption>${e(S.photo[1])}</figcaption>`;
+$('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}</dd></div>`).join('');
 const card=p=>{const m=pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(card).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
@@ -172,14 +172,14 @@ const sec=(s,i)=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<se
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table><thead><tr>${s.table[0].map(c=>`<th scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody>${s.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null;
-const page=p=>{open=p;const im=pics(p),top=p.steps?null:im[0],n=P[(P.indexOf(p)+1)%P.length],g=p.media.some(m=>m!==top);
+const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],g=p.media.some(m=>m!==top);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}"><img src="${e(m[0])}" alt="${e(m[1])}"></button>`;
  const gt=p.media.some(isVid)?'Images and video':'Images';
  const titles=[...p.sections.map(s=>s.title),...(g?[gt]:[])];
  $('case').innerHTML=`<p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="soft">${e(p.subtitle)}</p><p class="lead">${e(p.summary)}</p><div class="row">${p.links.map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
  <dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>
- ${top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
+ ${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="Before"><img class="heat" src="${e(p.compare[1])}" alt="After"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="body"><ul class="toc" aria-label="On this page">${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul>
  <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
@@ -207,7 +207,7 @@ $('case').onclick=v=>{const s=v.target.closest('.shot'),t=v.target.closest('[dat
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
 $('box').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};
 
-$('wipe').oninput=v=>$('lens').style.setProperty('--x',v.target.value+'%');
+$('case').addEventListener('input',v=>{const l=v.target.closest('.lens');if(l)l.style.setProperty('--x',v.target.value+'%')});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.email);$('copy').textContent='Email copied'}catch{$('copy').textContent='Select the address above to copy it'}setTimeout(()=>$('copy').textContent='Copy email',2500)};
 }
 </script>
