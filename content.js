@@ -36,8 +36,8 @@ const SITE = {
   projects: [
     {
       id: "smartqc",
-      title: "SmartQC",
-      subtitle: "On-device visual quality inspection",
+      title: "SmartQC: On-Device Visual Quality Inspection",
+      subtitle: "Windows app for bread mold inspection",
       type: "AI and data",
       featured: true,
       summary: "A Windows app that finds mold on bread from a photo, shows what it looked at, and asks a person when it isn’t sure.",
@@ -63,8 +63,8 @@ const SITE = {
     },
     {
       id: "cynlr-program-plan",
-      title: "CynLr robotics program plan",
-      subtitle: "Engineering program management case study",
+      title: "CynLr Engineering Program Management (EPM) Proof of Concept",
+      subtitle: "Program plan for robotic track and grasp",
       type: "Product and program",
       featured: true,
       summary: "An open-ended robotics brief, tracking and grasping moving objects, turned into a program plan teams could start from.",
@@ -88,7 +88,7 @@ const SITE = {
     },
     {
       id: "product-space-growth",
-      title: "Product Space growth strategy",
+      title: "Product Space Interview Growth Strategy",
       subtitle: "Product strategy proposal",
       type: "Product and program",
       summary: "A plan to turn interviews people watch once into something they come back to practise every week.",
@@ -109,10 +109,10 @@ const SITE = {
     },
     {
       id: "nifty-50-prediction",
-      title: "NIFTY 50 price prediction",
-      subtitle: "Time-series forecasting with an LSTM",
+      title: "Stock Market Price Prediction & Analysis Using Python",
+      subtitle: "Next-day NIFTY 50 forecasting with an LSTM",
       type: "AI and data",
-      summary: "A model that predicts the next day’s closing price, and a clear look at where it falls short.",
+      summary: "A model that predicts the next day’s NIFTY 50 closing price, and a clear look at where it falls short.",
       result: "1.62% average error, but only 52% of directions right",
       info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit-learn, yfinance"]],
       links: [["Source code", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"]],
@@ -127,8 +127,8 @@ const SITE = {
     },
     {
       id: "thermal-power-plant-plc",
-      title: "Thermal power plant automation",
-      subtitle: "Sequential control in PLC ladder logic",
+      title: "Automation of Thermal Power Plant Using PLC Ladder Logic",
+      subtitle: "Safe startup and shutdown sequence",
       type: "Automation",
       summary: "A PLC program that starts nine power plant machines in a safe order from one button, and stops them all with another.",
       result: "9 machines started in sequence, 5 seconds apart",
@@ -145,17 +145,17 @@ const SITE = {
     },
     {
       id: "bread-quality-indicator",
-      title: "Bread quality indicator",
+      title: "AI-Based Bread Quality Indicator System",
       subtitle: "Gas sensing and camera AI on low-cost hardware",
       type: "Hardware",
       summary: "A gas sensor and a small camera that work together to catch spoiled bread and raise an alert.",
       result: "Working prototype with light, buzzer and web alerts",
       info: [["Made for", "Mini project, B.E. EIE"], ["When", "June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
       links: [["Source code", GH + "AI-Based-Bread-Quality-Indicator-System"]],
-      facts: [["2", "signals combined: gas and image"], ["3", "alerts: LED, buzzer and dashboard"], ["Offline", "keeps working without the cloud"]],
+      facts: [["2", "signals combined: gas and image"], ["3", "alerts: LED, buzzer and dashboard"], ["Local", "runs over Wi-Fi with no cloud service"]],
       sections: [
         { title: "Problem", text: ["A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it. Using both covers more cases than either one alone."] },
-        { title: "How it works", list: ["The MQ-135 sensor tracks gases released as bread spoils, including ammonia, CO₂ and VOCs.", "The ESP32-CAM takes a photo, and a MobileNetV2 model labels it fresh or moldy.", "Both readings are combined into one decision.", "If the bread is spoiled, a red LED and buzzer switch on and the Flask dashboard updates over Wi-Fi."] },
+        { title: "How it works", list: ["The MQ-135 sensor tracks gases released as bread spoils, including ammonia, CO₂ and VOCs.", "The ESP32-CAM takes a photo, and a MobileNetV2 model running on a laptop labels it fresh or moldy.", "Both readings are combined into one decision.", "If the bread is spoiled, a red LED and buzzer switch on and the Flask dashboard updates over Wi-Fi."] },
         { title: "Results", text: ["The prototype ran in real time. Gas readings rose clearly as samples went from fresh to moldy, and the image model told the two apart.", "SmartQC, built later, covers the image side with full measurements."] },
         { title: "Limits", list: ["The gas threshold is fixed and would need calibration for other rooms and breads.", "Image results depend on lighting and camera position."] }
       ],
@@ -163,7 +163,7 @@ const SITE = {
     },
     {
       id: "water-level-control",
-      title: "Automatic water level control",
+      title: "Automatic Water Level Control System",
       subtitle: "Embedded sensing and pump control",
       type: "Hardware",
       summary: "An Arduino that measures a tank without touching the water and switches the pump by itself.",
