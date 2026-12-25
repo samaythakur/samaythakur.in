@@ -95,3 +95,5 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 #skills .rec+.group{margin-top:40px}
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:44px;font-size:15px;color:#bdbdbd}
 .next span a{text-decoration:underline;text-decoration-thickness:1px}
+.qa{border-bottom:1px solid var(--line)}.qa details{border-top:1px solid var(--line)}.qa summary{cursor:pointer;font-weight:600;padding:14px 36px 14px 0;list-style:none;position:relative;line-height:1.4}.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"+";position:absolute;right:8px;top:8px;font-size:24px;font-weight:400;color:var(--accent)}.qa [open]>summary::after{content:"\2212"}.qa summary:hover{color:var(--accent)}.qa p{padding-bottom:16px}
+#sec0 p{font-size:19px;line-height:1.6}
