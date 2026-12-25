@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://samaythakur.vercel.app/sitemap.xml
