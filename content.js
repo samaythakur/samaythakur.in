@@ -181,7 +181,7 @@ const SITE = {
       facts: [["1.62%", "average price error (MAPE)"], ["52%", "of up or down moves called right"], ["274", "trading days in the test period"]],
       brief: [
         ["Problem", "Can a neural network use past prices to say something useful about tomorrow’s NIFTY 50 close?"],
-        ["What we did", "Collected six years of data, analyzed it, trained an LSTM and tested it on the most recent period."],
+        ["My part", "In a team of two, I collected the data, wrote the code, trained the LSTM and wrote the report."],
         ["Outcome", "1.62% average price error, but only 52% of up or down moves called right."],
         ["Main limit", "It was not compared with a simple guess, so it should not be used for trading."]
       ],
@@ -214,7 +214,7 @@ const SITE = {
       facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
       brief: [
         ["Problem", "Power plant machines must start in a strict order. Starting them by hand invites mistakes."],
-        ["What we did", "Wrote a ladder logic program that starts nine machines in sequence and stops them together."],
+        ["My part", "In a team of three, I planned the machine order, wrote the ladder logic, tested it and wrote the report."],
         ["Outcome", "19 rungs of logic, with a 5-second wait between machines, documented in a report."],
         ["Main limit", "It moves on after a set time, without checking sensors."]
       ],
@@ -247,7 +247,7 @@ const SITE = {
       facts: [["2", "signals combined: gas and image"], ["5 s", "between image checks"], ["3", "alerts: LED, buzzer and dashboard"]],
       brief: [
         ["Problem", "A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it."],
-        ["What we did", "Combined both on low-cost hardware, with an image model running on a laptop."],
+        ["My part", "In a team of four, I shared the wiring, trained the image model, made the web page and wrote the report."],
         ["Outcome", "A working prototype that raises a light, a buzzer and a web alert."],
         ["Main limit", "We did not measure how often the whole system is right."]
       ],
@@ -280,7 +280,7 @@ const SITE = {
       facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["Automatic", "pump switching, with no one watching"]],
       brief: [
         ["Problem", "Tanks overflow when someone forgets to switch off the pump."],
-        ["What we did", "Built a controller that measures the water level and switches the pump by itself."],
+        ["My part", "In a team of four, I wrote the Arduino code and the report, and shared the wiring and testing."],
         ["Outcome", "A bench prototype that reacts to “full” and “empty” distances."],
         ["Main limit", "It was tested on a bench, not on a real tank."]
       ],
@@ -332,7 +332,7 @@ const SITE = {
 
   // [dates, title, place, note]
   experience: [
-    ["Aug 2024", "CPS & IoT intern", "Intra-institutional internship, MSRIT", "Built and tested an automatic water level control system in a team of four, using Arduino, an ultrasonic sensor and C++."]
+    ["Aug 2024", "CPS & IoT intern", "Intra-institutional internship, MSRIT", "Built and tested an automatic water level control system in a team of four, using Arduino and an ultrasonic sensor. I wrote the C++ code."]
   ],
   education: [
     ["Oct 2023 – present", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "SGPA 7.95 in the latest semester. CGPA 7.25 overall."],
