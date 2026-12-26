@@ -17,7 +17,8 @@
     flow: [["Step", "What happens"], ["Step", "What happens"]]
     qa: [["Question?", "Short answer"]]
     files: [["Name", "What is in it", "https://link"]]
-  "short" is the 30-second version. "story" is the start-to-end explanation: ["Step", ["Point", "Point"]].
+  "short" is the 30-second version. "story" is the start-to-end explanation: ["Step", "Paragraph"].
+  Add points only where they help: ["Step", "Paragraph", [["Bold words", "Point"], ["Bold words", "Point"]]].
   "brief" is used in the "Compare all projects" table on the homepage.
 */
 const GH = "https://github.com/samaythakur/";
@@ -67,17 +68,17 @@ const SITE = {
         ["Outcome", "97 of 98 photos it had not trained on classified correctly. Unsure results go to a person."],
         ["Main limit", "Trained and tested on bread only, and not yet run on a Snapdragon NPU."]
       ],
-      short: "SmartQC is a Windows app that looks at a photo of bread and says good or defective. It runs on a normal laptop with no internet, shows what it looked at, and asks a person when it isn’t sure. On 98 photos it had not trained on, it made one mistake.",
+      short: "SmartQC is a Windows app that looks at a photo of bread and says good or defective. It runs on a normal laptop with no internet, shows what it looked at, and asks a person when it is not sure. On 98 photos it had not trained on, it made one mistake.",
       story: [
-        ["The problem", ["Small food makers check bread by eye. People get tired, so some bad pieces pass.", "Inspection machines cost too much. Cloud AI needs internet, costs money per scan and sends photos off-site."]],
-        ["The basic idea", ["A person finds mold by looking at color and texture. A photo holds the same information as numbers.", "So if a program sees enough labeled photos, it can learn which patterns mean mold."]],
-        ["What I chose, and why", ["A laptop, not the cloud: it works without internet, and photos stay private.", "MobileNetV2, a small model: it already knows shapes and textures, so 649 photos were enough to start with.", "A “not sure” answer: passing moldy bread is worse than checking good bread twice."]],
-        ["How it works", ["The app takes a photo and resizes it to 224 × 224, the size the model expects.", "The model gives good or defective, with a confidence.", "Below 70%, a person decides. 70% is a starting point, and the user can change it.", "A heatmap shows which part of the photo led to the decision."]],
-        ["How I tested it", ["I trained on 80% of the photos and tested on the other 20%, because a model must be tested on photos it has not seen.", "Then I found repeated photos: 31 test photos had a copy in training. I removed them and tested again."]],
-        ["The result", ["97 of 98 photos right. No fresh slice was rejected, and one moldy slice was called good.", "About 4.5 milliseconds per photo on a laptop."]],
-        ["Where it can fail", ["Something that is not bread: it still says good or defective, because it knows only those two.", "Different lighting or kitchens: I have not tested this.", "Snapdragon laptops: the model is compiled for them but has not run on one."]],
-        ["What I would do next", ["Collect new photos from a real kitchen, because 98 is a small test.", "Then try it with a few food makers."]],
-        ["What I learned", ["Check for repeated data before trusting a score."]]
+        ["The problem", "Small food producers usually inspect bread by eye. People become tired, so some defective pieces pass unnoticed. Industrial inspection machines are too expensive for them, and cloud-based AI requires internet access and sends their photos off-site."],
+        ["The basic idea", "A person recognizes mold by its color and texture. A photo contains the same information in the form of numbers. Therefore, a program that studies enough labeled photos can learn which patterns indicate mold."],
+        ["What I chose, and why", "I made three main decisions, each for a specific reason.", [["Laptop instead of cloud", "It works without internet, and the photos remain private."], ["MobileNetV2", "It is a small model that already recognizes shapes and textures, so 649 photos were enough to begin with."], ["An “uncertain” result", "Passing moldy bread is a worse mistake than checking good bread twice."]]],
+        ["How it works", "The application takes a photo, resizes it to the size the model expects, and classifies it as good or defective with a confidence score. If the confidence is below 70%, the decision is left to a person. A heatmap shows which part of the photo influenced the result."],
+        ["How I tested it", "I trained the model on 80% of the photos and tested it on the remaining 20%, because a model must be judged on photos it has not seen. I later found that 31 test photos had copies in the training set, so I removed them and tested again."],
+        ["The result", "The model performed well on this small test.", [["97 of 98", "photos were classified correctly."], ["0 of 40", "fresh slices were wrongly rejected."], ["1", "moldy slice was incorrectly called good."], ["4.5 ms", "was the typical time per photo on a laptop."]]],
+        ["What can go wrong", "The model knows only bread, so it would still label any other object as good or defective. I have not tested it under different lighting or in other kitchens. It has been compiled for Snapdragon laptops but has not yet run on one."],
+        ["What I would do next", "I would collect new photos from a real kitchen, because 98 photos is a small test. I would then try the application with a few food producers."],
+        ["What I learned", "Repeated data should be checked for before a score is trusted."]
       ],
       sections: [
         {title: "How it works", flow: [["Capture", "Webcam frame or uploaded photo"], ["Prepare", "Resize to 224 × 224 and normalize"], ["Classify", "MobileNetV2 model through ONNX Runtime"], ["Check confidence", "Below 70% is marked uncertain"], ["Show and log", "Result, heatmap and saved history"]]},
@@ -118,14 +119,13 @@ const SITE = {
       ],
       short: "CynLr gave me a robotics brief: follow moving objects on a conveyor, then pick them up. I did not build the robot. I planned the program: 138 tasks, 604 estimated hours, the risks, and the points where the team decides to go on or stop.",
       story: [
-        ["The problem", ["A robot must follow a moving object and then pick it up.", "It needs robotics, vision, software, mechanical, electronics, purchasing and outside suppliers. If they work in the wrong order, time and money are lost.", "My job was the plan, not the robot."]],
-        ["The basic idea", ["To pick up a moving object, the robot must first know where it is. So tracking comes before grasping.", "To track well, the camera must measure positions correctly. So calibration comes before tracking.", "The order of the plan comes from this."]],
-        ["What I decided, and why", ["Two phases: first follow the object, then grasp it.", "A review in between, because grasping needs 192 hours and should not start on weak tracking."]],
-        ["How I built the plan", ["I broke the work down until each piece was small enough to give to one role: 9 workstreams, 41 activities and 97 subtasks.", "I marked what has to wait for what.", "I estimated hours for 31 pieces of work, by the skill needed. The total is 604 hours."]],
-        ["What can go wrong", ["Imported parts come late: do other work first, look for a substitute and raise it at the review.", "Tracking is not good enough: stay in Phase 1, find the cause and test again.", "A team is blocked: name the problem, find who is responsible, judge the delay, then fix or escalate.", "Safety: check emergency stop, safe zones and movement limits before full testing."]],
-        ["How we would know it is working", ["21 measures. 13 warn early, such as open blockers. 8 show the final result, such as grasping success.", "Early ones matter more day to day, because there is still time to act."]],
-        ["What is missing", ["Owners, dates and target numbers, because these need the real team.", "The hours are first estimates. I would check them with each team lead."]],
-        ["What I learned", ["Prove the risky basic step before spending on the next one."]]
+        ["The problem", "A robot must follow a moving object and then pick it up. This requires robotics, vision, software, mechanical, electronics and purchasing teams, along with outside suppliers. If they work in the wrong order, time and money are lost. My responsibility was the program plan, not the robot itself."],
+        ["The basic idea", "A robot cannot pick up an object unless it knows where the object is, so tracking must come before grasping. Tracking is reliable only if the camera measures positions correctly, so calibration must come before tracking. The order of the whole plan follows from this."],
+        ["What I decided, and why", "I divided the program into two phases: the first proves that the robot can follow an object, and the second adds grasping. I placed a review between them, because grasping needs an estimated 192 hours and should not begin on weak tracking."],
+        ["How I built the plan", "I divided the work into pieces small enough to assign to one role, marked which tasks must wait for others, and estimated the hours by the skill required.", [["138 tasks", "9 workstreams with 41 activities and 97 subtasks."], ["604 hours", "estimated across 31 sub-activities."], ["21 measures", "13 give an early warning, and 8 show the final result."]]],
+        ["What can go wrong", "The plan includes a response for each main risk.", [["Late parts", "Move independent work forward, look for a substitute, and raise the impact at the next review."], ["Weak tracking", "Stay in Phase 1, find the cause, and test again."], ["A blocked team", "Identify who is responsible, assess the delay, and escalate if it remains open."], ["Safety", "Check the emergency stop, safe zones and movement limits before full testing."]]],
+        ["What is missing", "The tasks do not yet have owners or dates, and the measures do not have target numbers, because these must be agreed with the real team. The hours are first estimates, and I would confirm them with each team lead."],
+        ["What I learned", "The basic step with the most risk should be proven before money is spent on the next one."]
       ],
       sections: [
         {title: "How I approached it", flow: [["Split into phases", "Track first, then track and grasp"], ["Break down the work", "9 workstreams, 138 tasks"], ["Map dependencies", "Inside the project and outside it"], ["Estimate effort", "31 sub-activities, matched to skills"], ["Set risks and KPIs", "What could slip, and how we would know"], ["Add review gates", "Go, no-go or revise"]]},
@@ -165,17 +165,16 @@ const SITE = {
         ["Outcome", "A 7-page proposal with five experiments, each with a clear rule to ship or stop."],
         ["Main limit", "I had no access to the product or its data, so targets are hypotheses."]
       ],
-      short: "This is a product strategy proposal for Product Space. People watch an interview video once and don’t come back. My plan turns each interview into practice: watch, answer the same question, compare, and track progress. I had no access to their data, so every idea is a small test.",
+      short: "This is a product strategy proposal for Product Space. People watch an interview video once and do not come back. My plan turns each interview into practice: watch, answer the same question, compare, and track progress. I had no access to their data, so every idea is a small test.",
       story: [
-        ["The problem", ["Learners watch an interview video once and don’t come back.", "Free interviews are everywhere, so making more videos won’t fix it."]],
-        ["The basic idea", ["People return to something when it helps them move forward and they can see it.", "Watching feels useful, but it doesn’t show if you are improving. Practice does.", "So the interview should be the start of practice, not the end."]],
-        ["Who I chose first", ["Final-year students and career switchers, because they have an interview coming and need to practice now."]],
-        ["What I would build, and why", ["Practice first: answer the question the guest was asked, then compare. It has high impact and low effort.", "Interviews sorted by target role, because people look for their own goal.", "Verified guests and one fixed format, because people act only on advice they trust.", "A weekly release, because a fixed day builds a habit."]],
-        ["How I would measure it", ["I count learners who come back in a later week, not views. Autoplay and clips raise views without any learning."]],
-        ["How I would test it", ["Give the feature to one group and not to another. Otherwise I can’t tell if the feature worked or the people were already motivated.", "Keep the practice question if 20% start it and more people return within 7 days. If not, stop and try the next idea.", "90 days: measure first, then launch, then grow what works."]],
-        ["What can go wrong", ["Few guests: start with past learners, and give each guest ready-made clips to share.", "Cost goes up: turn one recording into an interview, clips and practice questions."]],
-        ["What is missing", ["I had no access to their data and have not interviewed learners. So the causes and targets are guesses to check in the first month."]],
-        ["What I learned", ["Decide when to stop an idea before the test starts."]]
+        ["The problem", "Learners watch an interview video once and do not return. Free interviews are available everywhere, so producing more videos would not solve this."],
+        ["The basic idea", "People return to something when it helps them improve and they can see that improvement. Watching a video does not show progress, but practice does. Therefore, the interview should be the beginning of practice, not the end."],
+        ["Who I chose first", "I chose final-year students and career switchers, because they have interviews approaching and need to practice now."],
+        ["What I would build, and why", "The plan rests on three ideas.", [["Practice", "The learner answers the same question as the guest and compares the two answers. It has high impact and needs little effort."], ["Role and routine", "Interviews are sorted by target role, and a new one is released each week to build a habit."], ["Trust", "Guests are verified and follow one standard format, because people act only on advice they trust."]]],
+        ["How I would measure it", "I would count the learners who return in a later week, not the number of views. Views can increase through autoplay and short clips without anyone learning."],
+        ["How I would test it", "I would give the feature to one group and compare it with a group that does not have it. Otherwise, the improvement could come from learners who were already motivated. The practice question would stay only if 20% of viewers start it and more of them return within seven days. The full plan covers 90 days: measure, launch, and then expand what works."],
+        ["What is missing", "I did not have access to the company’s data, and I have not interviewed learners. The causes and targets are therefore assumptions, and the first month is planned for testing them."],
+        ["What I learned", "The rule for stopping an idea should be decided before the test begins."]
       ],
       sections: [
         {title: "The learner’s path", flow: [["Discover", "A shelf for the target role"], ["Watch", "A structured interview"], ["Practice", "Answer the same question"], ["Compare", "See the practitioner’s answer"], ["Track", "Progress and the next interview"], ["Ask", "Suggest a question for the next guest"]]},
@@ -208,15 +207,15 @@ const SITE = {
       ],
       short: "We trained a model on six years of NIFTY 50 prices to predict the next day’s close. The average error was 1.62%, which looks good. But it got the direction right only 52% of the time, and simply guessing “same as today” does better. The real lesson was how to judge a model honestly.",
       story: [
-        ["The question", ["Can a model learn tomorrow’s NIFTY 50 price from past prices alone?", "I worked in a team of two. I collected the data, wrote the code, trained the model and wrote the report."]],
-        ["The basic idea", ["Prices come in order, so the order may hold a pattern.", "But tomorrow’s price is usually close to today’s. So a small error is easy to get, and it proves little.", "A useful model must beat the simplest guess: tomorrow equals today."]],
-        ["What we chose, and why", ["An LSTM, because it reads data in order and can keep or forget what it saw.", "Only the closing price, to keep the first model simple.", "A split by date, because a random split would let the model see the future."]],
-        ["How it works", ["We took 1,477 trading days, from 2019 to 2024, and scaled the prices from 0 to 1.", "The model reads 60 days and predicts the next one.", "It trained on the oldest 80% and was tested on the latest 274 days.", "To stop it from memorizing, we used dropout and stopped training when it no longer improved."]],
-        ["The result", ["The average error was 1.62%, which looks good.", "But it got up or down right only 52% of the time, which is almost a coin toss."]],
-        ["What it really means", ["Guessing “same as today” is off by only about 0.7%, so our model loses to it.", "I estimated this from the chart after the course.", "I would not trade with it, because 52% would not cover the costs."]],
-        ["What was wrong", ["We scaled the prices using the full period, so a little of the future leaked in.", "We did not compare with simple models at the start."]],
-        ["What I would do next", ["Predict the daily change, because then the model can’t score well by copying yesterday.", "Compare every version with the simple guess, over several time periods."]],
-        ["What I learned", ["One good number can hide a weak model."]]
+        ["The question", "The project asked whether a model can predict the next day’s NIFTY 50 closing price from past prices alone. I worked in a team of two. I collected the data, wrote the code, trained the model and wrote the report."],
+        ["The basic idea", "Prices arrive in order, so that order may contain a pattern. However, tomorrow’s price is usually close to today’s, so a small error is easy to achieve and proves little. A useful model must do better than simply assuming that tomorrow equals today."],
+        ["What we chose, and why", "We made three main decisions.", [["LSTM", "This type of network reads data in order and can keep or forget earlier information."], ["Closing price only", "It kept the first model simple."], ["Split by date", "A random split would have allowed the model to see the future."]]],
+        ["How it works", "We used 1,477 trading days from 2019 to 2024. The model reads 60 days of prices and predicts the next one. It was trained on the oldest 80% of the data and tested on the most recent 274 days."],
+        ["The result", "The price error looks good, but the direction does not.", [["1.62%", "average price error."], ["52%", "of up or down movements predicted correctly, which is close to a coin toss."], ["About 0.7%", "error from assuming that tomorrow equals today, estimated from the test chart."]]],
+        ["What it means", "The simple assumption has a smaller error than our model, so the model is not useful for trading. I found this when I checked it after the course."],
+        ["What went wrong", "We scaled the prices using the full period, which gave the model a small hint about the future. We also did not compare it with simpler models at the beginning."],
+        ["What I would do next", "I would predict the daily change instead of the price, so that the model cannot score well by staying close to yesterday’s value. I would also compare every version with the simple assumption over several time periods."],
+        ["What I learned", "One good number can hide a weak model."]
       ],
       sections: [
         {title: "How it works", flow: [["Collect", "1,477 trading days, 2019 to 2024"], ["Clean and add indicators", "1,428 days left"], ["Explore", "Trends, returns and correlation"], ["Make windows", "60 days in, next day out"], ["Train", "Oldest 80% of the data"], ["Test", "Most recent 20%"]]},
@@ -249,15 +248,14 @@ const SITE = {
       ],
       short: "We wrote a program for an industrial controller (PLC) that starts nine power plant machines in a safe order from one button. It waits 5 seconds between machines, and one Stop button turns everything off. It is a course project and was not connected to a real plant.",
       story: [
-        ["The problem", ["Power plant machines must start in the right order. If the burner lights before air moves, fuel and gases can collect, which is dangerous.", "A person can forget a step, so the order should be in a program.", "I worked in a team of three. I planned the order, wrote the ladder logic, tested it and wrote the report."]],
-        ["The basic idea", ["A plant burns fuel to make steam, and steam turns a turbine to make electricity.", "Fire needs air first, steam needs fire first, and the generator needs steam first.", "So each machine depends on the one before it. That gives the order."]],
-        ["What we chose, and why", ["A PLC, because it is built for heat, dust and vibration, and repeats the same order every time.", "One control relay for the whole plant, so one Stop turns everything off.", "A 5-second wait between machines, because it is simple to test and explain."]],
-        ["How it works", ["Press Start: the relay switches on and keeps itself on.", "The first fan starts, and its timer runs for 5 seconds. Then the next machine starts.", "The order is two fans, burner, boiler heater, steam valve, generator, cooling pump, conveyor and ash pump.", "Press Stop: the relay switches off, all nine stop and the timers reset."]],
-        ["The result", ["19 rungs of logic and 8 timers. A full startup takes about 40 seconds."]],
-        ["What can go wrong", ["A machine fails to start: the program still moves on, because it checks time and not the machine.", "The Stop wire breaks: the program would not notice.", "The power goes: everything stays off until someone presses Start again, which is the safe way."]],
-        ["What I would change", ["Add sensors, starting with airflow before the burner, because that mistake is the most dangerous.", "Wire Stop so that a broken wire also stops the plant.", "Start cooling before steam flows, and keep it on for longer when stopping."]],
-        ["What is missing", ["It is a course project and was not connected to a real plant."]],
-        ["What I learned", ["A timer shows that time has passed, not that a machine is ready."]]
+        ["The problem", "Machines in a power plant must start in the correct order. If the burner lights before air is moving, fuel and gases can collect, which is dangerous. A person can forget a step, so the order should be controlled by a program. I worked in a team of three. I planned the order, wrote the ladder logic, tested it and wrote the report."],
+        ["The basic idea", "A power plant burns fuel to make steam, and the steam turns a turbine to produce electricity. Fire needs air, steam needs fire, and the generator needs steam. Each machine therefore depends on an earlier one, and this gives the starting order."],
+        ["What we chose, and why", "Three decisions shaped the program.", [["A PLC", "It is built for heat, dust and vibration, and it repeats the same order every time."], ["One control relay", "A single Stop button can switch off the whole plant."], ["A 5-second wait", "It is simple to test and explain."]]],
+        ["How it works", "When the operator presses Start, a control relay switches on and holds itself on. The first fan starts, and a 5-second timer runs before the next machine starts. The order is two fans, burner, boiler heater, steam valve, generator, cooling pump, conveyor and ash pump. When Stop is pressed, the relay switches off, all nine machines stop, and the timers reset."],
+        ["The result", "The program has 19 rungs of logic and 8 timers, and a full startup takes about 40 seconds. It is a course project and was not connected to a real plant."],
+        ["What can go wrong", "The program depends on time and does not check the machines.", [["A machine fails to start", "The program still continues to the next one."], ["The Stop wire breaks", "The program would not detect it."], ["The power fails", "Everything stays off until Start is pressed again, which is the safe behavior."]]],
+        ["What I would change", "I would add sensors, beginning with airflow before the burner, because that mistake is the most dangerous. I would wire the Stop button so that a broken wire also stops the plant. I would also start the cooling before steam flows."],
+        ["What I learned", "A timer shows that time has passed. It does not show that a machine is ready."]
       ],
       sections: [
         {title: "Startup sequence", flow: [["Induced draft fan", "Gets air moving"], ["Forced draft fan", "Feeds air to the furnace"], ["Burner", "Lights the fuel"], ["Boiler heater", "Makes steam"], ["Steam valve", "Lets steam through"], ["Generator", "Produces power"], ["Cooling pump", "Cools the steam"], ["Conveyor", "Keeps fuel coming"], ["Ash pump", "Clears the waste"]]},
@@ -288,14 +286,14 @@ const SITE = {
       ],
       short: "A small, low-cost device that warns you when bread is going bad. A gas sensor smells for spoilage and a camera looks for mold. It worked as a prototype with a light, a buzzer and a web page, but we did not measure how often it is right.",
       story: [
-        ["The problem", ["Bread can start to spoil before you can see it.", "We wanted a small, low-cost device that gives a warning.", "I worked in a team of four. I shared the wiring, trained the image model, made the web page and wrote the report."]],
-        ["The basic idea", ["Spoiling food gives off gases, and later mold becomes visible.", "These are two different signs. A gas sensor can catch one, and a camera can catch the other.", "So using both covers more cases than using one."]],
-        ["What we chose, and why", ["An MQ-135 gas sensor and an ESP32-CAM, because they are small and low-cost.", "The gas check runs on the board, so the alarm works even without Wi-Fi.", "The image model runs on a laptop, because the board has too little memory for it."]],
-        ["How it works", ["The board reads the gas sensor. If it finds gas, the red light and buzzer switch on.", "Every 5 seconds, it sends a photo to the laptop, and the model says fresh or moldy.", "The web page says “spoiled” if either one finds a problem, because missing bad food is worse than a false alarm."]],
-        ["The result", ["It worked as a prototype in real time and raised alerts on spoiled samples in our demos.", "We did not measure its accuracy, so I can’t give a number."]],
-        ["Where it can fail", ["Other smells in the room can cause a false alarm.", "If the camera finds mold but there is no gas, the buzzer stays silent. Only the web page shows it.", "If the Wi-Fi drops, the image check stops, but the gas alarm still works."]],
-        ["What I would do next", ["Test a fixed set of fresh and spoiled samples, and count the mistakes.", "Connect the camera result to the buzzer, and calibrate the gas sensor for the room.", "I took the image side further in SmartQC, where I measured the results."]],
-        ["What I learned", ["A demo shows that something can work. Only measuring shows how often."]]
+        ["The problem", "Bread can begin to spoil before it is visible. We wanted to build a small, low-cost device that gives a warning. I worked in a team of four. I shared the wiring, trained the image model, made the web page and wrote the report."],
+        ["The basic idea", "Spoiling food releases gases, and mold later becomes visible. These are two different signs. A gas sensor can detect the first, and a camera can detect the second, so using both covers more cases than using only one."],
+        ["What we chose, and why", "Each task was placed where it fits best.", [["Gas check on the board", "The alarm works even without Wi-Fi."], ["Image model on a laptop", "The small board does not have enough memory to run it."], ["Either sign means spoiled", "Missing spoiled food is worse than a false alarm."]]],
+        ["How it works", "The ESP32-CAM board reads the MQ-135 gas sensor and switches on a red light and a buzzer when gas is detected. Every five seconds, it also sends a photo to the laptop, where the model labels it as fresh or moldy. A web page shows both results and the final decision."],
+        ["The result", "The prototype worked in real time and raised alerts on spoiled samples during our demonstrations. We did not measure its accuracy, so I cannot state a number."],
+        ["What can go wrong", "The device has three known weak points.", [["Other smells", "They can cause a false alarm."], ["Mold without gas", "It appears on the web page, but the buzzer stays silent."], ["Lost Wi-Fi", "The image check stops, but the gas alarm continues to work."]]],
+        ["What I would do next", "I would test the device on a fixed set of fresh and spoiled samples and count the mistakes. I would also connect the camera result to the buzzer. I developed the image side further in SmartQC, where the results are measured."],
+        ["What I learned", "A demonstration shows that something can work. Only measurement shows how often it does."]
       ],
       sections: [
         {title: "How it works", flow: [["Sense", "The MQ-135 checks for spoilage gases"], ["Capture", "The ESP32-CAM takes a photo every 5 seconds"], ["Classify", "A laptop labels it fresh or moldy"], ["Decide", "The dashboard says spoiled if either signal does"], ["Alert", "Gas triggers the red LED and buzzer. Both signals show on the dashboard"]]},
@@ -324,14 +322,14 @@ const SITE = {
       ],
       short: "An Arduino measures how full a tank is using sound, and controls the pump by itself. At 20 cm from the sensor the tank counts as full, and at 50 cm it counts as empty. We tested it on a bench with a card in place of water, not on a real tank.",
       story: [
-        ["The problem", ["People switch on the water pump and forget it. The tank overflows, and water is wasted.", "I worked in a team of four. I wrote the Arduino code and the report, and shared the wiring and testing."]],
-        ["The basic idea", ["To control the pump, we need to know only one thing: how far the water is from the top.", "Sound travels at a known speed. So if we time an echo, we know the distance.", "A short distance means a full tank, and a long distance means an empty one."]],
-        ["What we chose, and why", ["An ultrasonic sensor, because it measures from above and doesn’t touch the water, so there is less rust and dirt.", "An Arduino, because the job is small: read one sensor and switch a few signals.", "Two limits, not one. With one, small waves would switch the pump on and off again and again."]],
-        ["How it works", ["The sensor sends a sound pulse, and the Arduino times the echo.", "Time × 0.01723 gives the distance in centimeters. For example, 1,160 microseconds is about 20 cm.", "20 cm or less means full: the code sends the signal to stop the pump.", "50 cm or more means empty: it sends the signal to run the pump. In between, nothing changes."]],
-        ["The result", ["We tested the full and empty rules on a bench, with a card in place of water.", "We did not record readings, so I can’t give an accuracy number."]],
-        ["Where it can fail", ["Sensors like this often can’t measure closer than 20 to 25 cm, so my “full” limit is too near.", "If the sensor is unplugged, the reading is probably 0. The code would think the tank is full and stop the pump, with no warning.", "If there is no water to pump, the pump would run dry."]],
-        ["What I would do next", ["Move “full” to about 30 cm, use several readings and warn when no echo returns.", "Then test it on a real tank, with a backup float switch."]],
-        ["What I learned", ["Check what the sensor can really measure before choosing the limits."]]
+        ["The problem", "People switch on a water pump and forget to switch it off, so the tank overflows and water is wasted. I worked in a team of four. I wrote the Arduino code and the report, and I shared the wiring and testing."],
+        ["The basic idea", "To control the pump, the system needs to know only one thing: how far the water is from the top of the tank. Sound travels at a known speed, so measuring the time of an echo gives the distance. A short distance means the tank is full, and a long distance means it is empty."],
+        ["What we chose, and why", "Three decisions shaped the design.", [["Ultrasonic sensor", "It measures from above without touching the water, so there is less rust and dirt."], ["Arduino", "The task is small: read one sensor and switch a few signals."], ["Two limits instead of one", "With a single limit, small waves would switch the pump on and off repeatedly."]]],
+        ["How it works", "The sensor sends a sound pulse, and the Arduino measures the time until the echo returns. It then calculates the distance and compares it with the two limits.", [["20 cm or less", "The tank is full, so the code sends the signal to stop the pump."], ["50 cm or more", "The tank is empty, so the code sends the signal to run the pump."], ["In between", "Nothing changes."]]],
+        ["The result", "We tested both limits on a bench, using a card in place of the water surface. We did not record the readings, so I cannot state the accuracy."],
+        ["What can go wrong", "Sensors of this type often cannot measure closer than 20 to 25 cm, so the “full” limit is too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without any warning. If there is no water to pump, the pump would run dry."],
+        ["What I would do next", "I would move the “full” limit to about 30 cm, use several readings instead of one, and give a warning when no echo returns. I would then test the system on a real tank with a backup float switch."],
+        ["What I learned", "The range of a sensor should be checked before the limits are chosen."]
       ],
       sections: [
         {title: "How it works", flow: [["Measure", "The sensor sends a sound pulse and times the echo"], ["Calculate", "The Arduino turns that time into a water level"], ["Compare", "The level is checked against two thresholds"], ["Switch", "The pump turns on or off"], ["Repeat", "The level is checked continuously"]]},
@@ -362,11 +360,11 @@ const SITE = {
       ],
       short: "A two-player X and O game for the desktop, written in Python. I made it to learn how apps respond to clicks. It finds wins and draws and then starts again. There is no computer opponent.",
       story: [
-        ["Why I made it", ["To learn how a desktop app reacts when someone clicks."]],
-        ["The basic idea", ["The game is only nine squares, and each one is empty, X or O.", "So the program needs to remember nine values and whose turn it is. The screen only shows them."]],
-        ["What I chose, and why", ["Python with Tkinter, because it comes with Python and makes simple windows and buttons.", "I kept the game data separate from the buttons, so the rules are easy to check."]],
-        ["How it works", ["A player clicks a square. If it is already filled, the click is ignored.", "The program saves the move, draws it and checks 8 lines: 3 rows, 3 columns and 2 diagonals.", "It checks for a win before a draw, because the last move can fill the board and win at the same time."]],
-        ["What I would add", ["A computer opponent, a score, and automatic tests for wins and draws."]]
+        ["Why I made it", "I made this game to learn how a desktop application responds to clicks."],
+        ["The basic idea", "The game has only nine squares, and each one is empty, X or O. The program therefore needs to remember nine values and whose turn it is. The screen only displays them."],
+        ["What I chose, and why", "I used Python with Tkinter, because it comes with Python and can create simple windows and buttons. I kept the game data separate from the buttons, so that the rules are easy to check."],
+        ["How it works", "When a player clicks an empty square, the program saves the move, draws it, and checks the eight winning lines. It checks for a win before a draw, because the last move can fill the board and win at the same time."],
+        ["What I would add", "I would add a computer opponent, a score, and automatic tests for wins and draws."]
       ],
       sections: [
         {title: "How it works", flow: [["Click", "A player picks a square"], ["Validate", "Filled squares are ignored"], ["Update", "The move is saved and drawn"], ["Check", "Rows, columns, diagonals, then a draw"], ["Continue", "Switch player, or show the result and reset"]]},

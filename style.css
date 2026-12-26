@@ -251,6 +251,7 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 /* Project story: the step on the left, what to say on the right */
 .short{font-size:clamp(19px,1.7vw,24px);line-height:1.5;max-width:64ch}
 .story{list-style:none;counter-reset:n;border-top:1px solid var(--field)}.story>li{counter-increment:n;display:grid;grid-template-columns:36px minmax(0,300px) minmax(0,1fr);gap:4px clamp(12px,2vw,28px);padding-block:18px;border-bottom:1px solid var(--field)}
-.story>li::before{content:counter(n);font-weight:600;font-size:18px;line-height:1.5}.story ul{list-style:disc;font-size:18px;line-height:1.5;max-width:66ch;padding-left:20px;display:grid;gap:5px}
-@media(max-width:800px){.story>li{grid-template-columns:28px minmax(0,1fr);padding-block:15px}.story ul{grid-column:2;font-size:17px}}
+.story>li::before{content:counter(n);font-weight:600;font-size:18px;line-height:1.5}.story p,.keys{font-size:18px;line-height:1.55;max-width:68ch}
+.keys{margin-top:12px;background:var(--pale);padding:6px 18px}.keys div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:2px 20px;padding-block:9px}.keys div+div{border-top:1px solid var(--line)}.keys dt{font-weight:600}.keys dd{margin:0}
+@media(max-width:800px){.story>li{grid-template-columns:28px minmax(0,1fr);padding-block:15px}.story>li>div{grid-column:2}.story p,.keys{font-size:17px}.keys{padding:4px 14px}.keys div{grid-template-columns:minmax(0,1fr)}}
 
