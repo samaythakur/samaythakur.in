@@ -229,3 +229,17 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 @media(pointer:coarse){.end .mail{padding-block:8px}.crumb a,.next>a,.files a,#cert a{display:inline-flex;align-items:center;min-height:44px}.dir a{padding-block:12px}#compare td a{padding-block:11px}.local .btn{min-height:44px}.sec .files li{padding-block:4px}}
 /* Red is only for buttons, so links show by an underline */
 :is(figcaption a,.sec p a,.crumb a,.next>a,.files a,#cert a,#compare td a,.card .more){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}:is(figcaption a,.crumb a,.next>a,.files a,#cert a,#compare td a):hover{text-decoration-thickness:2px}figcaption .btn{text-decoration:none!important}
+/* Compact spacing: less empty space between and inside sections */
+:root{--gap:clamp(24px,2.5vw,36px)}
+.wrap{max-width:1320px}.block{padding-block:clamp(32px,3.6vw,52px)}.block>h2{margin-bottom:20px}.mid{margin:clamp(32px,3.4vw,48px) 0 20px}
+.hero{padding-block:clamp(24px,2.8vw,40px) clamp(20px,2vw,28px);row-gap:clamp(22px,2.4vw,34px)}.quick{padding-top:20px}
+#feat{gap:clamp(16px,1.6vw,22px)}.tile .say{padding:clamp(20px,2.5vw,36px);gap:11px}.tile .facts{padding-block:4px}
+#rest{gap:clamp(24px,2.4vw,34px) clamp(20px,2.2vw,32px);margin-top:0}.card h3{margin-top:14px}.card .sum{margin-block:8px 10px}.card b{padding-top:10px}#compare{margin-top:clamp(24px,2.4vw,34px)}.fold summary{padding-block:15px}
+.lists{gap:clamp(20px,2vw,28px);margin-top:clamp(24px,2.6vw,38px)}.lists>div{padding-top:18px}
+#skl{margin-top:18px;row-gap:8px}.rec li{padding-block:14px}
+.case .head{padding-block:12px 24px;gap:12px}.crumb{padding-top:14px}.show{padding-bottom:clamp(28px,3vw,42px);gap:clamp(20px,3vw,44px)}.show .facts div{padding-block:14px}
+.chapter{padding-block:clamp(30px,3.3vw,48px)}.chapter>.wrap{gap:var(--gap)}.chapter .fold+.fold{margin-top:calc(-1*var(--gap))}.brief{padding:clamp(18px,2vw,26px);gap:16px clamp(24px,3vw,44px)}.sheet{padding-block:16px}.pair{gap:var(--gap) clamp(28px,4vw,64px)}.sec{gap:12px}th,td{padding-block:10px}
+.next{padding-block:22px 26px}.end .wrap{padding-block:clamp(30px,3.2vw,46px) 22px}.dir{margin-top:28px;padding-top:22px}.foot{margin-top:26px}
+@media(min-width:801px){.cols:has(.txt),.lists>div{grid-template-columns:minmax(0,.5fr) minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.block{padding-block:32px}.hero{padding-block:22px 20px;row-gap:18px}#rest .card{padding-block:14px}#rest .card h3{margin:0}#rest .card b{padding:0}.quick{gap:12px}td{padding:0}tr{padding-block:11px}.sec .flow li{padding:11px 14px}.dir{padding-top:0}.crumb{padding-top:4px}.case .head{padding-top:0}.lists .rec{row-gap:18px}.next{padding-block:14px 18px}#skl{row-gap:0}}
+.sec.plain{gap:12px clamp(24px,3.2vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.cols .txt p{text-wrap:balance}@media(max-width:600px){#rest{gap:0}}
