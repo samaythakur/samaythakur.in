@@ -25,7 +25,13 @@ const tile=p=>{const m=pics(p)[0],l=lead(p);return `<article class="tile"><div c
 $('feat').innerHTML=P.filter(p=>p.featured).map(tile).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
-$('dir').innerHTML=`<div class="wide"><h3>Projects</h3><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></div><div><h3>This website</h3><ul>${[['Home','#home'],['Projects','#projects'],['Education','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></div><div><h3>Elsewhere</h3><ul>${[['LinkedIn',S.linkedin],['GitHub',S.github],['Resume',S.resume]].map(x=>`<li><a href="${e(x[1])}">${x[0]}</a></li>`).join('')}</ul></div>`;
+// Compare view: every project in one table, built from the same facts as the pages
+const inf=(p,k)=>(p.info.find(x=>x[0]===k)||[])[1]||'';
+$('compare').innerHTML=`<summary>Compare all projects</summary><table role="table"><thead role="rowgroup"><tr role="row">${['Project','What I did','Result','Made for'].map(h=>`<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead><tbody role="rowgroup">${P.map(p=>`<tr role="row"><td role="cell">${link(p)}<span class="soft">${e(p.type)}</span></td><td role="cell">${e(p.brief[1][1])}</td><td role="cell"><b>${e(p.result)}</b></td><td role="cell" class="soft">${e(inf(p,'Made for'))}${inf(p,'When')?`, ${e(inf(p,'When'))}`:''}</td></tr>`).join('')}</tbody></table>`;
+$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details><details><summary><h3>This website</h3></summary><ul>${[['Home','#home'],['Projects','#projects'],['Education','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details><details><summary><h3>Elsewhere</h3></summary><ul>${[['LinkedIn',S.linkedin],['GitHub',S.github],['Resume',S.resume]].map(x=>`<li><a href="${e(x[1])}">${x[0]}</a></li>`).join('')}</ul></details>`;
+// The link lists at the bottom are open on a computer and closed on a phone until tapped
+const wide=matchMedia('(min-width:801px)'),lists=[...$('dir').children],fit=()=>lists.forEach(d=>{d.open=wide.matches;d.firstChild.tabIndex=wide.matches?-1:0});
+wide.addEventListener('change',fit);fit();$('dir').addEventListener('click',v=>{if(wide.matches&&v.target.closest('summary'))v.preventDefault()});
 const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><p><b>${e(t[1])}</b>${e(t[2])}</p>${t[3]?`<p class="soft">${e(t[3])}</p>`:''}</div></li>`).join('');
 $('edu').innerHTML=rec(S.education);$('exp').innerHTML=rec(S.experience);$('act').innerHTML=rec(S.activities);
 $('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><div>${e(k[1])}<br><span class="soft">Used in ${k[2].map(find).filter(Boolean).map(link).join(', ')}</span></div></li>`).join('')
@@ -60,6 +66,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  const res=by(RESULT),built=res.some(s=>s.title==='Results'),one=res.length===1;
  const media=p.media.filter(m=>m!==top);
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<video controls playsinline preload="metadata" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
+ const point=built?2:one?-1:1;
  const ch=[['Overview',`${p.brief?`<dl class="brief">${p.brief.map(b=>`<div><dt>${e(b[0])}</dt><dd>${e(b[1])}</dd></div>`).join('')}</dl>`:''}${lay(by(OVER))}<dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
   [built||one?'How it works':'The plan',lay(how)],[built?'Results':one?res[0].title:'Measures and limits',lay(res.sort((x,y)=>(y.title==='Results')-(x.title==='Results')))],[media.some(isVid)?'Images and video':'Images',gallery],
   ['More details',by(MORE).map(fold).join('')]].filter(c=>c[1]);
@@ -67,7 +74,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  <div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
  <div class="show">${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}${facts(p)}</div></div>
- ${ch.map((c,i)=>`<section class="chapter" id="sec${i}" aria-labelledby="ch${i}"><div class="wrap"><h2 id="ch${i}">${c[0]}</h2>${c[1].replace(`<h3>${c[0]}</h3>`,'')}</div></section>`).join('')}
+ ${ch.map((c,i)=>`<section class="chapter" id="sec${i}" aria-labelledby="ch${i}"><div class="wrap"><div class="top2"><h2 id="ch${i}">${c[0]}</h2>${i===point?`<p class="point">${e(p.result)}</p>`:''}</div>${c[1].replace(`<h3>${c[0]}</h3>`,'')}</div></section>`).join('')}
  <nav class="next wrap" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`;
  watch?.disconnect();const tabs=[...$('case').querySelectorAll('.tabs button')],bar=$('case').querySelector('.tabs');
  watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting){const t=tabs[+y.target.id.slice(3)];tabs.forEach(b=>b===t?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));bar.scrollTo({left:t.offsetLeft-bar.offsetLeft-16})}}),{rootMargin:'-25% 0px -70%'});
