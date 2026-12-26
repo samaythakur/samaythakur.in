@@ -53,7 +53,7 @@ const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</
 const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],l=lead(p);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'')}</button>`;
  const media=p.media.filter(m=>m!==top);
- const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
+ const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
  // The first diagram sits under the story. Everything else is there for people who want to check more.
  const flow=p.sections.find(s=>s.flow);
  const ch=[['In short',`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
@@ -118,6 +118,7 @@ const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)ma
 let cur=[],at=0;
 const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt=$('cap').textContent=cur[at][1];$('prev').hidden=$('next').hidden=cur.length<2};
 $('case').onclick=v=>{const s=v.target.closest('.shot'),t=v.target.closest('[data-s]');
+ const k=v.target.closest('.play');if(k){const f=k.previousElementSibling;k.hidden=true;f.focus({preventScroll:true});f.play().catch(()=>{k.hidden=false})}
  if(s){cur=pics(open);show(+s.dataset.i);pop($('box'))}
  if(t)$('sec'+t.dataset.s).scrollIntoView()};
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();

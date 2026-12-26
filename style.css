@@ -260,3 +260,5 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 #rest .card .more{align-self:flex-start;justify-self:start;width:max-content;margin-top:14px;padding:9px 18px;min-height:44px;align-items:center;border-radius:2px;background:var(--button);color:#fff;font-size:17px;text-decoration:none}#rest .card:hover .more{background:#8f2511;text-decoration:none}
 @media(min-width:601px){#rest .card .more{display:inline-flex}}
 @media(min-width:601px){#rest .card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}#rest .card>*{align-self:start;min-width:0}#rest .card b{margin-top:0;align-self:stretch}}
+.clip{position:relative;display:block}.play{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;background:rgba(0,0,0,.12);cursor:pointer}.play:hover{background:rgba(0,0,0,.24)}.play[hidden]{display:none}
+.play::before{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--button)}.play::after{content:"";position:absolute;left:50%;top:50%;margin:-14px 0 0 -8px;border:solid transparent;border-width:14px 0 14px 23px;border-left-color:#fff}
