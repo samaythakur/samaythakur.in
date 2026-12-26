@@ -380,9 +380,9 @@ const SITE = {
     }
   ],
 
-  // [dates, title, place, note]
+  // [dates, title, place, note or list of points]
   experience: [
-    ["Aug 2024", "CPS & IoT intern", "Intra-institutional internship, MSRIT", "Built and tested an automatic water level control system in a team of four, using Arduino and an ultrasonic sensor. I wrote the C++ code."]
+    ["Aug 2024", "CPS & IoT Intern", "Intra-Institutional Internship, M.S. Ramaiah Institute of Technology", ["Designed a water-level monitoring and automated pump-control system in a team of four, using Arduino Uno and an ultrasonic sensor for non-contact water-level measurement.", "Implemented threshold-based control logic in C++ to automate the pump ON/OFF signal, with the aim of preventing tank overflow.", "Validated the system response at the full and empty limits in a bench test, and wrote the project report."]]
   ],
   education: [
     ["Oct 2023 – May 2027", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "CGPA 7.25 up to the 6th semester\nSGPA 7.95 in the 6th semester"],
@@ -400,11 +400,11 @@ const SITE = {
 
   // [group, skills, ids of the projects that show them]
   skills: [
-    ["Program management", "Work breakdown, dependency and risk management, milestone and KPI tracking, resource planning, Asana, Excel", ["cynlr-program-plan"]],
-    ["Product", "User segments, North Star metrics, RICE prioritization, experiment design", ["product-space-growth", "smartqc"]],
-    ["Machine learning", "Python, PyTorch, TensorFlow/Keras, computer vision, transfer learning, model evaluation, ONNX", ["smartqc", "nifty-50-prediction", "bread-quality-indicator"]],
-    ["Data analysis", "Pandas, NumPy, scikit-learn, exploratory analysis, time-series forecasting", ["nifty-50-prediction"]],
-    ["Automation and embedded", "PLC ladder logic, Studio 5000, C/C++, Arduino, ESP32, ESP8266, sensors", ["thermal-power-plant-plc", "bread-quality-indicator", "water-level-control"]]
+    ["Program Management", "Program planning, cross-functional planning, dependency and risk management, milestone and KPI tracking, resource planning, Asana, Excel", ["cynlr-program-plan"]],
+    ["Product Management", "User segmentation, prioritization with RICE, North Star metric, success metrics, experiment design", ["product-space-growth"]],
+    ["Artificial Intelligence", "Machine learning, computer vision, transfer learning, time-series prediction, model evaluation, Python, PyTorch, TensorFlow/Keras, OpenCV, ONNX", ["smartqc", "bread-quality-indicator", "nifty-50-prediction"]],
+    ["Data Analysis", "Data cleaning, exploratory analysis, visualization, Python, Pandas, NumPy, scikit-learn", ["nifty-50-prediction"]],
+    ["Automation and Embedded Systems", "PLC ladder logic, Studio 5000, sequence control, sensor integration, Arduino, ESP32-CAM, C/C++", ["thermal-power-plant-plc", "bread-quality-indicator", "water-level-control"]]
   ],
   alsoFamiliar: "SQL, Tableau, Power BI, PowerPoint, Git and GitHub, NLP, large language models, generative and agentic AI, prompt engineering",
   coursework: "Data structures and algorithms, object-oriented programming, databases, operating systems, computer networks"

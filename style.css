@@ -255,3 +255,5 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 .keys{margin-top:12px;background:var(--pale);padding:6px 18px}.keys div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:2px 20px;padding-block:9px}.keys div+div{border-top:1px solid var(--line)}.keys dt{font-weight:600}.keys dd{margin:0}
 @media(max-width:800px){.story>li{grid-template-columns:28px minmax(0,1fr);padding-block:15px}.story>li>div{grid-column:2}.story p,.keys{font-size:17px}.keys{padding:4px 14px}.keys div{grid-template-columns:minmax(0,1fr)}}
 
+.lists .rec .pts{list-style:disc;padding-left:18px;margin-top:8px}.lists .rec .pts li{display:list-item;padding:0;border:0}.lists .rec .pts li+li{margin-top:8px}
+@media(min-width:601px){.lists .rec li:only-child .pts{grid-area:1/2/span 2/3;margin:0}}
