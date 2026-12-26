@@ -25,7 +25,7 @@ const SITE = {
   // The opening of the homepage, in your own voice
   hello: "Hi, I’m Samay Thakur.",
   intro: [
-    "I’m a final-year engineering student in Bengaluru. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
+    "I’m a final-year engineering student in Bengaluru, graduating in May 2027. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
     "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation."
   ],
   // To use a photo of yourself: put it in the "media" folder and change the file name and caption here
@@ -242,7 +242,7 @@ const SITE = {
       type: "Hardware",
       summary: "A gas sensor and a small camera that work together to catch spoiled bread and raise an alert.",
       result: "Working prototype with light, buzzer and web alerts",
-      info: [["Made for", "Mini project, B.E. EIE"], ["When", "June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
+      info: [["Made for", "Mini project, sixth semester"], ["When", "June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
       links: [["Source code", GH + "AI-Based-Bread-Quality-Indicator-System"]],
       facts: [["2", "signals combined: gas and image"], ["5 s", "between image checks"], ["3", "alerts: LED, buzzer and dashboard"]],
       brief: [
