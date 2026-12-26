@@ -8,6 +8,7 @@ A static website in plain HTML, CSS and JavaScript. There is no build step, serv
 |---|---|
 | `content.js` | All the words, links and projects. **Edit this one.** |
 | `media/` | Project pictures and videos |
+| `media/small/`, `pictures.js` | Lighter copies of the pictures, so pages load fast. After adding or replacing a picture, run `python3 tools/small-pictures.py` |
 | `index.html` | Page structure |
 | `style.css` | Look: colors are at the top |
 | `app.js` | Builds the pages from `content.js` |

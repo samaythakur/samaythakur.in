@@ -223,3 +223,7 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 @media(min-width:801px) and (max-width:1000px){.tile,.tile:nth-child(even){grid-template-columns:repeat(2,minmax(0,1fr))}.tile .say{padding:22px 20px}.tile .btn{padding-inline:14px}}
 /* Largest headings: slightly closer letters */
 h1,.hero h1,.case .head h1,.chapter h2,.tile h3{letter-spacing:-.02em}
+/* Fast start: the footer waits below the screen while the page fills in, so nothing jumps */
+main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
+/* Touch screens of any size, including tablets and phones held sideways: links are easy to tap */
+@media(pointer:coarse){.end .mail{padding-block:8px}.crumb a,.next>a,.files a,#cert a{display:inline-flex;align-items:center;min-height:44px}.dir a{padding-block:12px}#compare td a{padding-block:11px}.local .btn{min-height:44px}.sec .files li{padding-block:4px}}
