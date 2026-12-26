@@ -16,7 +16,7 @@ const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 $('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
 $('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}"><figcaption>${e(S.photo[1])}</figcaption>`;
 $('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}${q[2]?`<span class="soft">${e(q[2])}</span>`:''}</dd></div>`).join('');
-const card=p=>{const m=pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
+const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(card).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
@@ -52,25 +52,43 @@ const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];
 const mark=id=>links.forEach(l=>l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
 // Links to other sites open in a new tab
 const outside=()=>{for(const a of document.querySelectorAll('a[href^="http"]')){a.target='_blank';a.rel='noopener'}};
-let first=true;
+// Remember the scroll position of every page visited, so Back returns to the same spot
+history.scrollRestoration='manual';
+let first=true,want=history.state?.y??null,homeY=null,timer;
+const save=()=>{try{history.replaceState({...history.state,y:Math.round(scrollY)},'')}catch{}};
+addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(save,150)},{passive:true});
+addEventListener('pagehide',save);
+document.addEventListener('click',v=>{const a=v.target.closest('a[href^="#"]');if(!a)return;clearTimeout(timer);save();want=null;if(!open)homeY=scrollY;
+ // "All projects" goes back to the place on the homepage where the project was opened
+ if(open&&a.closest('.crumb,.next')&&a.hash==='#projects'&&homeY!==null){v.preventDefault();ret=homeY;location.hash='projects'}},true);
+let ret=null;
 const route=()=>{const id=location.hash.slice(1),p=find(id);
  if(!p&&id==='contact'&&open){$('contact').scrollIntoView();return}
  $('homepage').hidden=!!p;$('case').hidden=!p;
- if(p){page(p);document.title=`${p.title}, ${S.name}`;mark('projects');scrollTo(0,0);if(!first)$('case').querySelector('h1').focus({preventScroll:true})}
- else{open=null;$('case').innerHTML='';document.title=`${S.name} portfolio`;mark('');const t=id&&$(id);if(id==='home'||!t){if(!first)scrollTo(0,0)}else t.scrollIntoView()}
- outside();first=false};
-addEventListener('hashchange',()=>{if($('peek').open)$('peek').close();route()});route();
+ if(p){page(p);document.title=`${p.title}, ${S.name}`;mark('projects');scrollTo(0,want??0);if(!first)$('case').querySelector('h1').focus({preventScroll:true})}
+ else{open=null;$('case').innerHTML='';document.title=`${S.name} portfolio`;mark('');const t=id&&$(id),y=ret??want;if(y!==null)scrollTo(0,y);else if(id==='home'||!t){if(!first)scrollTo(0,0)}else t.scrollIntoView()}
+ outside();first=false;want=ret=null;if(history.state?.pop)history.replaceState({y:Math.round(scrollY)},'')};
+// Pop-ups count as a step, so the phone's Back button closes them instead of leaving the page
+let busy=false,next=null;
+const dlgs=[$('peek'),$('box')],pop=d=>{if(busy){next=()=>pop(d);return}clearTimeout(timer);save();history.pushState({pop:1,y:Math.round(scrollY)},'');d.showModal()};
+// quiet: closed because the page is already moving, so don't step back again
+const quiet=d=>{if(d.open){d.quiet=true;d.close()}};
+for(const d of dlgs)d.addEventListener('close',()=>{if(d.quiet){d.quiet=false;return}if(history.state?.pop){busy=true;history.back()}});
+addEventListener('popstate',v=>{if(!v.state?.pop)dlgs.forEach(quiet);want=v.state?.y??null;
+ if(busy){busy=false;want=null;const f=next;next=null;f?.()}});
+addEventListener('hashchange',route);route();
 
 // Project pop-up: a quick look first, then the full page
 $('homepage').addEventListener('click',v=>{
  const a=v.target.closest('a[href^="#"]'),p=a&&find(a.hash.slice(1));
  if(!p||v.ctrlKey||v.metaKey||v.shiftKey)return;
  v.preventDefault();const m=pics(p)[0],g=p.links[0];
- $('peek').innerHTML=`<div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="${e(m[1])}">`:''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
+ $('peek').innerHTML=`<div class="pic${p.steps?'':' whole'}">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="${e(m[1])}">`:''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="row acts"><a class="btn main" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
- outside();$('peek').showModal();$('peek').scrollTop=0});
-$('peek').onclick=v=>{if(v.target===$('peek')||v.target.closest('[data-shut]'))$('peek').close()};
+ outside();homeY=scrollY;pop($('peek'));$('peek').scrollTop=0});
+$('peek').onclick=v=>{const a=v.target.closest('a[href^="#"]');if(a){v.preventDefault();quiet($('peek'));location.replace(a.hash);return}
+ if(v.target===$('peek')||v.target.closest('[data-shut]'))$('peek').close()};
 const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)mark(x.target.id)}),{rootMargin:'-30% 0px -60%'});
 ['home','projects','education','skills','contact'].forEach(i=>io.observe($(i)));
 
@@ -78,7 +96,7 @@ const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)ma
 let cur=[],at=0;
 const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt=$('cap').textContent=cur[at][1];$('prev').hidden=$('next').hidden=cur.length<2};
 $('case').onclick=v=>{const s=v.target.closest('.shot'),t=v.target.closest('[data-s]');
- if(s){cur=pics(open);show(+s.dataset.i);$('box').showModal()}
+ if(s){cur=pics(open);show(+s.dataset.i);pop($('box'))}
  if(t){const j=t.closest('.jump');if(j)j.open=false;$('sec'+t.dataset.s).scrollIntoView()}};
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
 $('box').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};

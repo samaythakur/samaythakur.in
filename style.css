@@ -45,7 +45,7 @@ figcaption a,.rec a,.sec p a,.next a,.crumb a{color:var(--accent);text-decoratio
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hi{font-size:18px}.quick{grid-template-columns:minmax(0,1fr)}}
 .block{padding-block:clamp(44px,6vw,80px)}.block>h2{margin-bottom:28px}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,48px) clamp(24px,3vw,40px)}#rest{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,48px)}
-.card{display:flex;flex-direction:column;position:relative;border-top:2px solid var(--ink);padding-block:14px 8px}.card:focus-within{outline:3px solid var(--accent);outline-offset:3px}.card a:focus-visible{outline:0}.card a::after{content:"";position:absolute;inset:0}
+.card{display:flex;flex-direction:column;position:relative;border-top:2px solid var(--ink);padding-block:14px 8px}.card:has(a:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.card a:focus-visible{outline:0}.card a::after{content:"";position:absolute;inset:0}
 .pic{aspect-ratio:16/10;overflow:hidden;background:#fff;border:1px solid var(--line)}.pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .steps{list-style:none;height:100%;background:#e9e9e9;color:#111111;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
 .steps li{padding:12px;font-weight:600;font-size:19px;font-stretch:84%;border-left:1.5px solid #111111;display:flex;align-items:end;height:100%}
@@ -142,3 +142,6 @@ table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;hei
 .pics figcaption .vid{display:flex;width:max-content;margin-top:12px;color:var(--ink);font-size:16px}.pics figcaption .vid:hover{color:var(--bg);text-decoration:none}
 /* Greeting always on one line: its size follows the space it has */
 .hero .say{container-type:inline-size}.hero .say h1{white-space:nowrap;font-size:min(76px,11.8cqi)}#skills .txt{white-space:nowrap}
+/* Pop-up: always show the whole picture */
+#peek .whole{aspect-ratio:auto;display:grid;place-items:center;padding:12px;background:#fff}#peek .whole img{width:auto;height:auto;max-width:100%;max-height:min(42dvh,380px);object-fit:contain}
+.pic img[src*="stock_thumb"]{object-fit:contain;object-position:center!important;padding:6px}
