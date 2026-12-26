@@ -245,4 +245,6 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 .sec.plain{gap:12px clamp(24px,3.2vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.cols .txt p{text-wrap:balance}@media(max-width:600px){#rest{gap:0}}
 
 /* Tables with four or more columns: widths by what each column holds */
+@media(min-width:801px){.sec table:has(th:nth-child(3)){table-layout:fixed}.sec table:has(th:nth-child(3)) :is(th,td){width:auto}}
 @media(min-width:801px){.fold table:has(th:nth-child(4)){table-layout:fixed}.fold th:nth-last-child(4):first-child{width:42%}.fold th:nth-last-child(4):first-child~th{width:22%}.fold th:nth-last-child(4):first-child~th:last-child{width:8%}.fold th:nth-last-child(4):first-child~th:nth-child(3){width:28%}.fold th:nth-last-child(5):first-child{width:29%}.fold th:nth-last-child(5):first-child~th:nth-child(2){width:32%}.fold th:nth-last-child(5):first-child~th:nth-child(3){width:9%}.fold th:nth-last-child(5):first-child~th:nth-child(4){width:17%}.fold th:nth-last-child(5):first-child~th:nth-child(5){width:13%}}
+@media(min-width:801px){.fold .even th{width:auto!important}}

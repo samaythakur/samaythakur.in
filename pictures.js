@@ -25,6 +25,7 @@ const PICTURES={
 "media/product_space_summary.jpg": [910, 1287, "media/small/product_space_summary.webp", 900],
 "media/result.jpg": [1602, 491, "media/small/result.webp", 900],
 "media/roc_curve.jpg": [690, 350, "media/small/roc_curve.webp", 690],
+"media/smartqc_aihub.png": [1791, 323, "media/small/smartqc_aihub.webp", 900],
 "media/smartqc_heatmap_app.jpg": [1101, 682, "media/small/smartqc_heatmap_app.webp", 900],
 "media/smartqc_result.jpg": [1112, 680, "media/small/smartqc_result.webp", 900],
 "media/smartqc_training.jpg": [807, 417, "media/small/smartqc_training.webp", 807],

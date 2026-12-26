@@ -46,12 +46,12 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
  ${(s.text||[]).map(t=>`<p>${e(t)}</p>`).join('')}
  ${s.flow?`<ol class="flow">${s.flow.map(f=>`<li><b>${e(f[0])}</b><span>${e(f[1])}</span></li>`).join('')}</ol>`:''}${s.qa?`<div class="qa">${s.qa.map(q=>`<details><summary>${e(q[0])}</summary><p>${e(q[1])}</p></details>`).join('')}</div>`:''}${s.files?`<ul class="files">${s.files.map(f=>`<li><a href="${e(f[2])}">${e(f[0])}</a><span>${e(f[1])}</span></li>`).join('')}</ul>`:''}
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
- ${s.table?`<table role="table"><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
+ ${s.table?`<table role="table"${s.even?' class="even"':''}><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null,watch=null;
 // Every project page has the same chapters. Sections go to a chapter by their title.
-const OVER=/^(In simple words|Problem|Goal|What success looked like|Who it is for)$/,
- RESULT=/^(Decisions and trade-offs|Results|Limits|Limits and next steps|What I would do next|Main risks|How progress would be measured|How success is measured|Experiments|All 21 KPIs, in full|Early signs to watch|Final results to measure|Keeping progress balanced|How ideas were ranked|What I chose not to do)$/,
- MORE=/^(Terms used|Takeaways|Questions you might have|Check the work)$/, FOLD=/step by step|rung by rung|in full/i;
+const OVER=/^(In simple words|Problem|Goal|What success looked like|Why it runs on the laptop|Who it is for)$/,
+ RESULT=/^(Decisions and trade-offs|Results|Limits|Limits and next steps|What I would do next|Main risks|How progress would be measured|How success is measured|Experiments|All 21 KPIs, in full|Scores by class|Training run, in full|Batch run of 352 moldy photos, in full|Early signs to watch|Final results to measure|Keeping progress balanced|How ideas were ranked|What I chose not to do)$/,
+ MORE=/^(Report corrections|Terms used|Takeaways|Questions you might have|Check the work)$/, FOLD=/step by step|rung by rung|in full/i;
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
 // Short sections sit side by side. Tables, steps and any section left alone use the full width.
 const lay=a=>{const wide=s=>s.table||s.flow||s.bars||s.qa||s.files;let o='';
