@@ -26,7 +26,7 @@ $('feat').innerHTML=P.filter(p=>p.featured).map(tile).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
 $('dir').innerHTML=`<div class="wide"><h3>Projects</h3><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></div><div><h3>This website</h3><ul>${[['Home','#home'],['Projects','#projects'],['Education','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></div><div><h3>Elsewhere</h3><ul>${[['LinkedIn',S.linkedin],['GitHub',S.github],['Resume',S.resume]].map(x=>`<li><a href="${e(x[1])}">${x[0]}</a></li>`).join('')}</ul></div>`;
-const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><b>${e(t[1])}</b>${e(t[2])}${t[3]?`<br>${e(t[3])}`:''}</div></li>`).join('');
+const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><p><b>${e(t[1])}</b>${e(t[2])}</p>${t[3]?`<p class="soft">${e(t[3])}</p>`:''}</div></li>`).join('');
 $('edu').innerHTML=rec(S.education);$('exp').innerHTML=rec(S.experience);$('act').innerHTML=rec(S.activities);
 $('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><div>${e(k[1])}<br><span class="soft">Used in ${k[2].map(find).filter(Boolean).map(link).join(', ')}</span></div></li>`).join('')
  +[['Also familiar with',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('')
