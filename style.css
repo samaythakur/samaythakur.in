@@ -181,3 +181,4 @@ html{scroll-padding-top:56px}h1,h2,h3,.facts dd,.end .mail,.top .me{font-stretch
 .end h2{font-size:clamp(36px,4vw,52px)}
 #rest .card{padding-top:0}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+#rest .card{outline:1px solid var(--line);outline-offset:-1px}#rest .card:focus-within{outline:3px solid var(--accent)}
