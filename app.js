@@ -52,7 +52,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];
 const mark=id=>links.forEach(l=>l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
 // Links to other sites open in a new tab
-const outside=()=>{for(const a of document.querySelectorAll('a[href^="http"]')){a.target='_blank';a.rel='noopener'}};
+const outside=()=>{for(const a of document.querySelectorAll('a[href^="http"],a[href^="media/"]')){a.target='_blank';a.rel='noopener'}};
 // Remember the scroll position of every page visited, so Back returns to the same spot
 history.scrollRestoration='manual';
 let first=true,want=history.state?.y??null,homeY=null,timer;
