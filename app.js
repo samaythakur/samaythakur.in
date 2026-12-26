@@ -74,14 +74,6 @@ $('peek').onclick=v=>{if(v.target===$('peek')||v.target.closest('[data-shut]'))$
 const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)mark(x.target.id)}),{rootMargin:'-30% 0px -60%'});
 ['home','projects','education','skills','contact'].forEach(i=>io.observe($(i)));
 
-// Phone: full-screen menu, and arrows for the swipeable projects
-const bar=document.querySelector('.top'),menu=o=>{bar.classList.toggle('open',o);document.documentElement.classList.toggle('still',o);$('menu').setAttribute('aria-expanded',o);$('menu').setAttribute('aria-label',o?'Close menu':'Menu')};
-$('menu').onclick=()=>menu(!bar.classList.contains('open'));
-bar.addEventListener('click',v=>{if(v.target.closest('a'))menu(false)});
-addEventListener('keydown',v=>{if(v.key==='Escape'&&bar.classList.contains('open')){menu(false);$('menu').focus()}});
-matchMedia('(min-width:601px)').addEventListener('change',()=>menu(false));
-document.querySelector('.slide').onclick=v=>{const d=v.target.dataset.d;if(d)$('rest').scrollBy({left:d*$('rest').firstElementChild.offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-
 // Image viewer
 let cur=[],at=0;
 const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt=$('cap').textContent=cur[at][1];$('prev').hidden=$('next').hidden=cur.length<2};
