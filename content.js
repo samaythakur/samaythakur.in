@@ -171,6 +171,7 @@ const SITE = {
     },
     {
       id: "nifty-50-prediction",
+      thumb: "media/stock_thumb.jpg", // smaller picture for the homepage card
       title: "Stock Market Price Prediction & Analysis Using Python",
       subtitle: "Next-day NIFTY 50 forecasting with an LSTM",
       type: "AI and data",
