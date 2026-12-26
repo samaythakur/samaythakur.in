@@ -140,3 +140,5 @@ table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;hei
 @media(min-width:1800px){.top,main,.end,#peek{zoom:var(--z,1)}#peek{max-height:calc((100dvh - 48px)/var(--z,1))}}
 /* Backup for phones or apps that block the player */
 .pics figcaption .vid{display:flex;width:max-content;margin-top:12px;color:var(--ink);font-size:16px}.pics figcaption .vid:hover{color:var(--bg);text-decoration:none}
+/* Greeting always on one line: its size follows the space it has */
+.hero .say{container-type:inline-size}.hero .say h1{white-space:nowrap;font-size:min(76px,11.8cqi)}#skills .txt{white-space:nowrap}
