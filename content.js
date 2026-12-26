@@ -58,7 +58,7 @@ const SITE = {
       // Drag-to-compare picture at the top of the page: before, after, caption
       compare: ["media/hero_photo.jpg", "media/hero_heatmap.jpg", "Drag to see what SmartQC looked at. Red marks what the model relied on most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
-      links: [["Source code", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Project report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo (may take a minute to start)", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"]],
+      links: [["Source code", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Project report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo (may take a minute to start)", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo for the demo", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/images/sample_moldy_bread.jpg"]],
       facts: [["99.0%", "correct on 98 photos it had not trained on"], ["0", "fresh slices wrongly rejected, out of 40"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
       brief: [
         ["Problem", "Small food producers check quality by eye. Inspection machines cost too much, and cloud AI sends their photos off-site."],
@@ -300,7 +300,7 @@ const SITE = {
         {title: "Questions you might have", qa: [["Why an ultrasonic sensor?", "It measures from above without touching the water, so it doesn’t corrode."], ["What happens if the sensor gives a wrong reading?", "The prototype would trust it. A backup float switch at the top would be a simple safety layer."], ["Why use two thresholds?", "With one, small waves near the limit would switch the pump on and off repeatedly."], ["How accurate is it?", "We didn’t record readings, so I can’t state a number. I would check it against a ruler."], ["Would it work in a real home?", "The idea would. It still needs a weatherproof case, safe pump wiring and a backup sensor."]]},
         {title: "Check the work", files: [["Report", "Components, working principle and safety", "https://github.com/samaythakur/Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"], ["Repository", "Hardware photos and the demo video that shows the code", "https://github.com/samaythakur/Automatic-Water-Level-Control-System"]]}
       ],
-      media: [["media/water-level-control.jpg", "Arduino, sensor and pump on the bench"], ["media/water_code.jpg", "The Arduino code: full at 20 cm or less, empty at 50 cm or more"], ["media/water_test.jpg", "Bench test with a card standing in for the water"]]
+      media: [["media/water-level-control.jpg", "Arduino, sensor and pump on the bench"], ["media/water_code.jpg", "The Arduino code: full at 20 cm or less, empty at 50 cm or more"], ["media/water_test.jpg", "Bench test with a card standing in for the water"], ["media/water_video.mp4", "Bench test video, 43 s", "media/water_video_cover.jpg"]]
     },
     {
       id: "tic-tac-toe",
