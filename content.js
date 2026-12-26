@@ -371,6 +371,9 @@ const SITE = {
       ],
       sections: [
         {title: "How it works", flow: [["Click", "A player picks a square"], ["Validate", "Filled squares are ignored"], ["Update", "The move is saved and drawn"], ["Check", "Rows, columns, diagonals, then a draw"], ["Continue", "Switch player, or show the result and reset"]]},
+        {title: "Step by step", table: [["Step", "What happens"], ["1. Start", "The program makes an empty 3 by 3 board and nine buttons. X plays first"], ["2. Click", "It checks if the square is empty. If it is filled, nothing happens"], ["3. Save and draw", "It saves X or O in the board data and shows it on the button"], ["4. Check for a win", "It looks at 3 rows, 3 columns and 2 diagonals"], ["5. Check for a draw", "If nobody has won and no square is empty, it is a draw"], ["6. Next", "It passes the turn to the other player, or shows the result and clears the board"]]},
+        {title: "Limits", list: ["There is no computer opponent, so it needs two people.", "It does not keep a score between games.", "X always plays first.", "The rules have no automatic tests yet."]},
+        {title: "Terms used", table: [["Term", "Plain meaning"], ["Tkinter", "The tool for windows and buttons that comes with Python"], ["Event", "Something the program reacts to, such as a click"], ["State", "What the program remembers: the board and whose turn it is"], ["Minimax", "A method that looks ahead at every possible move, useful for a computer opponent"]]},
         {title: "Check the work", files: [["Source code", "The full game in one file", "https://github.com/samaythakur/Tic-Tac-Toe/blob/main/Software%20Implementation/Tic%20Tac%20Toe.py"]]}
       ],
       media: [["media/tic_tac_toe.png", "The game in progress"]]
