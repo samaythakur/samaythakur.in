@@ -202,7 +202,19 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 .cols .txt{grid-column:span 2;display:grid;gap:.5em;font-size:clamp(22px,2.3vw,32px);line-height:1.3;font-weight:600;font-stretch:84%;letter-spacing:-.008em}
 .lists{display:grid;gap:clamp(28px,3vw,40px);margin-top:clamp(44px,5vw,72px)}.lists>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(24px,3.5vw,48px);border-top:1px solid var(--field);padding-top:clamp(20px,2.2vw,28px)}
 .lists .rec{grid-column:span 2;display:grid;grid-template-columns:subgrid;row-gap:24px}.lists .rec li{grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;padding:0;border:0}.lists .rec p+p{margin-top:6px}
-.lists .rec li:only-child{grid-column:span 2}.lists .rec li:only-child>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(24px,3.5vw,48px)}.lists .rec li:only-child p+p{margin:0}
 @media(max-width:800px){.cols:has(.txt),.lists>div{grid-template-columns:minmax(0,1fr);row-gap:16px}.cols .txt,.lists .rec{grid-column:auto}}
-@media(max-width:600px){.lists .rec{grid-template-columns:minmax(0,1fr)}.lists .rec li:only-child{grid-column:auto}.lists .rec li:only-child>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lists .rec{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:601px) and (max-width:800px){.lists .rec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lists .rec p{white-space:pre-line}
+@media(min-width:601px){.lists .rec li:only-child{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.5vw,48px);grid-template-rows:auto 1fr}.lists .rec li:only-child>div{display:contents}.lists .rec li:only-child p+p{grid-area:1/2/span 2/3;margin:0}}
+/* Main point of a chapter, straight after its name */
+.top2{display:grid;gap:10px}.point{font-size:clamp(20px,2vw,27px);line-height:1.3;font-weight:600;font-stretch:84%;color:var(--soft);max-width:36ch}
+/* Compare all projects */
+#compare{margin-top:clamp(36px,4vw,56px)}#compare table{margin-block:4px 24px;font-size:16px;line-height:1.45}#compare td a{display:block;font-weight:600;color:var(--accent);text-decoration:none}#compare td a:hover{text-decoration:underline}
+#compare :is(th,td){width:27%;padding-right:24px}#compare :is(th,td):last-child{width:21%;padding-right:0}#compare :is(th,td):nth-child(3){width:25%}#compare .soft{font-weight:400}
+@media(max-width:600px){#compare td{width:100%!important;padding:0}#compare td+td{margin-top:8px}#compare td a{padding-block:8px 2px}}
+/* Quiet links inside sentences; red is kept for buttons and main links */
+.rec .soft a{color:inherit;text-decoration:underline;text-decoration-thickness:1px}.rec .soft a:hover{color:var(--accent)}
+.dir summary{list-style:none;cursor:default}.dir summary::-webkit-details-marker{display:none}
+@media(max-width:800px){.dir{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0;border:0}.dir .wide{grid-column:auto}.dir details{border-bottom:1px solid #333}.dir details:first-child{border-top:1px solid #333}.dir summary{cursor:pointer;position:relative;min-height:52px;display:flex;align-items:center}.dir h3{margin:0}.dir summary::after{content:"+";position:absolute;right:4px;font-size:24px;color:#c9c9c9}.dir [open] summary::after{content:"\2212"}.dir ul{padding-bottom:12px}}
+@media(max-width:600px){.tile .facts div{align-items:flex-start}}
