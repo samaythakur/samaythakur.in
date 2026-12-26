@@ -155,3 +155,29 @@ body{padding-top:56px}html{scroll-padding-top:72px}html.still{overflow:hidden}h1
 .open .wrap{align-content:flex-start;padding-top:6px}html{scroll-padding-top:40px}.sec{scroll-margin-top:32px}
 .case .head h1{font-size:clamp(30px,9.4vw,42px)}
 }
+
+/* Tablets and PCs: the same rounded look with more room */
+@media(min-width:601px){
+html{scroll-padding-top:56px}h1,h2,h3,.facts dd,.end .mail,.top .me{font-stretch:100%;letter-spacing:-.03em}
+.top{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.top .wrap{min-height:60px;padding-block:0;flex-wrap:nowrap}.top .wrap::after{content:none}.top .me{font-size:19px}.top a:not(.btn,.me){font-size:16px;order:0}.top .btn{order:1;min-height:38px;padding:4px 18px;font-size:16px}
+.btn,.end button,#peek button,#box button{border-radius:99px;padding-inline:22px}
+.hero{padding-block:clamp(40px,6vw,88px)}.hero h1{font-size:clamp(52px,6.6vw,92px);line-height:1}.hi{font-size:21px}.hi p+p{color:var(--soft)}.hero figure img{border-radius:32px;aspect-ratio:1}
+.quick{border:0;background:var(--pale);border-radius:28px;padding:28px 32px;margin-top:8px}
+.block{padding-block:clamp(64px,8vw,112px)}.block>h2,.two h2{font-size:clamp(42px,5vw,64px);letter-spacing:-.04em}.block>h2{margin-bottom:36px}
+.card{border:0;background:var(--pale);border-radius:28px;overflow:hidden}.card:focus-within{outline-offset:3px}.card .pic{border:0}
+.feat,#rest{gap:20px}#rest{margin-top:20px}
+#feat .card{padding:44px clamp(24px,3vw,48px) 0;text-align:center;align-items:center}#feat h3{font-size:clamp(26px,2.8vw,36px);margin:0 0 8px}#feat .soft{order:1}#feat .sum{order:2;margin-block:14px 10px;max-width:42ch}#feat b{order:3;border:0;padding:0;margin:0 0 auto;color:var(--accent)}#feat .pic{order:4;width:100%;margin-top:32px;border-radius:18px 18px 0 0;box-shadow:0 0 0 1px var(--line)}
+#rest .card{padding-bottom:26px}#rest .card>:not(.pic){margin-inline:26px}#rest h3{font-size:24px;margin-top:24px}#rest b{padding-top:14px}
+.card .pic img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .pic img{transform:scale(1.03)}
+.tint .rec{background:var(--bg);border-radius:24px;padding:6px 28px}.tint .rec li:first-child{border:0}
+.case .head h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;max-width:18ch}.case .head{padding-block:12px 40px;gap:18px}.case .head .lead{font-size:23px}
+.sheet,.brief{border:0;background:var(--pale);border-radius:28px;padding:28px 32px}.brief{margin-top:20px;padding:32px}
+.lens,.shot,.pics video,.cover .steps{border-radius:22px}
+.facts{padding-block:64px}.facts dd{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.05em;color:var(--accent);margin-bottom:10px}.facts dt{font-size:17px}
+.body{padding-block:56px}.jump{border:0;background:var(--pale);border-radius:24px}.jump summary{padding:16px 48px 16px 22px}.jump summary::after{right:20px;top:9px}.jump ul{padding:4px 22px 12px}
+.sec h2{font-size:clamp(32px,3.2vw,42px)}.sec+.sec{margin-top:72px}.sec .flow li{border-radius:18px}.bars i{border-radius:6px}
+#peek{border-radius:28px}#peek .in h2{font-size:32px}#peek .facts dd{font-size:32px;margin-bottom:4px}
+.end h2{font-size:clamp(36px,4vw,52px)}
+#rest .card{padding-top:0}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
