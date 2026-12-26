@@ -207,6 +207,7 @@ const SITE = {
     },
     {
       id: "thermal-power-plant-plc",
+      thumb: "media/plc_ladder_1.png",
       title: "Automation of Thermal Power Plant Using PLC Ladder Logic",
       subtitle: "Safe startup and shutdown sequence",
       type: "Automation",
