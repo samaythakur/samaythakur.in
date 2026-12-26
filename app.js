@@ -4,6 +4,7 @@ const $=i=>document.getElementById(i), S=SITE;
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 for(const n of document.querySelectorAll('[data-t]')) n.textContent=S[n.dataset.t];
 for(const n of document.querySelectorAll('[data-h]')) n.href=S[n.dataset.h];
+document.querySelector('h1').textContent=S.hello.replace(S.name,S.name.replace(/ /g,'\u00a0')); // keeps the name on one line
 $('mail').textContent=S.email; $('mail').href='mailto:'+S.email;
 $('foot').innerHTML=`<span>© ${new Date().getFullYear()} ${e(S.name)}, ${e(S.location)}</span>`;
 
