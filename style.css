@@ -2,14 +2,15 @@
 @font-face{font-family:"Instrument Sans";src:url("assets/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#101010);      /* page */
-  --ink:light-dark(#111111,#f2f2f2);     /* text */
-  --soft:light-dark(#5a5a5a,#ababab);    /* quiet text */
-  --pale:light-dark(#f3f3f3,#1b1b1b);    /* review box, steps */
-  --field:light-dark(#cfcfcf,#4a4a4a);   /* bars, strong lines */
-  --line:light-dark(#dddddd,#333333);    /* thin lines */
-  --accent:light-dark(#b8321a,#ff8568);  /* the one color: links, key bar */
-  --button:#b8321a;
+  --bg:light-dark(#ffffff,#000000);      /* page */
+  --ink:light-dark(#1a1a1a,#f5f5f5);     /* text */
+  --soft:light-dark(#636363,#a3a3a3);    /* quiet text */
+  --pale:light-dark(#f5f5f5,#171717);    /* review box, steps */
+  --field:light-dark(#cecece,#474747);   /* bars, strong lines */
+  --line:light-dark(#dedede,#303030);    /* thin lines */
+  --accent:light-dark(#000000,#ffffff);  /* links and key bar: pure black or white */
+  --button:light-dark(#1a1a1a,#ffffff);  /* main button */
+  --onbutton:light-dark(#ffffff,#000000);
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:88px}
@@ -20,7 +21,7 @@ h1{font-size:clamp(34px,4vw,54px);line-height:1.05}h2{font-size:clamp(28px,3vw,3
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}img,video{display:block;max-width:100%}
 .wrap{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
 button,.btn{font:inherit;font-weight:600;color:inherit;background:none;border:1.5px solid currentColor;min-height:44px;padding:8px 18px;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.main{background:var(--button);border-color:var(--button);color:#fff}.btn.main:hover{background:#8f2511;border-color:#8f2511;color:#fff}
+.btn.main{background:var(--button);border-color:var(--button);color:var(--onbutton)}.btn.main:hover{background:var(--soft);border-color:var(--soft);color:var(--bg)}
 button:hover,.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}h1:focus{outline:0}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.soft{color:var(--soft)}
@@ -49,7 +50,7 @@ figcaption a,.rec a,.sec p a,.next a,.crumb a{color:var(--accent);text-decoratio
 .pic{aspect-ratio:16/10;overflow:hidden;background:#fff;border:1px solid var(--line)}.pic img{width:100%;height:100%;object-fit:contain}
 .steps{list-style:none;height:100%;background:#e9e9e9;color:#111111;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
 .steps li{padding:12px;font-weight:600;font-size:19px;font-stretch:84%;border-left:1.5px solid #111111;display:flex;align-items:end;height:100%}
-.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:#b8321a;color:#fff;border-color:#b8321a}
+.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .card h3{margin-top:18px}.card h3 a{text-decoration:none}.card:hover h3 a{color:var(--accent)}
 .card .soft{font-size:15px}.card .sum{margin-block:10px 14px}.card b{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;line-height:1.4}
 @media(max-width:900px){#rest{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feat,#rest{grid-template-columns:minmax(0,1fr)}}
@@ -227,3 +228,7 @@ h1,.hero h1,.case .head h1,.chapter h2,.tile h3{letter-spacing:-.02em}
 main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 /* Touch screens of any size, including tablets and phones held sideways: links are easy to tap */
 @media(pointer:coarse){.end .mail{padding-block:8px}.crumb a,.next>a,.files a,#cert a{display:inline-flex;align-items:center;min-height:44px}.dir a{padding-block:12px}#compare td a{padding-block:11px}.local .btn{min-height:44px}.sec .files li{padding-block:4px}}
+/* Without red, links show by an underline */
+:is(figcaption a,.sec p a,.crumb a,.next>a,.files a,#cert a,#compare td a,.card .more){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}:is(figcaption a,.crumb a,.next>a,.files a,#cert a,#compare td a):hover{text-decoration-thickness:2px}figcaption .btn{text-decoration:none!important}
+/* The footer is always black, so its main button is white */
+.end .btn.main,.end button.main{background:#fff;border-color:#fff;color:#000}.end .btn.main:hover{background:#cfcfcf;border-color:#cfcfcf;color:#000}
