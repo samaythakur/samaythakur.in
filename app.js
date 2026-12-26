@@ -17,11 +17,13 @@ const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 $('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
 $('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}">`;
 $('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}${q[2]?`<span class="soft">${e(q[2])}</span>`:''}</dd></div>`).join('');
-const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b><span class="more" aria-hidden="true">Learn more</span></article>`};
+// Pictures load only when they are about to be seen, in the lightest size that still looks sharp
+const img=(src,alt,sizes)=>{const i=(typeof PICTURES==='object'&&PICTURES[src])||[];return `<img src="${e(i[2]||src)}" alt="${e(alt)}"${i[2]&&sizes&&i[0]>i[3]?` srcset="${e(i[2])} ${i[3]}w, ${e(src)} ${i[0]}w" sizes="${sizes}"`:''}${i[0]?` width="${i[0]}" height="${i[1]}"`:''} loading="lazy" decoding="async">`};
+const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?img(m[0],''):''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b><span class="more" aria-hidden="true">Learn more</span></article>`};
 const facts=p=>`<dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>`;
 // The button a manager needs first: the report if there is one
 const lead=p=>p.links.find(l=>/report|proposal/i.test(l[0]))||p.links[0];
-const tile=p=>{const m=pics(p)[0],l=lead(p);return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p>${facts(p)}<div class="row"><a class="btn main" href="#${e(p.id)}">Learn more</a><a class="btn" href="${e(l[1])}">${e(l[0])}</a></div></div><a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true"><img src="${e(m[0])}" alt=""></a></article>`};
+const tile=p=>{const m=pics(p)[0],l=lead(p);return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p>${facts(p)}<div class="row"><a class="btn main" href="#${e(p.id)}">Learn more</a><a class="btn" href="${e(l[1])}">${e(l[0])}</a></div></div><a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a></article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(tile).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
@@ -60,12 +62,12 @@ const lay=a=>{const wide=s=>s.table||s.flow||s.bars||s.qa||s.files;let o='';
   else o+=sec(s,' solo')}
  return o};
 const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],l=lead(p);
- const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}"><img src="${e(m[0])}" alt="${e(m[1])}"></button>`;
+ const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'')}</button>`;
  const by=x=>p.sections.filter(s=>x.test(s.title)), how=p.sections.filter(s=>!OVER.test(s.title)&&!RESULT.test(s.title)&&!MORE.test(s.title));
  // A plan has nothing built to show results for, so its chapters are named honestly
  const res=by(RESULT),built=res.some(s=>s.title==='Results'),one=res.length===1;
  const media=p.media.filter(m=>m!==top);
- const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<video controls playsinline preload="metadata" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
+ const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
  const point=built?2:one?-1:1;
  const ch=[['Overview',`${p.brief?`<dl class="brief">${p.brief.map(b=>`<div><dt>${e(b[0])}</dt><dd>${e(b[1])}</dd></div>`).join('')}</dl>`:''}${lay(by(OVER))}<dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
   [built||one?'How it works':'The plan',lay(how)],[built?'Results':one?res[0].title:'Measures and limits',lay(res.sort((x,y)=>(y.title==='Results')-(x.title==='Results')))],[media.some(isVid)?'Images and video':'Images',gallery],
@@ -115,7 +117,7 @@ $('homepage').addEventListener('click',v=>{
  const a=v.target.closest('a[href^="#"]'),p=a&&find(a.hash.slice(1));
  if(!p||v.ctrlKey||v.metaKey||v.shiftKey)return;
  v.preventDefault();const m=pics(p)[0],g=lead(p);
- $('peek').innerHTML=`<div class="pic${p.steps?'':' whole'}">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="${e(m[1])}">`:''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
+ $('peek').innerHTML=`<div class="pic${p.steps?'':' whole'}">${p.steps?steps(p):m?img(m[0],m[1],'(min-width:720px) 660px, 94vw'):''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="row acts"><a class="btn main" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
  outside();homeY=scrollY;pop($('peek'));$('peek').scrollTop=0});
