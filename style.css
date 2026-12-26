@@ -2,14 +2,14 @@
 @font-face{font-family:"Instrument Sans";src:url("assets/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#101010);      /* page */
-  --ink:light-dark(#111111,#f2f2f2);     /* text */
-  --soft:light-dark(#5a5a5a,#ababab);    /* quiet text */
-  --pale:light-dark(#f3f3f3,#1b1b1b);    /* review box, steps */
-  --field:light-dark(#cfcfcf,#4a4a4a);   /* bars, strong lines */
-  --line:light-dark(#dddddd,#333333);    /* thin lines */
-  --accent:light-dark(#b8321a,#ff8568);  /* the one color: links, key bar */
-  --button:#b8321a;
+  --bg:light-dark(#ffffff,#000000);      /* page */
+  --ink:light-dark(#1d1d1f,#f5f5f7);     /* text */
+  --soft:light-dark(#636368,#a1a1a6);    /* quiet text */
+  --pale:light-dark(#f5f5f7,#19191b);    /* review box, steps */
+  --field:light-dark(#d0d0d5,#48484b);   /* bars, strong lines */
+  --line:light-dark(#dcdce0,#333336);    /* thin lines */
+  --accent:light-dark(#000000,#ffffff);  /* links and key bar: black or white */
+  --button:#b8321a;                      /* the one color: main buttons */
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:88px}
@@ -47,9 +47,9 @@ figcaption a,.rec a,.sec p a,.next a,.crumb a{color:var(--accent);text-decoratio
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,48px) clamp(24px,3vw,40px)}#rest{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,48px)}
 .card{display:flex;flex-direction:column;position:relative;border-top:2px solid var(--ink);padding-block:14px 8px}.card:has(a:focus-visible){outline:3px solid var(--accent);outline-offset:3px}.card a:focus-visible{outline:0}.card a::after{content:"";position:absolute;inset:0}
 .pic{aspect-ratio:16/10;overflow:hidden;background:#fff;border:1px solid var(--line)}.pic img{width:100%;height:100%;object-fit:contain}
-.steps{list-style:none;height:100%;background:#e9e9e9;color:#111111;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
+.steps{list-style:none;height:100%;background:#e8e8ed;color:#1d1d1f;display:grid;grid-template-columns:repeat(3,1fr);align-items:end}
 .steps li{padding:12px;font-weight:600;font-size:19px;font-stretch:84%;border-left:1.5px solid #111111;display:flex;align-items:end;height:100%}
-.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:#b8321a;color:#fff;border-color:#b8321a}
+.steps li:first-child{border:0;height:40%}.steps li:nth-child(2){height:68%}.steps li:last-child{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .card h3{margin-top:18px}.card h3 a{text-decoration:none}.card:hover h3 a{color:var(--accent)}
 .card .soft{font-size:15px}.card .sum{margin-block:10px 14px}.card b{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;line-height:1.4}
 @media(max-width:900px){#rest{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feat,#rest{grid-template-columns:minmax(0,1fr)}}
@@ -213,7 +213,7 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 #compare{margin-top:clamp(36px,4vw,56px)}#compare table{margin-block:4px 24px;font-size:16px;line-height:1.45}#compare td a{display:block;font-weight:600;color:var(--accent);text-decoration:none}#compare td a:hover{text-decoration:underline}
 #compare :is(th,td){width:27%;padding-right:24px}#compare :is(th,td):last-child{width:21%;padding-right:0}#compare :is(th,td):nth-child(3){width:25%}#compare .soft{font-weight:400}
 @media(max-width:600px){#compare td{width:100%!important;padding:0}#compare td+td{margin-top:8px}#compare td a{padding-block:8px 2px}}
-/* Quiet links inside sentences; red is kept for buttons and main links */
+/* Quiet links inside sentences */
 .rec .soft a{color:inherit;text-decoration:underline;text-decoration-thickness:1px}.rec .soft a:hover{color:var(--accent)}
 .dir summary{list-style:none;cursor:default}.dir summary::-webkit-details-marker{display:none}
 @media(max-width:800px){.dir{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0;border:0}.dir .wide{grid-column:auto}.dir details{border-bottom:1px solid #333}.dir details:first-child{border-top:1px solid #333}.dir summary{cursor:pointer;position:relative;min-height:52px;display:flex;align-items:center}.dir h3{margin:0}.dir summary::after{content:"+";position:absolute;right:4px;font-size:24px;color:#c9c9c9}.dir [open] summary::after{content:"\2212"}.dir ul{padding-bottom:12px}}
@@ -227,3 +227,5 @@ h1,.hero h1,.case .head h1,.chapter h2,.tile h3{letter-spacing:-.02em}
 main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 /* Touch screens of any size, including tablets and phones held sideways: links are easy to tap */
 @media(pointer:coarse){.end .mail{padding-block:8px}.crumb a,.next>a,.files a,#cert a{display:inline-flex;align-items:center;min-height:44px}.dir a{padding-block:12px}#compare td a{padding-block:11px}.local .btn{min-height:44px}.sec .files li{padding-block:4px}}
+/* Red is only for buttons, so links show by an underline */
+:is(figcaption a,.sec p a,.crumb a,.next>a,.files a,#cert a,#compare td a,.card .more){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}:is(figcaption a,.crumb a,.next>a,.files a,#cert a,#compare td a):hover{text-decoration-thickness:2px}figcaption .btn{text-decoration:none!important}
