@@ -147,3 +147,7 @@ table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;hei
 .pic img[src*="stock_thumb"]{object-fit:contain;object-position:center!important;padding:6px}
 /* no single stray word on the last line of a paragraph */
 p,li,dd,dt,td,figcaption{text-wrap:pretty}
+/* your photo: whole picture, true colors, thin border */
+.hero #photo{width:min(100%,340px);justify-self:end}
+.hero #photo img{display:block;aspect-ratio:413/531;border:1px solid var(--line)}
+@media(max-width:640px){.hero #photo{order:-1;width:132px;justify-self:start}.hero{gap:20px}}

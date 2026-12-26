@@ -14,7 +14,7 @@ const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 
 // Homepage
 $('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
-$('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}"><figcaption>${e(S.photo[1])}</figcaption>`;
+$('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}">`;
 $('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}${q[2]?`<span class="soft">${e(q[2])}</span>`:''}</dd></div>`).join('');
 const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(card).join('');

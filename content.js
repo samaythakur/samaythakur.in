@@ -28,8 +28,8 @@ const SITE = {
     "I’m a final-year engineering student in Bengaluru, graduating in May 2027. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
     "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation."
   ],
-  // To use a photo of yourself: put it in the "media" folder and change the file name and caption here
-  photo: ["media/at_work.jpg", "The camera from our bread quality prototype"],
+  // Your photo at the top: put a new one in the "media" folder and change the file name here
+  photo: ["media/samay_thakur.jpg", "Samay Thakur"],
   // [label, main line, second line]
   quickFacts: [
     ["Studying", "Bachelor of Engineering (B.E.) in Electronics and Instrumentation Engineering", "M.S. Ramaiah Institute of Technology"],
@@ -267,7 +267,7 @@ const SITE = {
         {title: "Questions you might have", qa: [["What if the two signals disagree?", "The dashboard marks it spoiled. The buzzer sounds only for gas, which is something I would change."], ["Why doesn’t the AI run on the ESP32-CAM?", "The board has too little memory for this model, so it sends photos to a laptop over Wi-Fi."], ["What happens if the Wi-Fi drops?", "The gas sensor, light and buzzer keep working on the board. Only the image check stops."], ["How accurate is it?", "We didn’t measure the full system, so I can’t give an honest number."], ["What would you improve first?", "Test it on a fixed set of fresh and spoiled samples, and count both misses and false alarms."]]},
         {title: "Check the work", files: [["Report", "Design, wiring and code", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Report%20%26%20PPT/Report.pdf"], ["Image model and server", "Training code and Flask server", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Software%20Implementation/Bread%20CNN%20Code.py"], ["Repository", "Dataset, hardware photos and demo videos", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System"]]}
       ],
-      media: [["media/bread-quality-indicator.jpg", "The full setup on the test board"], ["media/bread_camera.jpg", "ESP32-CAM module"], ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"], ["media/bread_video.mp4", "Dashboard demo, 10 s", "media/bread_video_cover.jpg"]]
+      media: [["media/bread-quality-indicator.jpg", "The full setup on the test board"], ["media/at_work.jpg", "Holding the camera while wiring the prototype"], ["media/bread_camera.jpg", "ESP32-CAM module"], ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"], ["media/bread_video.mp4", "Dashboard demo, 10 s", "media/bread_video_cover.jpg"]]
     },
     {
       id: "water-level-control",
