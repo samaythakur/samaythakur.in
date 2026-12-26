@@ -26,7 +26,8 @@ const SITE = {
   hello: "Hi, I’m Samay Thakur.",
   intro: [
     "I’m a final-year engineering student in Bengaluru, graduating in May 2027. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
-    "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation."
+    "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation.",
+    "I’m looking for an internship or full-time role in product or program management."
   ],
   // To use a photo of yourself: put it in the "media" folder and change the file name and caption here
   photo: ["media/at_work.jpg", "The camera from our bread quality prototype"],
