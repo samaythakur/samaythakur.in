@@ -5,6 +5,7 @@ const PICTURES={
 "media/bread-quality-indicator.jpg": [1280, 802, "media/small/bread-quality-indicator.webp", 900],
 "media/bread_camera.jpg": [1079, 1100, "media/small/bread_camera.webp", 900],
 "media/bread_gas_sensor.jpg": [1092, 1100, "media/small/bread_gas_sensor.webp", 900],
+"media/bread_training.jpg": [1304, 550, "media/small/bread_training.webp", 900],
 "media/bread_video_cover.jpg": [848, 478, "media/small/bread_video_cover.webp", 848],
 "media/confusion_matrix.jpg": [591, 353, "media/small/confusion_matrix.webp", 591],
 "media/cynlr_dashboard.jpg": [1766, 743, "media/small/cynlr_dashboard.webp", 900],
