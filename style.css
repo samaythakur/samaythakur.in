@@ -149,11 +149,11 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3.5vw,48px)}
 #skl li{grid-template-columns:minmax(0,1fr);align-content:start;gap:6px}
 #skills .txt{margin-top:10px}#skl{margin-top:28px;row-gap:20px}
-#skl .cert{grid-column:span 2}.cert div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(24px,3.5vw,48px)}.cert p>*{display:block}.cert p>a{width:max-content;max-width:100%}
+#skl .full{grid-column:1/-1}
 .end .reach{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;margin-top:12px}.end .reach .mail{margin-block:0}
-@media(max-width:1000px){#skl{grid-template-columns:repeat(2,minmax(0,1fr))}#skl .cert{grid-column:auto}.cert div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){#skl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#skl{grid-template-columns:minmax(0,1fr);row-gap:0}}
-@media(max-width:700px){.end .reach .row{width:100%}#skl .cert p>a{display:flex;align-items:center;min-height:44px}}
+@media(max-width:700px){.end .reach .row{width:100%}#cert a{display:inline-flex;align-items:center;min-height:44px}}
 
 /* Homepage: two large tiles, then the rest */
 #feat{display:grid;gap:clamp(20px,2.5vw,32px)}.mid{margin:clamp(52px,6vw,88px) 0 28px}

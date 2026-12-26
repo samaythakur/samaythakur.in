@@ -28,15 +28,15 @@ $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
 // Compare view: every project in one table, built from the same facts as the pages
 const inf=(p,k)=>(p.info.find(x=>x[0]===k)||[])[1]||'';
 $('compare').innerHTML=`<summary>Compare all projects</summary><table role="table"><thead role="rowgroup"><tr role="row">${['Project','What I did','Result','Made for'].map(h=>`<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead><tbody role="rowgroup">${P.map(p=>`<tr role="row"><td role="cell">${link(p)}<span class="soft">${e(p.type)}</span></td><td role="cell">${e(p.brief[1][1])}</td><td role="cell"><b>${e(p.result)}</b></td><td role="cell" class="soft">${e(inf(p,'Made for'))}${inf(p,'When')?`, ${e(inf(p,'When'))}`:''}</td></tr>`).join('')}</tbody></table>`;
-$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details><details><summary><h3>This website</h3></summary><ul>${[['Home','#home'],['Projects','#projects'],['Education','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details><details><summary><h3>Elsewhere</h3></summary><ul>${[['LinkedIn',S.linkedin],['GitHub',S.github],['Resume',S.resume]].map(x=>`<li><a href="${e(x[1])}">${x[0]}</a></li>`).join('')}</ul></details>`;
+$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details><details><summary><h3>This website</h3></summary><ul>${[['Home','#home'],['Projects','#projects'],['About','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details><details><summary><h3>Elsewhere</h3></summary><ul>${[['LinkedIn',S.linkedin],['GitHub',S.github],['Resume',S.resume]].map(x=>`<li><a href="${e(x[1])}">${x[0]}</a></li>`).join('')}</ul></details>`;
 // The link lists at the bottom are open on a computer and closed on a phone until tapped
 const wide=matchMedia('(min-width:801px)'),lists=[...$('dir').children],fit=()=>lists.forEach(d=>{d.open=wide.matches;d.firstChild.tabIndex=wide.matches?-1:0});
 wide.addEventListener('change',fit);fit();$('dir').addEventListener('click',v=>{if(wide.matches&&v.target.closest('summary'))v.preventDefault()});
 const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><p><b>${e(t[1])}</b>${e(t[2])}</p>${t[3]?`<p class="soft">${e(t[3])}</p>`:''}</div></li>`).join('');
 $('edu').innerHTML=rec(S.education);$('exp').innerHTML=rec(S.experience);$('act').innerHTML=rec(S.activities);
+$('cert').innerHTML=S.certificates.map(c=>{const [by,when]=c[1].split(', ');return `<li><span class="soft">${e(when)}</span><div><p><b>${e(c[0])}</b>${e(by)}</p><p><a href="${e(c[2])}" aria-label="Verify certificate: ${e(c[0])}">Verify certificate</a></p></div></li>`}).join('');
 $('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><div>${e(k[1])}<br><span class="soft">Used in ${k[2].map(find).filter(Boolean).map(link).join(', ')}</span></div></li>`).join('')
- +[['Also familiar with',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('')
- +`<li class="cert"><b>Certificates</b><div>${S.certificates.map(c=>`<p>${e(c[0])}<span class="soft">${e(c[1])}</span><a href="${e(c[2])}">Verify certificate</a></p>`).join('')}</div></li>`;
+ +[['Also familiar with',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li${x[0]==='Coursework'?' class="full"':''}><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('');
 
 // Project pages
 const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<section class="sec${i}"><h3>${e(s.title)}</h3>
