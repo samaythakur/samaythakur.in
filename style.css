@@ -13,7 +13,7 @@
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}[hidden]{display:none!important}
 h1,h2,h3{font-stretch:84%;font-weight:600;line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
 h1{font-size:clamp(34px,4vw,54px);line-height:1.05}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:clamp(22px,2vw,27px)}
@@ -221,3 +221,5 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 /* Wide photos: the space above and below matches the page, not white */
 .card .pic:has([src*="water-level"]){background:var(--pale)}
 @media(min-width:801px) and (max-width:1000px){.tile,.tile:nth-child(even){grid-template-columns:repeat(2,minmax(0,1fr))}.tile .say{padding:22px 20px}.tile .btn{padding-inline:14px}}
+/* Largest headings: slightly closer letters */
+h1,.hero h1,.case .head h1,.chapter h2,.tile h3{letter-spacing:-.02em}
