@@ -150,4 +150,10 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 /* your photo: whole picture, true colors, thin border */
 .hero #photo{width:min(100%,340px);justify-self:end}
 .hero #photo img{display:block;aspect-ratio:413/531;border:1px solid var(--line)}
-@media(max-width:640px){.hero #photo{order:-1;width:132px;justify-self:start}.hero{gap:20px}}
+/* phones: photo and name side by side, everything else full width below */
+@media(max-width:640px){
+  .hero{--pic:clamp(100px,31vw,180px);grid-template-columns:var(--pic) minmax(0,1fr);gap:20px 18px}
+  .hero .say{display:contents}.hero>*,.hero .say>*{grid-column:1/-1}
+  .hero #photo{grid-column:1;grid-row:1;width:100%}
+  .hero .say h1{grid-column:2;grid-row:1;align-self:center;white-space:normal;line-height:1.12;font-size:calc((100vw - 50px - var(--pic))*.168)}
+}
