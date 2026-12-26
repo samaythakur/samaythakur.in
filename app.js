@@ -58,7 +58,6 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  const flow=p.sections.find(s=>s.flow);
  const ch=[['In short',`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
   ['Start to end',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><ul>${x[1].map(y=>`<li>${e(y)}</li>`).join('')}</ul></li>`).join('')}</ol>${flow?sec({...flow,title:'In one picture'},' solo'):''}`],
-  ['Questions and answers',`<div class="asks">${p.questions.map(g=>`<section><h3>${e(g[0])}</h3><div class="qa">${g[1].map(x=>`<details><summary>${e(x[0])}</summary><p>${e(x[1])}</p></details>`).join('')}</div></section>`).join('')}</div>`],
   [media.some(isVid)?'Images and video':'Images',gallery],
   ['More details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
