@@ -138,3 +138,5 @@ table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;hei
 @media(min-width:2300px) and (min-height:1200px){:root{--z:1.4}html{scroll-padding-top:126px}}
 @media(min-width:3400px) and (min-height:1800px){:root{--z:2}html{scroll-padding-top:180px}}
 @media(min-width:1800px){.top,main,.end,#peek{zoom:var(--z,1)}#peek{max-height:calc((100dvh - 48px)/var(--z,1))}}
+/* Backup for phones or apps that block the player */
+.pics figcaption .vid{display:flex;width:max-content;margin-top:12px;color:var(--ink);font-size:16px}.pics figcaption .vid:hover{color:var(--bg);text-decoration:none}

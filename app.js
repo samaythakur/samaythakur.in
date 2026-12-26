@@ -16,7 +16,7 @@ const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 $('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
 $('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}"><figcaption>${e(S.photo[1])}</figcaption>`;
 $('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}${q[2]?`<span class="soft">${e(q[2])}</span>`:''}</dd></div>`).join('');
-const card=p=>{const m=pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img loading="lazy" decoding="async" src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
+const card=p=>{const m=pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?`<img src="${e(m[0])}" alt="">`:''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b>${e(p.result)}</b></article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(card).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
@@ -45,7 +45,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  ${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="body"><details class="jump"><summary>Jump to a section</summary><ul>${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul></details><ul class="toc" aria-label="On this page">${titles.map((t,i)=>`<li><button data-s="${i}">${e(t)}</button></li>`).join('')}</ul>
- <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls preload="none" poster="${e(m[2])}" src="${e(m[0])}" aria-label="${e(m[1])}"></video>`:shot(m)}<figcaption>${e(m[1])}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
+ <div>${p.sections.map(sec).join('')}${g?`<section class="sec" id="sec${p.sections.length}"><h2>${gt}</h2><div class="pics">${p.media.filter(m=>m!==top).map(m=>`<figure>${isVid(m)?`<video controls playsinline preload="metadata" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div></section>`:''}</div></div>
  <nav class="next" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`};
 
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];

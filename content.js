@@ -83,12 +83,12 @@ const SITE = {
         {title: "Check the work", files: [["Project report", "Method, results and limits", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["train.py", "Data split, model and training settings", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/train.py"], ["eval_metrics.py", "Reproduces the 129-photo validation result", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/eval_metrics.py"], ["smartqc_main.py", "The desktop app", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py"], ["Batch results", "Result and confidence for all 352 photos", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_batch_results.csv"]]}
       ],
       media: [
-        ["media/defective_result.jpg", "The app marks a moldy slice as defective and logs each inspection"],
-        ["media/gradcam_result.png", "Heatmap beside the inspected photo"],
-        ["media/confusion_matrix_clean.jpg", "Confusion matrix on 129 validation images"],
-        ["media/roc_curve_clean.jpg", "ROC curve on the validation set"],
+        ["media/smartqc_result.jpg", "The app marks a moldy slice as defective and logs each inspection"],
+        ["media/smartqc_heatmap_app.jpg", "Heatmap beside the inspected photo"],
+        ["media/confusion_matrix.jpg", "Confusion matrix on 129 validation images"],
+        ["media/roc_curve.jpg", "ROC curve on the validation set"],
         ["media/smartqc_training.jpg", "Training log over 12 epochs"],
-        ["media/SmartQC_Demo.mp4", "Project demo, 2 min 48 s", "media/SmartQC_Demo_poster.jpg"]
+        ["media/smartqc_video.mp4", "Project demo, 2 min 48 s", "media/smartqc_video_cover.jpg"]
       ]
     },
     {
@@ -127,7 +127,7 @@ const SITE = {
         {title: "Check the work", files: [["Report", "The full plan in 12 pages", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Asana export", "All tasks and subtasks", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "Hours by activity, and all 21 KPIs", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
       ],
       media: [
-        ["media/cynlr-epm-poc.jpg", "Asana dashboard for all 138 tasks"],
+        ["media/cynlr_dashboard.jpg", "Asana dashboard for all 138 tasks"],
         ["media/cynlr_phase1.jpg", "Phase 1 activities"],
         ["media/cynlr_phase2.jpg", "Phase 2 activities"],
         ["media/asana_overview.png", "The nine workstreams"]
@@ -233,7 +233,7 @@ const SITE = {
         {title: "Questions you might have", qa: [["Why does the fan start before the burner?", "Air has to move through the furnace first, so fuel and gases don’t collect before ignition."], ["What happens if a machine fails to start?", "The program would still move on after five seconds. That is its main weakness, and sensor feedback would fix it."], ["Why does the plant stay on after Start is released?", "The Start signal latches a control relay. The relay keeps itself on until Stop is pressed."], ["Is stopping everything at once safe?", "It is simple and fine for a course project. A real plant needs a controlled order, such as keeping cooling on for longer."], ["How long does startup take?", "About 40 seconds: eight waits of five seconds."]]},
         {title: "Check the work", files: [["Report", "Every rung, timer and address", "https://github.com/samaythakur/Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"], ["Repository", "Report and walkthrough video", "https://github.com/samaythakur/Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"]]}
       ],
-      media: [["media/plc_sequence.png", "Startup sequence"], ["media/plc_ladder_1.png", "Ladder logic, rungs 0 to 7"], ["media/plc_ladder_2.png", "Ladder logic, rungs 8 to 18"], ["media/plc_demo.mp4", "Walkthrough of the program, 3 min 35 s", "media/plc_demo_poster.jpg"]]
+      media: [["media/plc_sequence.png", "Startup sequence"], ["media/plc_ladder_1.png", "Ladder logic, rungs 0 to 7"], ["media/plc_ladder_2.png", "Ladder logic, rungs 8 to 18"], ["media/plc_video.mp4", "Walkthrough of the program, 3 min 35 s", "media/plc_video_cover.jpg"]]
     },
     {
       id: "bread-quality-indicator",
@@ -266,7 +266,7 @@ const SITE = {
         {title: "Questions you might have", qa: [["What if the two signals disagree?", "The dashboard marks it spoiled. The buzzer sounds only for gas, which is something I would change."], ["Why doesn’t the AI run on the ESP32-CAM?", "The board has too little memory for this model, so it sends photos to a laptop over Wi-Fi."], ["What happens if the Wi-Fi drops?", "The gas sensor, light and buzzer keep working on the board. Only the image check stops."], ["How accurate is it?", "We didn’t measure the full system, so I can’t give an honest number."], ["What would you improve first?", "Test it on a fixed set of fresh and spoiled samples, and count both misses and false alarms."]]},
         {title: "Check the work", files: [["Report", "Design, wiring and code", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Report%20%26%20PPT/Report.pdf"], ["Image model and server", "Training code and Flask server", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Software%20Implementation/Bread%20CNN%20Code.py"], ["Repository", "Dataset, hardware photos and demo videos", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System"]]}
       ],
-      media: [["media/bread-quality-indicator.jpg", "The full setup on the test board"], ["media/bread_camera.jpg", "ESP32-CAM module"], ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"], ["media/demo.mp4", "Dashboard demo, 10 s", "media/demo_poster.jpg"]]
+      media: [["media/bread-quality-indicator.jpg", "The full setup on the test board"], ["media/bread_camera.jpg", "ESP32-CAM module"], ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"], ["media/bread_video.mp4", "Dashboard demo, 10 s", "media/bread_video_cover.jpg"]]
     },
     {
       id: "water-level-control",
