@@ -313,10 +313,10 @@ const SITE = {
       subtitle: "Embedded sensing and pump control",
       type: "Hardware",
       summary: "An Arduino that measures a tank without touching the water and switches the pump by itself.",
-      result: "Pump switches on and off with no one watching",
+      result: "Bench prototype that reacts to “full” and “empty” distances",
       info: [["Made for", "CPS & IoT internship, MSRIT"], ["When", "August 2024"], ["Team", "4 students"], ["Tools", "Arduino Uno, ultrasonic sensor, small pump, C/C++"]],
       links: [["Files on GitHub", GH + "Automatic-Water-Level-Control-System"], ["Report", GH + "Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"]],
-      facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["Automatic", "pump switching, with no one watching"]],
+      facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["Bench test", "with a card in place of water, not a real tank"]],
       brief: [
         ["Problem", "Tanks overflow when someone forgets to switch off the pump."],
         ["My part", "In a team of four, I wrote the Arduino code and the report, and shared the wiring and testing."],
