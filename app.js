@@ -24,8 +24,8 @@ $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
 const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><b>${e(t[1])}</b>${e(t[2])}${t[3]?`<br>${e(t[3])}`:''}</div></li>`).join('');
 $('edu').innerHTML=rec(S.education);$('exp').innerHTML=rec(S.experience);$('act').innerHTML=rec(S.activities);
 $('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><div>${e(k[1])}<br><span class="soft">Used in ${k[2].map(find).filter(Boolean).map(link).join(', ')}</span></div></li>`).join('')
- +[['Also familiar with',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('');
-$('cert').innerHTML=S.certificates.map(c=>`<li><span class="soft">${e(c[1])}</span><div><b>${e(c[0])}</b><a href="${e(c[2])}">Verify certificate</a></div></li>`).join('');
+ +[['Also familiar with',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('')
+ +`<li class="cert"><b>Certificates</b><div>${S.certificates.map(c=>`<p>${e(c[0])}<span class="soft">${e(c[1])}</span><a href="${e(c[2])}">Verify certificate</a></p>`).join('')}</div></li>`;
 
 // Project pages
 const sec=(s,i)=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<section class="sec" id="sec${i}"><h2>${e(s.title)}</h2>
