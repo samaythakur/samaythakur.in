@@ -257,3 +257,5 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 
 .lists .rec .pts{list-style:disc;padding-left:18px;margin-top:8px}.lists .rec .pts li{display:list-item;padding:0;border:0}.lists .rec .pts li+li{margin-top:8px}
 @media(min-width:601px){.lists .rec li:only-child .pts{grid-area:1/2/span 2/3;margin:0}}
+#rest .card .more{align-self:flex-start;justify-self:start;width:max-content;margin-top:14px;padding:9px 18px;min-height:44px;align-items:center;border-radius:2px;background:var(--button);color:#fff;font-size:17px;text-decoration:none}#rest .card:hover .more{background:#8f2511;text-decoration:none}
+@media(min-width:601px){#rest .card .more{display:inline-flex}}
