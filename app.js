@@ -50,8 +50,8 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
 let open=null,watch=null;
 // Every project page has the same chapters. Sections go to a chapter by their title.
 const OVER=/^(In simple words|Problem|Goal|What success looked like|Who it is for)$/,
- RESULT=/^(Decisions and trade-offs|Results|Limits|Limits and next steps|What I would do next|Main risks|How progress would be measured|How success is measured|Experiments|How ideas were ranked|What I chose not to do)$/,
- MORE=/^(Terms used|Takeaways|Questions you might have|Check the work)$/, FOLD=/step by step|rung by rung/i;
+ RESULT=/^(Decisions and trade-offs|Results|Limits|Limits and next steps|What I would do next|Main risks|How progress would be measured|How success is measured|Experiments|All 21 KPIs, in full|Early signs to watch|Final results to measure|Keeping progress balanced|How ideas were ranked|What I chose not to do)$/,
+ MORE=/^(Terms used|Takeaways|Questions you might have|Check the work)$/, FOLD=/step by step|rung by rung|in full/i;
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
 // Short sections sit side by side. Tables, steps and any section left alone use the full width.
 const lay=a=>{const wide=s=>s.table||s.flow||s.bars||s.qa||s.files;let o='';
