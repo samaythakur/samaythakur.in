@@ -78,7 +78,7 @@ const SITE = {
         ["The result", "The model performed well on this small test.", [["97 of 98", "photos were classified correctly."], ["0 of 40", "fresh slices were wrongly rejected."], ["1", "moldy slice was incorrectly called good."], ["4.5 ms", "was the typical time per photo on a laptop."]]],
         ["What can go wrong", "The model knows only bread, so it would still label any other object as good or defective. I have not tested it under different lighting or in other kitchens. It has been compiled for Snapdragon laptops but has not yet run on one."],
         ["What I would do next", "I would collect new photos from a real kitchen, because 98 photos is a small test. I would then try the application with a few food producers."],
-        ["What I learned", "Repeated data should be checked for before a score is trusted."]
+        ["What I learned", "Always check for repeated photos before trusting a score."]
       ],
       sections: [
         {title: "How it works", flow: [["Capture", "Webcam frame or uploaded photo"], ["Prepare", "Resize to 224 × 224 and normalize"], ["Classify", "MobileNetV2 model through ONNX Runtime"], ["Check confidence", "Below 70% is marked uncertain"], ["Show and log", "Result, heatmap and saved history"]]},
