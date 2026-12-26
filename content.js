@@ -85,6 +85,7 @@ const SITE = {
       media: [
         ["media/smartqc_result.jpg", "The app marks a moldy slice as defective and logs each inspection"],
         ["media/smartqc_heatmap_app.jpg", "Heatmap beside the inspected photo"],
+        ["media/smartqc_web_demo.jpg", "The web demo after checking the sample photo"],
         ["media/moldy_bread_slice.jpg", "Sample photo to try in the web demo. By Vincent van Zeijst, CC BY-SA 4.0, resized"],
         ["media/confusion_matrix.jpg", "Confusion matrix on 129 validation images"],
         ["media/roc_curve.jpg", "ROC curve on the validation set"],
