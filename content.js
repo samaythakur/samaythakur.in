@@ -26,8 +26,7 @@ const SITE = {
   hello: "Hi, I’m Samay Thakur.",
   intro: [
     "I’m a final-year engineering student in Bengaluru, graduating in May 2027. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
-    "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation.",
-    "I’m looking for an internship or full-time role in product or program management."
+    "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation."
   ],
   // To use a photo of yourself: put it in the "media" folder and change the file name and caption here
   photo: ["media/at_work.jpg", "The camera from our bread quality prototype"],
@@ -336,7 +335,7 @@ const SITE = {
     ["Aug 2024", "CPS & IoT intern", "Intra-institutional internship, MSRIT", "Built and tested an automatic water level control system in a team of four, using Arduino and an ultrasonic sensor. I wrote the C++ code."]
   ],
   education: [
-    ["Oct 2023 – present", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "SGPA 7.95 in the latest semester. CGPA 7.25 overall."],
+    ["Oct 2023 – May 2027", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "SGPA 7.95 in the latest semester. CGPA 7.25 overall."],
     ["Mar 2019 – Jun 2022", "CBSE Class X and XII", "Sunbeam School Varuna, Varanasi", "Class X 89.6%, Class XII 74.2%"]
   ],
   activities: [
