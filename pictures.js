@@ -22,6 +22,8 @@ const PICTURES={
 "media/plc_video_cover.jpg": [854, 480, "media/small/plc_video_cover.webp", 854],
 "media/product_space_experiments.jpg": [910, 1287, "media/small/product_space_experiments.webp", 900],
 "media/product_space_loop.jpg": [910, 1287, "media/small/product_space_loop.webp", 900],
+"media/product_space_metrics.jpg": [910, 1287, "media/small/product_space_metrics.webp", 900],
+"media/product_space_plan.jpg": [910, 1287, "media/small/product_space_plan.webp", 900],
 "media/product_space_summary.jpg": [910, 1287, "media/small/product_space_summary.webp", 900],
 "media/result.jpg": [1602, 491, "media/small/result.webp", 900],
 "media/roc_curve.jpg": [690, 350, "media/small/roc_curve.webp", 690],
