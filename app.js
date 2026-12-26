@@ -48,35 +48,23 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table role="table"${s.even?' class="even"':''}><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null,watch=null;
-// Every project page has the same chapters. Sections go to a chapter by their title.
-const OVER=/^(In simple words|Problem|Goal|What success looked like|Why it runs on the laptop|Why use a PLC|Where it could be used|Why measure with sound|Who it is for|How I would test each cause|What I assumed)$/,
- RESULT=/^(Decisions and trade-offs|Results|Limits|Limits and next steps|What I would do next|Main risks|How progress would be measured|How success is measured|Experiments|All 21 KPIs, in full|Targets to test|Experiments, in full|Scores for all nine ideas, in full|What must not get worse|What I would check first|Compared with the simplest guess|Scores by class|Training run, in full|Batch run of 352 moldy photos, in full|Early signs to watch|Final results to measure|Keeping progress balanced|How ideas were ranked|What I chose not to do)$/,
- MORE=/^(Report corrections|Terms used|Takeaways|Questions you might have|Check the work)$/, FOLD=/step by step|rung by rung|in full/i;
+// Every project page tells the same story: in short, start to end, pictures, then details that open with a click.
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
-// Short sections sit side by side. Tables, steps and any section left alone use the full width.
-const lay=a=>{const wide=s=>s.table||s.flow||s.bars||s.qa||s.files;let o='';
- for(let i=0;i<a.length;i++){const s=a[i],n=a[i+1];
-  if(FOLD.test(s.title))o+=fold(s);
-  else if(s.title==='In simple words')o+=sec(s,' plain');
-  else if(!wide(s)&&n&&!wide(n)&&!FOLD.test(n.title)){o+=`<div class="pair">${sec(s)}${sec(n)}</div>`;i++}
-  else o+=sec(s,' solo')}
- return o};
 const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],l=lead(p);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'')}</button>`;
- const by=x=>p.sections.filter(s=>x.test(s.title)), how=p.sections.filter(s=>!OVER.test(s.title)&&!RESULT.test(s.title)&&!MORE.test(s.title));
- // A plan has nothing built to show results for, so its chapters are named honestly
- const res=by(RESULT),built=res.some(s=>s.title==='Results'),one=res.length===1;
  const media=p.media.filter(m=>m!==top);
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
- const point=built?2:one?-1:1;
- const ch=[['Overview',`${p.brief?`<dl class="brief">${p.brief.map(b=>`<div><dt>${e(b[0])}</dt><dd>${e(b[1])}</dd></div>`).join('')}</dl>`:''}${lay(by(OVER))}<dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
-  [built||one?'How it works':'The plan',lay(how)],[built?'Results':one?res[0].title:'Measures and limits',lay(res.sort((x,y)=>(y.title==='Results')-(x.title==='Results')))],[media.some(isVid)?'Images and video':'Images',gallery],
-  ['More details',by(MORE).map(fold).join('')]].filter(c=>c[1]);
+ // The first diagram sits under the story. Everything else is there for people who want to check more.
+ const flow=p.sections.find(s=>s.flow);
+ const ch=[['In short',`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
+  ['Start to end',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><p>${e(x[1])}</p></li>`).join('')}</ol>${flow?sec({...flow,title:'In one picture'},' solo'):''}`],
+  [media.some(isVid)?'Images and video':'Images',gallery],
+  ['More details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
  <div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
  <div class="show">${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}${facts(p)}</div></div>
- ${ch.map((c,i)=>`<section class="chapter" id="sec${i}" aria-labelledby="ch${i}"><div class="wrap"><div class="top2"><h2 id="ch${i}">${c[0]}</h2>${i===point?`<p class="point">${e(p.result)}</p>`:''}</div>${c[1].replace(`<h3>${c[0]}</h3>`,'')}</div></section>`).join('')}
+ ${ch.map((c,i)=>`<section class="chapter" id="sec${i}" aria-labelledby="ch${i}"><div class="wrap"><div class="top2"><h2 id="ch${i}">${c[0]}</h2></div>${c[1]}</div></section>`).join('')}
  <nav class="next wrap" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`;
  watch?.disconnect();const tabs=[...$('case').querySelectorAll('.tabs button')],bar=$('case').querySelector('.tabs');
  watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting){const t=tabs[+y.target.id.slice(3)];tabs.forEach(b=>b===t?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));bar.scrollTo({left:t.offsetLeft-bar.offsetLeft-16})}}),{rootMargin:'-25% 0px -70%'});
