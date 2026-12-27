@@ -17,7 +17,7 @@
     flow: [["Step", "What happens"], ["Step", "What happens"]]
     qa: [["Question?", "Short answer"]]
     files: [["Name", "What is in it", "https://link"]]
-  "short" is the 30-second version. "story" is the start-to-end explanation: ["Step", "Paragraph"].
+  "short" is the 30-second version. "story" is the project walkthrough: ["Step", "Paragraph"].
   Add points only where they help: ["Step", "Paragraph", [["Bold words", "Point"], ["Bold words", "Point"]]].
   "brief" is used in the "Compare all projects" table on the homepage.
 */

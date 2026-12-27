@@ -48,7 +48,7 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table role="table"${s.even?' class="even"':''}><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null,watch=null;
-// Every project page tells the same story: in short, start to end, pictures, then details that open with a click.
+// Every project page tells the same story: in short, project walkthrough, pictures, then details that open with a click.
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
 const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],l=lead(p);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'')}</button>`;
@@ -57,7 +57,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  // The first diagram sits under the story. Everything else is there for people who want to check more.
  const flow=p.sections.find(s=>s.flow);
  const ch=[['In short',`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
-  ['Start to end',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>${flow?sec({...flow,title:'In one picture'},' solo'):''}`],
+  ['Project walkthrough',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>${flow?sec({...flow,title:'In one picture'},' solo'):''}`],
   [media.some(isVid)?'Images and video':'Images',gallery],
   ['More details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
