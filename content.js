@@ -45,8 +45,8 @@ const SITE = {
   linkedin: "https://linkedin.com/in/samaythakur",
   github: "https://github.com/samaythakur",
   about: [
-    "Engineering taught me to approach problems with curiosity, logic and structure.",
-    "Working on products made me think more about the people who will use what I make."
+    "Engineering taught him to approach problems with curiosity, logic and structure.",
+    "Working on products made him think more about the people who will use what he makes."
   ],
 
   projects: [
