@@ -238,7 +238,7 @@ const SITE = {
       type: "Automation",
       summary: "A PLC ladder logic program that automates the startup of nine thermal power plant machines in a fixed, safe sequence, with a single Stop control.",
       result: "The program completes the full startup sequence in about 40 seconds, using 19 rungs and 8 timers.",
-      info: [["Made for", "Course project, sixth semester"], ["When", "May 2026"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
+      info: [["Made for", "Course project, sixth semester"], ["When", "April – May 2026"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
       links: [["Files on GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
       facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
       brief: [
