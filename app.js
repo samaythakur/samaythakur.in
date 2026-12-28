@@ -23,7 +23,7 @@ const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card
 const facts=p=>`<dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>`;
 // The button a manager needs first: the report if there is one
 const lead=p=>p.links.find(l=>/report|proposal/i.test(l[0]))||p.links[0];
-const tile=p=>{const m=pics(p)[0],l=lead(p);return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p>${facts(p)}<div class="row"><a class="btn main" href="#${e(p.id)}">Learn more</a><a class="btn" href="${e(l[1])}">${e(l[0])}</a></div></div><a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a></article>`};
+const tile=p=>{const m=pics(p)[0];return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p>${facts(p)}<div class="row"><a class="btn main" href="#${e(p.id)}">Learn more</a></div></div><a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a></article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(tile).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
