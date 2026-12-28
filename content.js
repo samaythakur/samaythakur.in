@@ -24,11 +24,12 @@
 const GH = "https://github.com/samaythakur/";
 const SITE = {
   name: "Samay Thakur",
-  // The opening of the homepage, in your own voice
-  hello: "Hi, I’m Samay Thakur.",
+  // The opening of the homepage, a short formal introduction
+  hello: "Samay Thakur",
   intro: [
-    "I’m a final-year engineering student in Bengaluru, graduating in May 2027. I study electronics and instrumentation, and I’m drawn to products: what to build, who it helps, and why.",
-    "So far I’ve built an app that checks bread for mold, planned a robotics program, and worked on sensors and automation."
+    "Samay Thakur is a final-year engineering student at M.S. Ramaiah Institute of Technology, Bengaluru, interested in product management, program management and artificial intelligence.",
+    "He built SmartQC, a Windows app that detects mold on bread from a photo, and planned a robotics proof of concept for CynLr’s hiring assessment. Previously, he was a CPS & IoT intern at his college, where his team built an automatic water-level control system.",
+    "He will graduate in May 2027 with a bachelor’s degree in electronics and instrumentation engineering."
   ],
   // Your photo at the top: put a new one in the "media" folder and change the file name here
   photo: ["media/samay_thakur.jpg", "Samay Thakur"],
