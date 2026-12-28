@@ -265,3 +265,5 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 /* Cards: what the project is, then its result */
 .card b .lab{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-bottom:2px}
 @media(max-width:600px){#rest .card .sum{display:block;grid-column:1/-1;margin:10px 0 0;font-size:16px;line-height:1.45}#rest .card b{grid-column:1/-1;margin-top:8px}#rest .pic{grid-row:1/span 2}}
+.tile .res{border-top:1px solid var(--line);padding-top:12px;font-weight:600;line-height:1.4;max-width:46ch}
+.tile .res .lab{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-bottom:2px}
