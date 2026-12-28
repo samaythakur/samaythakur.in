@@ -353,7 +353,7 @@ const SITE = {
       type: "Software",
       summary: "A two-player desktop game built with Python and Tkinter, with automatic win and draw detection.",
       result: "The game works and resets itself after every round.",
-      info: [["Made for", "Practice project"], ["When", "April 2024"], ["Tools", "Python, Tkinter"]],
+      info: [["When", "April 2024"], ["Tools", "Python, Tkinter"]],
       links: [["Source code", GH + "Tic-Tac-Toe"]],
       facts: [["2", "players, taking turns"], ["8", "winning lines checked after every move"], ["Auto", "reset after a win or draw"]],
       brief: [
