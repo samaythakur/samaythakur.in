@@ -238,7 +238,7 @@ const SITE = {
       type: "Automation",
       summary: "A PLC ladder logic program that automates the startup of nine thermal power plant machines in a fixed, safe sequence, with a single Stop control.",
       result: "The program completes the full startup sequence in about 40 seconds, using 19 rungs and 8 timers.",
-      info: [["Made for", "Course project, sixth semester"], ["When", "2025–26"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
+      info: [["Made for", "Course project, sixth semester"], ["When", "May 2026"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
       links: [["Files on GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
       facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
       brief: [
@@ -276,7 +276,7 @@ const SITE = {
       type: "Hardware",
       summary: "A low-cost embedded system that combines a gas sensor with a camera-based image model to detect bread spoilage and raise an alert on a web page.",
       result: "The prototype works, and its image model reached about 93% accuracy in validation.",
-      info: [["Made for", "Mini project, sixth semester"], ["When", "June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
+      info: [["Made for", "Mini project, sixth semester"], ["When", "February – June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
       links: [["Source code", GH + "AI-Based-Bread-Quality-Indicator-System"]],
       facts: [["2", "signals combined: gas and image"], ["5 s", "between image checks"], ["About 93%", "image accuracy in validation, read from the training graph"]],
       brief: [
@@ -353,7 +353,7 @@ const SITE = {
       type: "Software",
       summary: "A two-player desktop game built with Python and Tkinter, with automatic win and draw detection.",
       result: "The game works and resets itself after every round.",
-      info: [["Made for", "Practice project"], ["Tools", "Python, Tkinter"]],
+      info: [["Made for", "Practice project"], ["When", "April 2024"], ["Tools", "Python, Tkinter"]],
       links: [["Source code", GH + "Tic-Tac-Toe"]],
       facts: [["2", "players, taking turns"], ["8", "winning lines checked after every move"], ["Auto", "reset after a win or draw"]],
       brief: [
