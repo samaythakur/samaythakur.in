@@ -14,6 +14,7 @@ const PICTURES={
 "media/cynlr_kpis.png": [1541, 337, "media/small/cynlr_kpis.webp", 900],
 "media/cynlr_phase1.jpg": [1232, 567, "media/small/cynlr_phase1.webp", 900],
 "media/cynlr_phase2.jpg": [1232, 576, "media/small/cynlr_phase2.webp", 900],
+"media/cynlr_plan.jpg": [1280, 800, "media/small/cynlr_plan.webp", 900],
 "media/image1.jpg": [1603, 560, "media/small/image1.webp", 900],
 "media/image2.jpg": [1114, 617, "media/small/image2.webp", 900],
 "media/moldy_bread_slice.jpg": [1200, 1200, "media/small/moldy_bread_slice.webp", 900],

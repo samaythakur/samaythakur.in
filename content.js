@@ -140,13 +140,13 @@ const SITE = {
         {title: "Check the work", files: [["Report", "The full plan in 12 pages", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Asana export", "All tasks and subtasks", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "Hours by activity, and all 21 KPIs", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
       ],
       media: [
-        ["media/cynlr_dashboard.jpg", "Asana dashboard for all 138 tasks"],
-        ["media/cynlr_phase1.jpg", "Phase 1 activities"],
+        ["media/cynlr_plan.jpg", "Phase 1 of the plan in Asana, with the number of subtasks beside each activity"],
         ["media/cynlr_phase2.jpg", "Phase 2 activities"],
         ["media/asana_overview.png", "The nine workstreams"],
         ["media/cynlr_dependencies.png", "External dependencies"],
         ["media/cynlr_effort.png", "Resource and effort planning"],
-        ["media/cynlr_kpis.png", "Program management tasks, with the KPI and progress-balancing subtasks"]
+        ["media/cynlr_kpis.png", "Program management tasks, with the KPI and progress-balancing subtasks"],
+        ["media/cynlr_dashboard.jpg", "Asana dashboard. All 138 tasks show as incomplete because this was a plan, not a program that was carried out"]
       ]
     },
     {
