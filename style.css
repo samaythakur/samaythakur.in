@@ -1,5 +1,6 @@
 /* Samay Thakur portfolio: styles. Colors are set once, in :root below. */
-@font-face{font-family:"Source Serif 4";src:url("assets/source-serif-4.woff2") format("woff2");font-weight:200 900;font-display:swap}
+/* Apple devices show their own built-in San Francisco font. All others show Inter, which is free to use */
+@font-face{font-family:"Inter";src:url("assets/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   color-scheme:light; /* always white with black text. Write "light dark" to follow the visitor's dark mode */
   --bg:light-dark(#ffffff,#000000);      /* page */
@@ -13,9 +14,10 @@
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--ink);font:430 17px/1.5 "Source Serif 4",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter",system-ui,sans-serif;letter-spacing:-.011em;font-optical-sizing:auto;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}[hidden]{display:none!important}
-h1,h2,h3{font-weight:600;line-height:1.14;letter-spacing:-.018em;text-wrap:balance}
+.apple body{font-family:-apple-system,BlinkMacSystemFont,system-ui,"Inter",sans-serif}
+h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
 h1{font-size:clamp(34px,4vw,54px);line-height:1.05}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:clamp(22px,2vw,27px)}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}img,video{display:block;max-width:100%}
 .wrap{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
@@ -222,7 +224,7 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 .card .pic:has([src*="water-level"]){background:var(--pale)}
 @media(min-width:801px) and (max-width:1000px){.tile,.tile:nth-child(even){grid-template-columns:repeat(2,minmax(0,1fr))}.tile .say{padding:22px 20px}.tile .btn{padding-inline:14px}}
 /* Largest headings: slightly closer letters */
-h1,.hero h1,.case .head h1,.chapter h2,.tile h3{letter-spacing:-.02em}
+h1,.hero h1,.case .head h1,.chapter h2,.tile h3{letter-spacing:-.024em}
 /* Fast start: the footer waits below the screen while the page fills in, so nothing jumps */
 main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 /* Touch screens of any size, including tablets and phones held sideways: links are easy to tap */
@@ -340,9 +342,10 @@ h1,h2,h3,summary{break-after:avoid}
 main,section,footer,.wrap{height:auto!important;min-height:0!important}
 }
 
-/* Serif headings are wider than the old ones, so they are set a little smaller */
-.case .head h1{font-size:clamp(29px,3.9vw,50px)}
-.tile h3{font-size:clamp(24px,2.55vw,35px)}
-#rest .card h3{font-size:clamp(19px,1.75vw,23px)}
-.cols .txt{font-size:clamp(20px,2vw,28px);font-weight:500}
-.hi{max-width:57ch}.quick dd{max-width:42ch}.tile .res{max-width:52ch}
+/* This font is wider than the first one, so headings are set a little smaller */
+.case .head h1{font-size:clamp(28px,3.7vw,48px)}
+.tile h3{font-size:clamp(23px,2.45vw,34px)}
+#rest .card h3{font-size:clamp(18px,1.6vw,22px)}
+.cols .txt{font-size:clamp(20px,1.9vw,27px);letter-spacing:-.018em}
+.hi{max-width:55ch;font-size:19px}.quick dd{max-width:42ch}.tile .res{max-width:52ch}
+@media(max-width:640px){.hi{font-size:17px}}

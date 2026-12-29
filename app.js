@@ -1,3 +1,5 @@
+// iPhones, iPads and Macs use their own built-in San Francisco font. Everyone else sees Inter (style.css)
+if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.classList.add('apple');
 // Samay Thakur portfolio: builds the pages from content.js. You should not need to edit this file.
 {
 const $=i=>document.getElementById(i), S=SITE;

@@ -33,4 +33,4 @@ python -m http.server
 
 Then open http://localhost:8000
 
-The Source Serif 4 font is used under the SIL Open Font License (`assets/FONT-LICENSE.txt`).
+The Inter font is used under the SIL Open Font License (`assets/FONT-LICENSE.txt`).
