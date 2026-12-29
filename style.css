@@ -356,3 +356,5 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 .case .head h1{max-width:none}.case .head h1,#peek h2,.tile h3,#rest .card h3,.next p{text-wrap:pretty}
 /* Pop-up: small enough for "SmartQC: On-Device Visual Quality Inspection" to sit on one line on a computer */
 #peek h2{font-size:clamp(23px,3.4vw,28px);text-wrap:wrap}
+/* Project page: sized so the longest name (CynLr) fits on one line on computers and in phone desktop mode */
+@media(min-width:900px){.case .head h1{font-size:min(42px,3.12vw)}}
