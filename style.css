@@ -271,14 +271,14 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 @media(max-width:600px){#rest .steps{grid-template-columns:1fr;grid-auto-rows:1fr}#rest .steps li{font-size:15px;padding:0 10px;align-items:center;height:auto;border-left:0}#rest .card .more{display:inline-flex;grid-column:1/-1;margin-top:12px;font-size:16px}}
 
 /* Rounded corners. Change the sizes here: buttons, large boxes, smaller boxes, pictures. For square corners, delete this whole part */
-:root{--r-btn:980px;--r-box:28px;--r-card:18px;--r-pic:12px}
+:root{--r-btn:980px;--r-box:8px;--r-card:8px;--r-pic:6px}
 .btn,.row button,#rest .card .more{border-radius:var(--r-btn);padding-inline:22px}
 .tile,#peek{border-radius:var(--r-box)}
 .brief,.keys,.hero #photo img,.show .lens,.cover .lens,.cover .shot,.cover .steps{border-radius:var(--r-card)}
 .sec .flow li,.pic,.tile .pic img,.shot,.play,.pics video{border-radius:var(--r-pic)}
 .tile .pic,#peek .pic{border-radius:0}
 .bars i{border-radius:4px}
-@media(max-width:600px){:root{--r-box:22px;--r-card:16px}.btn,.row button{padding-inline:16px}#peek{border-radius:var(--r-box) var(--r-box) 0 0}}
+@media(max-width:600px){:root{--r-box:8px;--r-card:8px}.btn,.row button{padding-inline:16px}#peek{border-radius:var(--r-box) var(--r-box) 0 0}}
 
 /* Smaller projects: the same grey rounded boxes as the two large ones */
 #rest{gap:clamp(16px,1.6vw,22px)}
