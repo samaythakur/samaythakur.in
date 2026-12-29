@@ -32,7 +32,7 @@ const SITE = {
     "He will graduate in May 2027 with a bachelor’s degree in electronics and instrumentation engineering."
   ],
   // Your photo at the top: put a new one in the "media" folder and change the file name here
-  photo: ["media/samay_thakur.jpg", "Samay Thakur"],
+  photo: ["media/samay_thakur.webp", "Samay Thakur"],
   // [label, main line, second line]
   quickFacts: [
     ["Studying", "Bachelor of Engineering (B.E.) in Electronics and Instrumentation Engineering", "M.S. Ramaiah Institute of Technology"],

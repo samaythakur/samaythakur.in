@@ -3,7 +3,7 @@ Makes a lighter copy of each picture in media/small/, a sharp one for big or hig
 import glob, json, os
 from PIL import Image
 
-SKIP = {"hero_photo.jpg", "hero_heatmap.jpg", "samay_thakur.jpg"}
+SKIP = {"hero_photo.jpg", "hero_heatmap.jpg"}
 os.makedirs("media/small", exist_ok=True)
 os.makedirs("media/large", exist_ok=True)
 rows = []

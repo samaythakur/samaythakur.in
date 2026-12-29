@@ -14,7 +14,7 @@ const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 
 // Homepage
 $('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
-$('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}">`;
+$('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}" ${S.projects.some(p=>'#'+p.id===location.hash)?'loading="lazy"':'fetchpriority="high"'}>`;
 $('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}${q[2]?`<span class="soft">${e(q[2])}</span>`:''}</dd></div>`).join('');
 // Pictures load only when they are about to be seen, in the lightest size that still looks sharp
 const img=(src,alt,sizes,first)=>{const i=(typeof PICTURES==='object'&&PICTURES[src])||[];return `<img src="${e(i[2]||src)}" alt="${e(alt)}"${i[2]&&sizes&&i[0]>i[3]?` srcset="${e(i[2])} ${i[3]}w, ${e(i[4]||src)} ${i[0]}w" sizes="${sizes}"`:''}${i[0]?` width="${i[0]}" height="${i[1]}"`:''} ${first?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`};

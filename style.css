@@ -318,3 +318,24 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 @media(pointer:coarse){.pics figcaption .vid{min-height:44px}}
 /* Small laptops: the chapter bar shows whole words only. The project name is in the heading just below */
 @media(min-width:1001px) and (max-width:1240px){.local b{display:none}.tabs{margin-left:0;margin-right:auto}}
+
+/* Phones held sideways: the pop-up picture leaves room for the text */
+@media(max-height:480px) and (orientation:landscape){#peek .whole{padding:8px}#peek .whole img{max-height:30dvh}}
+
+/* Printing or saving as PDF: one plain column, no overlaps, nothing cut in half */
+@media print{
+@page{margin:14mm}
+.top,.local,.skip,.btn,.more,.row,#peek,#compare,.dir,.next,.crumb,video,.play{display:none!important}
+*{color:#000!important;background:none!important;box-shadow:none!important}
+.block,.hero,.tile,.tile .say,#rest .card,.case{padding:0!important}
+.block,.tile,#rest .card,.sec{margin-block:0 14px!important}
+.tile{display:block!important;border-top:1px solid #bbb!important;border-radius:0;overflow:visible!important}
+.tile .say{display:block!important}.tile .say>*{margin-top:8px!important}
+.tile .pic{display:block!important;position:static!important;padding:10px 0 0!important}
+.tile .pic img{width:auto!important;max-width:100%!important;height:auto!important;max-height:58mm!important}
+.hero #photo{width:42mm!important}#rest .pic{max-height:42mm}
+#rest{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 24px!important}
+.tile,.card,.rec>li,#skl li,.shot,figure,tr,.quick,.keys,.brief,img{break-inside:avoid}
+h1,h2,h3,summary{break-after:avoid}
+main,section,footer,.wrap{height:auto!important;min-height:0!important}
+}
