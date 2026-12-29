@@ -352,3 +352,5 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 
 /* Next project: buttons always stay in the right corner, however long the name is. Phones keep them below */
 @media(min-width:601px){.next{flex-wrap:nowrap;gap:20px 32px}.next>:first-child{flex:1 1 0;min-width:0}.next .row{flex:none;flex-wrap:nowrap;margin-left:auto}}
+/* Project names fill the line before moving down. "pretty" only stops one word being left alone */
+.case .head h1{max-width:none}.case .head h1,#peek h2,.tile h3,#rest .card h3,.next p{text-wrap:pretty}
