@@ -363,4 +363,4 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 .chapter:nth-last-of-type(1):nth-of-type(odd)+nav .turn{margin-top:clamp(24px,2.6vw,36px)}.chapter+nav .turn .next{margin-top:0}
 @media(max-width:600px){.turn{grid-template-columns:1fr}.turn .next{gap:14px;padding:18px}.turn .btn{width:100%}}
 @media print{.turn{display:none!important}}
-.turn .btn:not(:hover){text-decoration:none}
+.turn .btn:not(:hover){text-decoration:none!important}
