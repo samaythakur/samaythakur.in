@@ -290,3 +290,40 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 #rest .pic img[src*="water-level"]{object-fit:cover}
 @media(max-width:600px){#rest{gap:16px}#rest .card{padding:14px 14px 18px;gap:0 14px;grid-template-rows:auto 1fr}#rest .card>:not(.pic){margin-inline:0}#rest .card .kind{margin:4px 0 0}#rest .card h3{margin-top:2px}#rest .card .sum{margin:12px 0 0}#rest .card b{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 #rest .card .more{justify-self:stretch;width:auto;justify-content:center;min-height:48px}}
+
+/* Skills: one box for each group, with its projects listed underneath */
+#skills>.txt{margin-top:-8px}
+#skl{gap:clamp(16px,1.6vw,22px);margin-top:20px}
+#skl li{display:flex;flex-direction:column;gap:8px;background:var(--pale);border:0;border-radius:var(--r-card);padding:22px 24px}
+#skl li b{font-size:21px;font-stretch:84%;line-height:1.2}
+#skl p{line-height:1.5}
+#skl .used{margin-top:auto;padding-top:14px;display:grid;justify-items:start;gap:4px;font-size:16px;line-height:1.35}
+#skl .used::before{content:"";width:100%;border-top:1px solid var(--field);margin-bottom:8px}
+#skl .used a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--field);text-underline-offset:4px;padding-block:3px}
+#skl .used a:hover{text-decoration-color:currentColor}
+
+/* Project pages: room around the title and its buttons */
+.case .head{gap:16px}.case .head .row{margin-top:4px}
+
+/* Pictures: photos fill the frame, report pages show their top half, dark screens sit on their own color */
+.pics .shot,.pics .clip{display:flex}.pics .clip{display:block}
+.pics .shot img{padding:10px}
+.pics .shot img:is([src*="at_work"],[src*="bread_camera"],[src*="gas_sensor"],[src*="water_"],[src*="moldy_"],[src*="product_space"]){padding:0;object-fit:cover}
+.pics .shot img[src*="product_space"]{object-position:top}
+.pics .shot:has(img:is([src*="cynlr_"],[src*="asana_"])){background:#1e1f21}
+.pics figcaption{margin-top:10px;line-height:1.45}
+.pics figcaption .vid{display:flex;width:max-content;align-items:center;min-height:32px;margin:0;font-size:15px;color:inherit;text-decoration:underline!important;text-decoration-thickness:1px}
+.pics figcaption .vid:hover{color:var(--ink)}
+
+/* Task-list screenshots start from the left, where the task names are. Tap to see all of it */
+.pics .shot img:is([src*="cynlr_phase2"],[src*="cynlr_dep"],[src*="cynlr_eff"],[src*="cynlr_kpis"]){padding:0;object-fit:cover;object-position:left}
+
+/* Next project: one clear box at the end of every project page */
+.next{border:0;background:var(--pale);border-radius:var(--r-box);padding:clamp(22px,2.6vw,36px);margin-block:clamp(8px,1vw,14px) clamp(30px,3.3vw,48px);align-items:center}
+.next p{font-size:clamp(22px,2vw,28px);font-weight:600;font-stretch:84%;line-height:1.2;text-wrap:balance}
+.chapter:nth-last-of-type(1):nth-of-type(odd)+nav .next{margin-top:clamp(24px,2.6vw,36px)}
+
+/* Footer: projects and page links only, because the other links are in the buttons above */
+@media(min-width:801px){.dir{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}.dir .wide ul{columns:3}}
+@media(max-width:600px){#skl{gap:14px}#skl li{padding:18px}#skl .used{gap:0}.next{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px}.next .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.next .btn{justify-content:center;min-height:48px;padding-inline:8px}.pics figcaption .vid{min-height:44px}}
+@media(pointer:coarse){#skl .used{gap:0}#skl .used a{padding-block:11px}.pics figcaption .vid{min-height:44px}}
