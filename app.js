@@ -8,7 +8,8 @@ for(const n of document.querySelectorAll('[data-t]')) n.textContent=S[n.dataset.
 for(const n of document.querySelectorAll('[data-h]')) n.href=S[n.dataset.h];
 document.querySelector('h1').textContent=S.hello.replace(S.name,S.name.replace(/ /g,'\u00a0')); // keeps the name on one line
 $('mail').textContent=S.email; $('mail').href='mailto:'+S.email;
-$('foot').innerHTML=`<span>© ${new Date().getFullYear()} ${e(S.name)}, ${e(S.location)}</span>`;
+$('foot').innerHTML=`<span>© ${new Date().getFullYear()} ${e(S.name)}, ${e(S.location)}</span><button id="up">Back to top</button>`;
+$('up').onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.querySelector('.top a').focus({preventScroll:true})};
 
 const P=S.projects.filter(p=>!p.hidden), find=id=>P.find(p=>p.id===id);
 const isVid=m=>/\.(mp4|webm)$/i.test(m[0]), pics=p=>p.media.filter(m=>!isVid(m));

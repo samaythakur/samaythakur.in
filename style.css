@@ -364,3 +364,6 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 @media(max-width:600px){.turn{grid-template-columns:1fr}.turn .next{gap:14px;padding:18px}.turn .btn{width:100%}}
 @media print{.turn{display:none!important}}
 .turn .btn:not(:hover){text-decoration:none!important}
+/* Back to top, in the footer of every page */
+.foot{align-items:center;justify-content:space-between}#up{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#fff;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#up:hover{text-decoration-thickness:2px}#up:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media print{#up{display:none!important}}
