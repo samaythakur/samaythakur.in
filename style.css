@@ -272,7 +272,6 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 
 /* Rounded corners. Change the sizes here: buttons, large boxes, smaller boxes, pictures. For square corners, delete this whole part */
 :root{--r-btn:980px;--r-box:28px;--r-card:18px;--r-pic:12px}
-@supports(corner-shape:squircle){:root{--r-box:44px;--r-card:28px;--r-pic:18px}.tile,.brief,.keys,.sec .flow li,.lens,.shot,.pic,.pic img,.cover .steps,.hero #photo img,.play,.pics video,#peek{corner-shape:squircle}}
 .btn,.row button,#rest .card .more{border-radius:var(--r-btn);padding-inline:22px}
 .tile,#peek{border-radius:var(--r-box)}
 .brief,.keys,.hero #photo img,.show .lens,.cover .lens,.cover .shot,.cover .steps{border-radius:var(--r-card)}
@@ -280,4 +279,3 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 .tile .pic,#peek .pic{border-radius:0}
 .bars i{border-radius:4px}
 @media(max-width:600px){:root{--r-box:22px;--r-card:16px}.btn,.row button{padding-inline:16px}#peek{border-radius:var(--r-box) var(--r-box) 0 0}}
-@media(max-width:600px){@supports(corner-shape:squircle){:root{--r-box:36px;--r-card:24px}}}
