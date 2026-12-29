@@ -61,7 +61,7 @@ const SITE = {
       // Drag-to-compare picture at the top of the page: before, after, caption
       compare: ["media/hero_photo.webp", "media/hero_heatmap.webp", "Drag to see what SmartQC looked at. Red marks what the model relied on most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September – October 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
-      links: [["Source code", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Project report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo (may need waking up first)", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo for the demo", "media/moldy_bread_slice.jpg"]],
+      links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo (may need waking up first)", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo for the demo", "media/moldy_bread_slice.jpg"]],
       facts: [["99.0%", "accuracy on 98 unseen photos"], ["40 of 40", "fresh slices classified correctly"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
       brief: [
         ["Problem", "Small food producers check quality by eye. Inspection machines cost too much, and cloud AI sends their photos off-site."],
@@ -88,7 +88,7 @@ const SITE = {
         {title: "Getting it ready for Snapdragon", list: ["Exported the model to ONNX as one file, with a fixed photo size of 224 × 224.", "Sent it to Qualcomm AI Hub to compile for a Snapdragon X Elite laptop. The job finished with the status Results Ready.", "The app’s menu lists both CPU and NPU, but the NPU option is not connected yet. Every check runs on the CPU.", "My laptop has no Snapdragon chip, so the NPU version is compiled but not run."]},
         {title: "Report corrections", table: [["The report says", "The project files show"], ["359 fresh and 290 moldy photos", "297 fresh and 352 moldy. The total of 649 is right"], ["The 352-photo batch was independent of the training data", "All 352 photos are in the project’s own dataset"], ["The model was quantized", "It was compiled for Snapdragon, not quantized"]], text: ["I checked the project again after submitting the report. This page uses the corrected facts."]},
         {title: "Terms used", table: [["Term", "Plain meaning"], ["CNN", "Convolutional neural network: a model that learns patterns in images"], ["MobileNetV2", "A small CNN designed for phones and laptops"], ["Transfer learning", "Starting from a model that already knows general images, then teaching it a new task"], ["ONNX", "Open Neural Network Exchange: a common file format for models"], ["NPU", "Neural processing unit: a chip part made for running AI models"], ["Grad-CAM", "A heatmap of the image areas that influenced the decision"], ["Validation set", "Photos kept aside to check the model during training"], ["Epoch", "One full pass through the training photos"], ["Precision and recall", "Precision: how often a “defective” call is right. Recall: how many moldy slices were found"], ["Quantization", "Storing a model in smaller numbers so it runs faster. Not done here yet"]]},
-        {title: "Check the work", files: [["Project report", "Method, results and limits", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["train.py", "Data split, model and training settings", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/train.py"], ["eval_metrics.py", "Reproduces the 129-photo validation result", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/eval_metrics.py"], ["smartqc_main.py", "The desktop app", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py"], ["Batch results", "Result and confidence for all 352 photos", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_batch_results.csv"], ["Sample photo", "Also in the training photos, so it shows how the demo works, not how accurate it is. By Vincent van Zeijst, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Slice_of_bread_with_mould_%281%29.jpg"]]}
+        {title: "Check the work", files: [["Report", "Method, results and limits", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["train.py", "Data split, model and training settings", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/train.py"], ["eval_metrics.py", "Reproduces the 129-photo validation result", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/eval_metrics.py"], ["smartqc_main.py", "The desktop app", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py"], ["Batch results", "Result and confidence for all 352 photos", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_batch_results.csv"], ["Sample photo", "Also in the training photos, so it shows how the demo works, not how accurate it is. By Vincent van Zeijst, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Slice_of_bread_with_mould_%281%29.jpg"]]}
       ],
       media: [
         ["media/smartqc_result.jpg", "The app marks a moldy slice as defective and logs each inspection"],
@@ -110,7 +110,7 @@ const SITE = {
       summary: "An engineering program plan for a robotic system that tracks and grasps moving objects, covering work breakdown, dependencies, effort, risks, KPIs and review gates.",
       result: "The plan organizes 138 tasks across 9 workstreams, with 604 estimated hours and 21 KPIs.",
       info: [["Made for", "CynLr engineering program management assignment"], ["When", "October 2026"], ["Tools", "Asana, Microsoft Excel"]],
-      links: [["Files on GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/Report.pdf"]],
+      links: [["GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/Report.pdf"]],
       facts: [["138", "tasks: 41 activities and 97 subtasks"], ["604", "person-hours estimated"], ["21", "KPIs: 13 leading and 8 lagging"]],
       brief: [
         ["Problem", "A robot had to track moving objects, then grasp them. Many teams and outside vendors had to work in the right order."],
@@ -158,7 +158,7 @@ const SITE = {
       summary: "A product growth strategy that turns one-time interview videos into weekly practice, covering target users, prioritized bets, success metrics and experiments.",
       result: "The 7-page proposal sets out 3 bets, 5 experiments and a 90-day plan.",
       info: [["Made for", "Product Space, as a candidate proposal"], ["When", "October 2026"], ["Methods", "Jobs-to-be-Done, RICE, North Star metric, A/B test design"]],
-      links: [["Full proposal", GH + "Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes on GitHub", GH + "Product-Space-Interview-Growth-Strategy"]],
+      links: [["Proposal", GH + "Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["GitHub", GH + "Product-Space-Interview-Growth-Strategy"]],
       facts: [["3", "bets, chosen because each can be tested in weeks"], ["5", "experiments with a ship or kill rule"], ["90", "days, from baseline to scale"]],
       diagram: true, // the page and pop-up open with the thumb picture below
       brief: [
@@ -186,7 +186,7 @@ const SITE = {
         {title: "Main risks", table: [["Risk", "Planned action"], ["Not enough guests", "Build a list from past learners and guests, and offer them visibility and ready-made clips"], ["Quality drops as more interviews are made", "Keep the quality check and the fixed format, and review ratings every month"], ["Views rise but learning does not", "Track returning learners and completed practice, not views"], ["Production costs more than it brings in", "Track the cost per weekly learner, and reuse each recording"], ["Free interviews reduce paid course sales", "Keep interviews open, but put feedback and progress tracking behind sign-up or a paid plan"]]},
         {title: "What I chose not to do", list: ["AI-generated interviews, because they risk trust before it is earned.", "Heavy gamification, before the core loop is proven.", "A paywall on everything, because it would hurt discovery."]},
         {title: "Terms used", table: [["Term", "Plain meaning"], ["North Star metric", "The one number that best shows users are getting value"], ["RICE", "Reach, impact, confidence and effort: a way to rank ideas"], ["A/B test", "Show two versions to two groups and compare"], ["Holdout group", "Users who don’t get the change, used for a fair comparison"], ["Retention", "The share of users who come back"], ["Guardrail", "A number that must not get worse while another improves"], ["Jobs-to-be-Done", "Describing what a user is trying to get done"]]},
-        {title: "Check the work", files: [["Full proposal", "7 pages, with the complete reasoning", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes", "Short explanation of each section", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy"]]}
+        {title: "Check the work", files: [["Proposal", "7 pages, with the complete reasoning", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes", "Short explanation of each section", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy"]]}
       ],
       media: [["media/product_space_summary.jpg", "Page 1: thesis, bets and likely causes"], ["media/product_space_loop.jpg", "Page 3: channels and the learner loop"], ["media/product_space_metrics.jpg", "Page 5: content loop and metrics"], ["media/product_space_experiments.jpg", "Page 6: priorities and experiments"], ["media/product_space_plan.jpg", "Page 7: 90-day plan, costs and risks"]]
     },
@@ -199,7 +199,7 @@ const SITE = {
       summary: "An LSTM neural network that forecasts the next day’s NIFTY 50 closing price from past prices, evaluated on both price error and direction.",
       result: "The model reached an average price error of 1.62% and a directional accuracy of 52% over 274 test days.",
       info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit-learn, yfinance"]],
-      links: [["Source code", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"]],
+      links: [["GitHub", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"]],
       facts: [["1.62%", "average price error (MAPE)"], ["52%", "of up or down moves called right"], ["274", "trading days in the test period"]],
       brief: [
         ["Problem", "Can a neural network use past prices to say something useful about tomorrow’s NIFTY 50 close?"],
@@ -240,7 +240,7 @@ const SITE = {
       summary: "A PLC ladder logic program that automates the startup of nine thermal power plant machines in a fixed, safe sequence, with a single Stop control.",
       result: "The program completes the full startup sequence in about 40 seconds, using 19 rungs and 8 timers.",
       info: [["Made for", "Course project, sixth semester"], ["When", "April – May 2026"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
-      links: [["Files on GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
+      links: [["GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
       facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
       brief: [
         ["Problem", "Power plant machines must start in a strict order. Starting them by hand invites mistakes."],
@@ -278,7 +278,7 @@ const SITE = {
       summary: "A low-cost embedded system that combines a gas sensor with a camera-based image model to detect bread spoilage and raise an alert on a web page.",
       result: "The prototype works, and its image model reached about 93% accuracy in validation.",
       info: [["Made for", "Mini project, sixth semester"], ["When", "February – June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
-      links: [["Source code", GH + "AI-Based-Bread-Quality-Indicator-System"]],
+      links: [["GitHub", GH + "AI-Based-Bread-Quality-Indicator-System"]],
       facts: [["2", "signals combined: gas and image"], ["5 s", "between image checks"], ["About 93%", "image accuracy in validation, read from the training graph"]],
       brief: [
         ["Problem", "A camera sees mold only once it is visible. A gas sensor can react to spoilage but can’t see it."],
@@ -317,7 +317,7 @@ const SITE = {
       summary: "An Arduino-based control system that measures tank water level with a non-contact ultrasonic sensor and operates the pump automatically at set limits.",
       result: "The bench prototype responded correctly at both the full and empty limits.",
       info: [["Made for", "CPS & IoT internship, MSRIT"], ["When", "August 2024"], ["Team", "4 students"], ["Tools", "Arduino Uno, ultrasonic sensor, small pump, C/C++"]],
-      links: [["Files on GitHub", GH + "Automatic-Water-Level-Control-System"], ["Report", GH + "Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"]],
+      links: [["GitHub", GH + "Automatic-Water-Level-Control-System"], ["Report", GH + "Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"]],
       facts: [["No contact", "between the sensor and the water"], ["2", "thresholds decide when the pump runs"], ["Bench test", "with a card in place of the water surface"]],
       brief: [
         ["Problem", "Tanks overflow when someone forgets to switch off the pump."],
@@ -355,7 +355,7 @@ const SITE = {
       summary: "A two-player desktop game built with Python and Tkinter, with automatic win and draw detection.",
       result: "The game works and resets itself after every round.",
       info: [["When", "April 2024"], ["Tools", "Python, Tkinter"]],
-      links: [["Source code", GH + "Tic-Tac-Toe"]],
+      links: [["GitHub", GH + "Tic-Tac-Toe"]],
       facts: [["2", "players, taking turns"], ["8", "winning lines checked after every move"], ["Auto", "reset after a win or draw"]],
       brief: [
         ["Goal", "Learn how desktop interfaces respond to clicks."],
