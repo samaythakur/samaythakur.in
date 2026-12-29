@@ -318,19 +318,3 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 @media(pointer:coarse){.pics figcaption .vid{min-height:44px}}
 /* Small laptops: the chapter bar shows whole words only. The project name is in the heading just below */
 @media(min-width:1001px) and (max-width:1240px){.local b{display:none}.tabs{margin-left:0;margin-right:auto}}
-
-/* About: one white box for each part, a line between entries, title first and date under it */
-#education .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.6vw,22px);margin-top:clamp(24px,2.6vw,36px);border:0;padding:0}
-#education .lists>div{display:block;background:#fff;border:1px solid var(--field);border-radius:var(--r-card);padding:24px clamp(20px,2.2vw,32px) 8px;margin:0}
-#education .lists h3{margin:0 0 4px}
-#education .rec{display:block;margin:0}
-#education .rec>li{display:flex;flex-direction:column;gap:0;padding:18px 0;border:0}
-#education .rec>li+li{border-top:1px solid var(--field)}
-#education .rec>li>div{display:contents}
-#education .rec>li>div>p:first-child{order:1}
-#education .rec>li>.soft{order:2}
-#education .rec>li>div>:not(:first-child){order:3;margin:10px 0 0}
-#education #cert a.btn{text-decoration:none;font-size:16px;min-height:40px;padding:7px 18px}
-@media(max-width:800px){#education .lists{grid-template-columns:minmax(0,1fr)}#education .lists>div{padding:20px 18px 4px}}
-@media(pointer:coarse){#education #cert a.btn{min-height:44px}}
-#education .rec>li>.soft:empty{display:none}

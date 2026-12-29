@@ -391,7 +391,7 @@ const SITE = {
     ["Mar 2019 – Jun 2022", "CBSE Class X and XII", "Sunbeam School Varuna, Varanasi", "Class X 89.6%, Class XII 74.2%"]
   ],
   activities: [
-    ["", "Blood-donation volunteer", "School and community drives", "Organized and supported drives and helped engage donors."],
+    ["Community", "Blood-donation volunteer", "School and community drives", "Organized and supported drives and helped engage donors."],
     ["Nov 2023 – Oct 2027", "Student member", "Instrument Society of India, IISc Bangalore Chapter", ""]
   ],
   // [title, issuer and date, link to verify]
