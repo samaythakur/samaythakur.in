@@ -369,3 +369,5 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 @media print{#up{display:none!important}}
 /* Short laptop screens: a shorter picture, so the pop-up's buttons show without scrolling */
 @media(min-width:601px) and (min-height:481px) and (max-height:780px){#peek .whole img{max-height:clamp(96px,100dvh - 454px,42dvh)}#peek .in{padding-block:20px 0;gap:12px}#peek .acts{position:sticky;bottom:0;background:var(--bg);padding-block:8px 20px}}
+/* About: each sentence on one line on computers; narrower screens fill the line before moving down */
+.cols #about p{text-wrap:pretty}@media(min-width:1100px){.cols #about p{font-size:min(24px,1.75vw)}}
