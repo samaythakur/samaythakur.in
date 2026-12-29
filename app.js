@@ -36,8 +36,8 @@ wide.addEventListener('change',fit);fit();$('dir').addEventListener('click',v=>{
 const rec=a=>a.map(t=>`<li><span class="soft">${e(t[0])}</span><div><p><b>${e(t[1])}</b>${e(t[2])}</p>${Array.isArray(t[3])?`<ul class="pts">${t[3].map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:t[3]?`<p class="soft">${e(t[3])}</p>`:''}</div></li>`).join('');
 $('edu').innerHTML=rec(S.education);$('exp').innerHTML=rec(S.experience);$('act').innerHTML=rec(S.activities);
 $('cert').innerHTML=S.certificates.map(c=>{const [by,when]=c[1].split(', ');return `<li><span class="soft">${e(when)}</span><div><p><b>${e(c[0])}</b>${e(by)}</p><p><a href="${e(c[2])}" aria-label="Verify certificate: ${e(c[0])}">Verify certificate</a></p></div></li>`}).join('');
-$('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><p>${e(k[1])}</p><div class="used"><span class="soft">Used in</span>${k[2].map(find).filter(Boolean).map(link).join('')}</div></li>`).join('')
- +[['Other Skills',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li${x[0]==='Coursework'?' class="full"':''}><b>${x[0]}</b><p>${e(x[1])}</p></li>`).join('');
+$('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><div>${e(k[1])}<br><span class="soft">Used in ${k[2].map(find).filter(Boolean).map(link).join(', ')}</span></div></li>`).join('')
+ +[['Other Skills',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li${x[0]==='Coursework'?' class="full"':''}><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('');
 
 // Project pages
 const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<section class="sec${i}"><h3>${e(s.title)}</h3>
