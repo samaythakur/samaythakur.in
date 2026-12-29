@@ -291,16 +291,18 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 @media(max-width:600px){#rest{gap:16px}#rest .card{padding:14px 14px 18px;gap:0 14px;grid-template-rows:auto 1fr}#rest .card>:not(.pic){margin-inline:0}#rest .card .kind{margin:4px 0 0}#rest .card h3{margin-top:2px}#rest .card .sum{margin:12px 0 0}#rest .card b{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 #rest .card .more{justify-self:stretch;width:auto;justify-content:center;min-height:48px}}
 
-/* Skills: one box for each group, with its projects listed underneath */
+/* Skills: one box, a row for each area: name, skills, projects */
 #skills>.txt{margin-top:-8px}
-#skl{gap:clamp(16px,1.6vw,22px);margin-top:20px}
-#skl li{display:flex;flex-direction:column;gap:8px;background:var(--pale);border:0;border-radius:var(--r-card);padding:22px 24px}
-#skl li b{font-size:21px;font-stretch:84%;line-height:1.2}
-#skl p{line-height:1.5}
-#skl .used{margin-top:auto;padding-top:14px;display:grid;justify-items:start;gap:4px;font-size:16px;line-height:1.35}
-#skl .used::before{content:"";width:100%;border-top:1px solid var(--field);margin-bottom:8px}
-#skl .used a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--field);text-underline-offset:4px;padding-block:3px}
+#skl{display:block;margin-top:20px;background:var(--pale);border-radius:var(--r-box);padding:8px clamp(20px,3vw,40px)}
+#skl li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:8px clamp(24px,3vw,48px);align-items:start;background:none;border:0;padding:22px 0}
+#skl li+li{border-top:1px solid var(--field)}
+#skl li b{font-size:21px;font-stretch:84%;line-height:1.25}
+#skl p{line-height:1.5;margin:0}
+#skl .used{display:grid;justify-items:start;gap:4px;font-size:16px;line-height:1.35}
+#skl li>p:last-child{grid-column:2/-1}
+#skl .used a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--soft,#767676);text-underline-offset:4px;padding-block:3px}
 #skl .used a:hover{text-decoration-color:currentColor}
+@media(max-width:900px){#skl li{grid-template-columns:minmax(0,1fr)}#skl li>p:last-child{grid-column:auto}}
 
 /* Project pages: room around the title and its buttons */
 .case .head{gap:16px}.case .head .row{margin-top:4px}
@@ -325,7 +327,7 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 
 /* Footer: projects and page links only, because the other links are in the buttons above */
 @media(min-width:801px){.dir{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}.dir .wide ul{columns:3}}
-@media(max-width:600px){#skl{gap:14px}#skl li{padding:18px}#skl .used{gap:0}.next{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px}.next .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.next .btn{justify-content:center;min-height:48px;padding-inline:8px}.pics figcaption .vid{min-height:44px}}
+@media(max-width:600px){#skl{gap:14px}#skl .used{gap:0}.next{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px}.next .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.next .btn{justify-content:center;min-height:48px;padding-inline:8px}.pics figcaption .vid{min-height:44px}}
 @media(pointer:coarse){#skl .used{gap:0}#skl .used a{padding-block:11px}.pics figcaption .vid{min-height:44px}}
 /* Small laptops: the chapter bar shows whole words only. The project name is in the heading just below */
 @media(min-width:1001px) and (max-width:1240px){.local b{display:none}.tabs{margin-left:0;margin-right:auto}}
