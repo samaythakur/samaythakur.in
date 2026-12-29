@@ -327,3 +327,5 @@ main{min-height:100vh}.shot img,.card .pic img{max-height:100%}
 @media(min-width:801px){.dir{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}.dir .wide ul{columns:3}}
 @media(max-width:600px){#skl{gap:14px}#skl li{padding:18px}#skl .used{gap:0}.next{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px}.next .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.next .btn{justify-content:center;min-height:48px;padding-inline:8px}.pics figcaption .vid{min-height:44px}}
 @media(pointer:coarse){#skl .used{gap:0}#skl .used a{padding-block:11px}.pics figcaption .vid{min-height:44px}}
+/* Small laptops: the chapter bar shows whole words only. The project name is in the heading just below */
+@media(min-width:1001px) and (max-width:1240px){.local b{display:none}.tabs{margin-left:0;margin-right:auto}}
