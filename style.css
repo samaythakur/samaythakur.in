@@ -354,3 +354,5 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 @media(min-width:601px){.next{flex-wrap:nowrap;gap:20px 32px}.next>:first-child{flex:1 1 0;min-width:0}.next .row{flex:none;flex-wrap:nowrap;margin-left:auto}}
 /* Project names fill the line before moving down. "pretty" only stops one word being left alone */
 .case .head h1{max-width:none}.case .head h1,#peek h2,.tile h3,#rest .card h3,.next p{text-wrap:pretty}
+/* Pop-up: small enough for "SmartQC: On-Device Visual Quality Inspection" to sit on one line on a computer */
+#peek h2{font-size:clamp(23px,3.4vw,28px);text-wrap:wrap}
