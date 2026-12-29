@@ -358,3 +358,9 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 #peek h2{font-size:clamp(23px,3.4vw,28px);text-wrap:wrap}
 /* Project page: sized so the longest name (CynLr) fits on one line on computers and in phone desktop mode */
 @media(min-width:900px){.case .head h1{font-size:min(42px,3.12vw)}}
+/* Previous and next project, side by side. Phones stack them */
+.turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-block:clamp(8px,1vw,14px) clamp(30px,3.3vw,48px)}.turn .next{flex-direction:column;align-items:flex-start;gap:18px;margin:0;padding:clamp(20px,2.2vw,30px)}.turn .next>:first-child{flex:none;width:100%}.turn .btn{margin-top:auto}.turn .next p{font-size:clamp(20px,1.8vw,25px)}
+.chapter:nth-last-of-type(1):nth-of-type(odd)+nav .turn{margin-top:clamp(24px,2.6vw,36px)}.chapter+nav .turn .next{margin-top:0}
+@media(max-width:600px){.turn{grid-template-columns:1fr}.turn .next{gap:14px;padding:18px}.turn .btn{width:100%}}
+@media print{.turn{display:none!important}}
+.turn .btn:not(:hover){text-decoration:none}
