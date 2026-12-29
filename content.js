@@ -154,12 +154,13 @@ const SITE = {
       title: "Product Space Interview Growth Strategy",
       subtitle: "Product strategy proposal",
       type: "Product and program",
+      thumb: "media/product_space_loop_thumb.jpg", // smaller picture for the homepage card
       summary: "A product growth strategy that turns one-time interview videos into weekly practice, covering target users, prioritized bets, success metrics and experiments.",
       result: "The 7-page proposal sets out 3 bets, 5 experiments and a 90-day plan.",
       info: [["Made for", "Product Space, as a candidate proposal"], ["When", "October 2026"], ["Methods", "Jobs-to-be-Done, RICE, North Star metric, A/B test design"]],
       links: [["Full proposal", GH + "Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes on GitHub", GH + "Product-Space-Interview-Growth-Strategy"]],
       facts: [["3", "bets, chosen because each can be tested in weeks"], ["5", "experiments with a ship or kill rule"], ["90", "days, from baseline to scale"]],
-      steps: ["Watch", "Practice", "Track"],
+      diagram: true, // the page and pop-up open with the thumb picture below
       brief: [
         ["Problem", "Learners watch an interview once and don’t come back."],
         ["What I did", "Wrote a growth strategy: causes, target users, three bets, metrics, experiments and a 90-day plan."],

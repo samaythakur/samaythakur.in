@@ -10,7 +10,6 @@ $('foot').innerHTML=`<span>© ${new Date().getFullYear()} ${e(S.name)}, ${e(S.lo
 
 const P=S.projects.filter(p=>!p.hidden), find=id=>P.find(p=>p.id===id);
 const isVid=m=>/\.(mp4|webm)$/i.test(m[0]), pics=p=>p.media.filter(m=>!isVid(m));
-const steps=p=>`<ol class="steps">${p.steps.map(s=>`<li>${e(s)}</li>`).join('')}</ol>`;
 const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 
 // Homepage
@@ -19,7 +18,7 @@ $('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}">`;
 $('quick').innerHTML=S.quickFacts.map(q=>`<div><dt>${e(q[0])}</dt><dd>${e(q[1])}${q[2]?`<span class="soft">${e(q[2])}</span>`:''}</dd></div>`).join('');
 // Pictures load only when they are about to be seen, in the lightest size that still looks sharp
 const img=(src,alt,sizes)=>{const i=(typeof PICTURES==='object'&&PICTURES[src])||[];return `<img src="${e(i[2]||src)}" alt="${e(alt)}"${i[2]&&sizes&&i[0]>i[3]?` srcset="${e(i[2])} ${i[3]}w, ${e(src)} ${i[0]}w" sizes="${sizes}"`:''}${i[0]?` width="${i[0]}" height="${i[1]}"`:''} loading="lazy" decoding="async">`};
-const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${p.steps?steps(p):m?img(m[0],''):''}</div><h3>${link(p)}</h3><span class="soft">${e(p.type)}</span><p class="sum">${e(p.summary)}</p><b><span class="lab">Result</span>${e(p.result)}</b><span class="more" aria-hidden="true">Learn more</span></article>`};
+const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${m?img(m[0],''):''}</div><span class="soft kind">${e(p.type)}</span><h3>${link(p)}</h3><p class="sum">${e(p.summary)}</p><b><span class="lab">Result</span>${e(p.result)}</b><span class="more" aria-hidden="true">Learn more</span></article>`};
 const facts=p=>`<dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>`;
 // The button a manager needs first: the report if there is one
 const lead=p=>p.links.find(l=>/report|proposal/i.test(l[0]))||p.links[0];
@@ -50,7 +49,7 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
 let open=null,watch=null;
 // Every project page tells the same story: in short, project walkthrough, pictures, then details that open with a click.
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
-const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],l=lead(p);
+const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],l=lead(p);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'')}</button>`;
  const media=p.media.filter(m=>m!==top);
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="btn vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
@@ -63,7 +62,7 @@ const page=p=>{open=p;const im=pics(p),top=p.steps||p.compare?null:im[0],n=P[(P.
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
  <div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
- <div class="show">${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.steps?`<div class="cover">${steps(p)}</div>`:''}${facts(p)}</div></div>
+ <div class="show">${p.compare?`<figure class="cover"><div class="lens"><img src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div><figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.diagram?`<figure class="cover"><div class="shot">${img(p.thumb,'The six-step learning loop: discover, watch, practise, compare, track, ask')}</div><figcaption>The learning loop from the proposal</figcaption></figure>`:''}${facts(p)}</div></div>
  ${ch.map((c,i)=>`<section class="chapter" id="sec${i}" aria-labelledby="ch${i}"><div class="wrap"><div class="top2"><h2 id="ch${i}">${c[0]}</h2></div>${c[1]}</div></section>`).join('')}
  <nav class="next wrap" aria-label="More projects"><a href="#projects">All projects</a><span>Next project: ${link(n)}</span></nav>`;
  watch?.disconnect();const tabs=[...$('case').querySelectorAll('.tabs button')],bar=$('case').querySelector('.tabs');
@@ -105,7 +104,7 @@ $('homepage').addEventListener('click',v=>{
  const a=v.target.closest('a[href^="#"]'),p=a&&find(a.hash.slice(1));
  if(!p||v.ctrlKey||v.metaKey||v.shiftKey)return;
  v.preventDefault();const m=pics(p)[0],g=lead(p);
- $('peek').innerHTML=`<div class="pic${p.steps?'':' whole'}">${p.steps?steps(p):m?img(m[0],m[1],'(min-width:720px) 660px, 94vw'):''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
+ $('peek').innerHTML=`<div class="pic whole">${p.diagram?img(p.thumb,'The six-step learning loop'):m?img(m[0],m[1],'(min-width:720px) 660px, 94vw'):''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
  <div class="row acts"><a class="btn main" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
  outside();homeY=scrollY;pop($('peek'));$('peek').scrollTop=0});
