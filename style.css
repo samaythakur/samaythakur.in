@@ -471,3 +471,8 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 .chapter:has(.article){background:#fff}
 /* Narrow windows and phones: facts first, then the contents list, which stays on screen while reading */
 @media(min-width:701px) and (max-width:1099px){.about{grid-row:1}.article nav{grid-row:2;position:sticky;top:76px;align-self:start}}
+/* LinkedIn and GitHub as symbols (Bootstrap Icons, MIT licence) */
+.icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:inherit;border-radius:8px}
+.icon svg{width:28px;height:28px;fill:currentColor}.hero .icon:hover{color:var(--button)}.end .icon{color:#d2d2d7}.end .icon:hover{color:#fff}
+.icon:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:660px){.hero .row,.end .row{display:flex;flex-wrap:wrap;align-items:center}}
