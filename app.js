@@ -51,12 +51,10 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table role="table"${s.even?' class="even"':''}><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null,watch=null;
-// A table or list that opens with a click, under the heading it belongs to
-const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
 // A project written as one continuous explanation: contents on the left, text in the middle, project facts beside it
-const say=t=>e(t).replace(/\[([^\]]+)\]\(((?:https:|#)[^)\s]+)\)/g,'<a href="$2">$1</a>');
+const say=t=>e(t).replace(/\[([^\]]+)\]\(((?:https:|#)[^)\s]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const article=p=>{const own=p.sections.filter(s=>!s.under),
-  parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>`<p>${say(t)}</p>`).join('')+p.sections.filter(s=>s.under===x[0]&&!(s.flow&&p.diagram)).map(s=>s.flow?sec(s):fold(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
+  parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>Array.isArray(t)?`<ul class="points">${t.map(y=>`<li>${say(y)}</li>`).join('')}</ul>`:`<p>${say(t)}</p>`).join('')+p.sections.filter(s=>s.under===x[0]).map(s=>sec(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
  return `<div class="article"><nav aria-label="Contents"><ol>${parts.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></nav>
  <div class="prose">${parts.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x[1]}</section>`).join('')}</div>
  <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`};

@@ -485,3 +485,5 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 .prose .sec .flow li::before{grid-row:auto;color:var(--soft)}.prose .sec .flow span{font-size:16px;color:inherit}
 @media(max-width:600px){.prose .sec .flow li{grid-template-columns:24px minmax(0,1fr);gap:2px 8px}.prose .sec .flow span{grid-column:2}}
 @media(min-width:701px){.prose table:not(:has(th:nth-child(3))){table-layout:fixed}.prose table:not(:has(th:nth-child(3))) th:first-child{width:32%}.prose .sec .files li{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:2px 0}}
+/* Bullet points inside the explanation */
+.points{margin:14px 0 0;padding-left:1.15em;font-size:18px;line-height:1.65}.points li+li{margin-top:8px}.points+p{margin-top:16px}
