@@ -451,3 +451,7 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 /* Homepage project titles: one line on computers, same size in both boxes. 484px = picture column and side space */
 .tile h3{text-wrap:pretty}
 @media(min-width:1241px){#feat{container-type:inline-size}.tile .say>p,.tile .res{max-width:none}.tile h3{font-size:min(28px,calc((100cqi - 484px)*.0336))}}
+/* Project pages on computers: paragraphs end where the dividing lines end (up to 748px, about 88 letters),
+   and the labels under the three numbers use the whole line */
+@media(min-width:1100px){.story>li{grid-template-columns:28px minmax(170px,1fr) minmax(0,748px)}.story p,.keys{max-width:none}}
+@media(min-width:801px){.show .facts dt{max-width:none}}
