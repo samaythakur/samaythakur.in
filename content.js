@@ -17,7 +17,7 @@
     flow: [["Step", "Description"], ["Step", "Description"]]
     qa: [["Question?", "Short answer"]]
     files: [["Name", "What is in it", "https://link"]]
-  "short" is the abstract at the top of the page. "story" is "Methodology and results": ["Step", "Paragraph"].
+  "short" is the abstract at the top of the page. "story" is "Project explanation": ["Step", "Paragraph"].
   Add points only where they help: ["Step", "Paragraph", [["Bold words", "Point"], ["Bold words", "Point"]]].
   "summary" says what the project is and "result" says what came out of it. Both appear on the cards and in the "Compare all projects" table. "brief" is only your own notes and is not shown on the site.
 */
