@@ -435,3 +435,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 /* Project facts under the abstract: up to four in one row */
 @media(min-width:801px){.sheet{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}}
+/* Type scale on computers. Labels 15, text 17, small headings and opening lines 19, then 28, 32, 38 and 54.
+   One kind of bold (600) everywhere, and paragraphs of about 80 letters a line */
+b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
+@media(min-width:801px){
+:is(.show .facts dt,.sec .flow span,#compare table,#compare td .soft,#up,.dir h3){font-size:15px}
+:is(.local b,.local .btn,.story p,.keys,.rec b,.chapter .plain p,.tile p){font-size:17px}
+:is(.top .me,.lists h3,.next p,.turn .next p,.hi,.short,.case .head .lead,#rest .card h3,.chapter h3,.fold summary,.cols #about p){font-size:19px}
+.end .mail,.tile h3,.show .facts dd{font-size:28px}
+.story>li{align-items:baseline;grid-template-columns:28px minmax(0,3fr) minmax(0,8fr)}.story>li::before{font-size:17px}
+.story p,.keys,.short,.case .head .lead{max-width:39em}
+.tabs button{font-size:15px}.block>h2,.cols h2,.chapter h2,.end h2{font-size:28px}
+}
+@media(min-width:1241px){.block>h2,.cols h2,.chapter h2,.end h2{font-size:32px}}
