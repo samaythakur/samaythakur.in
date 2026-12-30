@@ -17,8 +17,8 @@
     flow: [["Step", "Description"], ["Step", "Description"]]
     qa: [["Question?", "Short answer"]]
     files: [["Name", "What is in it", "https://link"]]
-  "short" is the abstract at the top of the page. "story" is "Project explanation": ["Step", "Paragraph"].
-  Add points only where they help: ["Step", "Paragraph", [["Bold words", "Point"], ["Bold words", "Point"]]].
+  "essay" is "Project explanation": ["Heading", "Paragraph", "Paragraph"]. The contents list on the page is made from the headings.
+  For a link inside a paragraph, write [words](https://...).
   "summary" says what the project is and "result" says what came out of it. Both appear on the cards and in the "Compare all projects" table. "brief" is only your own notes and is not shown on the site.
 */
 const GH = "https://github.com/samaythakur/";
@@ -64,7 +64,6 @@ const SITE = {
         ["Outcome", "97 of 98 validation photos were classified correctly. Unsure results go to a person."],
         ["Main limit", "Trained and tested on bread only, and not yet run on a Snapdragon NPU."]
       ],
-      short: "SmartQC is an offline Windows application that classifies photos of bread as good or defective using a convolutional neural network. It runs entirely on a standard laptop, shows a heatmap of the areas that influenced each decision, and sends unsure cases to a person. It classified 97 of 98 validation photos correctly.",
       // Written as one continuous explanation: ["Heading", "Paragraph", "Paragraph"]. Links: [words](https://...)
       essay: [
         ["Introduction",
@@ -92,17 +91,6 @@ const SITE = {
           "Future work will evaluate the model on new photos from a working kitchen, and then with a small group of food producers."],
         ["Conclusion",
           "The project shows that mold on bread can be classified accurately on a standard laptop, within a small test. It also shows that a dataset must be checked for duplicate photos before a reported accuracy can be trusted."]
-      ],
-      story: [
-        ["Problem statement", "Small food producers usually check bread by eye. People become tired, so some defective pieces pass unnoticed. Industrial inspection machines are too expensive for them, and cloud-based AI needs the internet and sends their photos to outside servers."],
-        ["Basic principle", "Mold can be recognized by its color and texture, and a photo stores both as numbers. A model trained on enough labeled photos can therefore learn the patterns that show mold."],
-        ["Design decisions", "Three design decisions were made, each for a clear reason.", [["On-device processing", "The application works without the internet, and the photos stay private."], ["MobileNetV2", "This small network has already learned from general images, so 649 photos were enough to begin with."], ["“Uncertain” category", "Passing moldy bread is a worse mistake than checking good bread twice."]]],
-        ["Methodology", "The application takes a photo, resizes it to the input size of the model, and classifies it as good or defective with a confidence score. When the confidence is below 70%, the decision is left to a person. A Grad-CAM heatmap shows which areas of the photo influenced the result."],
-        ["Evaluation", "The 649 photos come from a public dataset on Kaggle. They were divided into 80% for training and 20% for validation, because a model must be checked on photos that were not used to train it. A later review found 31 validation photos with copies or near copies in the training set. These were removed, and the test was repeated on the remaining 98."],
-        ["Results", "The model reached an accuracy of 99.0% on the 98 remaining photos. Because this is a small number of photos, the 95% confidence interval is about 94% to 99.8%.", [["97 of 98", "photos were classified correctly."], ["0 of 40", "fresh slices were wrongly rejected."], ["1", "moldy slice was incorrectly classified as good."], ["4.5 ms", "was the typical time per photo on a laptop CPU."]]],
-        ["Limitations", "The validation photos were also used to choose the best version of the model, so the result may be slightly better than on completely new photos. The model was trained only on bread, so it would still label any other object as good or defective. It has not been tested under different lighting or in other kitchens. The model has been compiled for Snapdragon laptops but has not yet run on one."],
-        ["Future work", "The next stage is to test the model on a separate set of new photos from a working kitchen, which were not used for training or for choosing the model. The application would then be tested with a small group of food producers."],
-        ["Conclusion", "The study shows that mold on bread can be classified accurately on a standard laptop within a small test. It also shows that a dataset must be checked for duplicate images before its accuracy can be trusted."]
       ],
       sections: [
         {title: "System workflow", flow: [["Capture", "The user takes a webcam frame or uploads a photo."], ["Prepare", "The photo is resized to 224 × 224 and normalized."], ["Classify", "The MobileNetV2 model runs through ONNX Runtime."], ["Check confidence", "A result below 70% is marked uncertain."], ["Show and log", "The result and heatmap are shown and saved."]]},
@@ -141,15 +129,28 @@ const SITE = {
         ["Outcome", "A plan of nine workstreams and 604 estimated hours, documented in Asana, Excel and a report."],
         ["Main limit", "It is a planning exercise. The robot was not built, and no dates or owners are assigned yet."]
       ],
-      short: "This project is a program plan for a robotic system that follows moving objects on a conveyor and then picks them up. It was prepared for an assignment from CynLr. The work covers planning, not building the robot. The plan has 138 tasks, 604 estimated hours, a risk assessment, and review gates at which the team decides whether to continue.",
-      story: [
-        ["Problem statement", "A robot must follow a moving object and then pick it up. The work needs robotics, vision, software, mechanical, electronics and purchasing teams, along with outside suppliers. If the work is done in the wrong order, time and money are lost. My responsibility was the program plan, not the robot itself."],
-        ["Basic principle", "A robot cannot pick up an object unless it knows where the object is, so tracking must come before picking up. Tracking is reliable only when the camera measures positions correctly, so calibration must come before tracking. These two facts set the order of the whole plan."],
-        ["Planning decisions", "The program was divided into two phases. The first shows that the robot can track an object, and the second adds picking it up. There is a review between them, because the second phase needs an estimated 192 hours and should not begin until tracking works reliably."],
-        ["Methodology", "The work was divided into tasks small enough for one role. The links between tasks were then recorded, and the effort was estimated by the skill required.", [["138 tasks", "are divided into 41 activities and 97 subtasks across 9 workstreams."], ["604 hours", "are estimated across 31 sub-activities."], ["21 KPIs", "include 13 leading indicators and 8 lagging indicators."]]],
-        ["Risk assessment", "The plan defines a response for each main risk.", [["Late parts", "The team moves independent work forward, finds a substitute, and reports the impact at the next review."], ["Unreliable tracking", "The team stays in Phase 1, finds the cause, and repeats the test."], ["A blocked team", "The program manager finds the responsible person, checks the delay, and escalates if the issue remains open."], ["Safety", "The team checks the emergency stop, safe zones and movement limits before full testing."]]],
-        ["Limitations", "Owners, dates and KPI targets have not been assigned, because they must be agreed with the project team. The hours are first estimates and must be confirmed by each team lead."],
-        ["Conclusion", "The plan shows that the step with the most risk, which is tracking here, should be proven before money and time are spent on the step that depends on it."]
+      essay: [
+        ["Introduction",
+          "A robot that picks up a moving object needs the work of many teams. Robotics, vision, software, mechanical, electronics and purchasing teams all take part, along with outside suppliers. If their work is done in the wrong order, time and money are lost.",
+          "This project is a program plan for such a system. The robot first follows an object on a conveyor and then picks it up. The plan has 138 tasks, 604 estimated hours, a risk assessment, and reviews at which the team decides whether to continue.",
+          "I prepared it for an engineering program management assignment from CynLr. My responsibility was the program plan, not the robot itself."],
+        ["Problem statement",
+          "The main question was one of order: which work must be finished before the next work can begin? Many tasks in the program depend on tasks from another team or on parts from a supplier, so a delay in one place can stop work in another.",
+          "The plan therefore had to show the tasks, the links between them, the effort they need, and the response if something goes wrong."],
+        ["Approach",
+          "The order of the plan comes from two facts. A robot cannot pick up an object unless it knows where the object is, so tracking must come before picking up. Tracking is reliable only when the camera measures positions correctly, so calibration must come before tracking.",
+          "For this reason, I divided the program into two phases. Phase 1 shows that the robot can track an object, and Phase 2 adds picking it up."],
+        ["Planning method",
+          "The work was divided into tasks small enough for one role. This gave 41 activities and 97 subtasks across 9 workstreams. The links between tasks were then recorded, both inside the project and with outside suppliers.",
+          "The effort was estimated by the skill required, across 31 sub-activities. Phase 2 needs the most effort, with an estimated 192 hours, while Phase 1 needs 124 hours. A review was placed between the two phases, so that the larger effort begins only after tracking works reliably.",
+          "Progress is measured with 21 key performance indicators (KPIs). Of these, 13 are leading indicators, which give an early warning, and 8 are lagging indicators, which show the final result."],
+        ["Risk assessment",
+          "The plan defines a response for each main risk. If parts arrive late, the team moves independent work forward, looks for a substitute, and reports the impact at the next review. If tracking is unreliable, the team stays in Phase 1, finds the cause, and repeats the test.",
+          "If a team is blocked, the program manager finds the responsible person, checks the delay, and escalates the issue if it remains open. For safety, the emergency stop, safe zones and movement limits are checked before full testing."],
+        ["Limitations",
+          "Owners, dates and KPI targets have not been assigned, because they must be agreed with the project team. The hours are first estimates and must be confirmed by each team lead."],
+        ["Conclusion",
+          "The plan shows that the step with the most risk, which is tracking here, should be proven before money and time are spent on the step that depends on it."]
       ],
       sections: [
         {title: "Planning workflow", flow: [["Split into phases", "The robot first follows, then picks up."], ["Break down the work", "The work has 9 workstreams and 138 tasks."], ["Map dependencies", "Links inside and outside the project are recorded."], ["Estimate effort", "The 31 sub-activities are matched to skills."], ["Set risks and KPIs", "Each risk has a response, and progress has a measure."], ["Add review gates", "The review decides go, no-go or revise."]]},
@@ -190,16 +191,29 @@ const SITE = {
         ["Outcome", "A 7-page proposal with five experiments, each with a clear rule to ship or stop."],
         ["Main limit", "I had no access to the product or its data, so targets are hypotheses."]
       ],
-      short: "This proposal explains how Product Space could bring back more learners after they watch an interview video. It suggests turning each interview into practice, in which the learner watches, answers the same question, compares the two answers, and tracks progress. The proposal was prepared without access to company data, so each suggestion is written as an idea that can be tested.",
-      story: [
-        ["Problem statement", "Learners watch an interview video once and do not return. Free interviews are widely available, so producing more videos would not solve this problem."],
-        ["Basic principle", "Learners return to a product when it helps them improve and makes that improvement visible. Watching a video does not show progress, but practice does. The interview should therefore be the start of practice, not the end."],
-        ["Target users", "Final-year students and career switchers were selected as the first group, because their interviews are close and they need to practice now."],
-        ["Proposed strategy", "The strategy has three product bets.", [["Practice", "The learner answers the same question as the guest and compares the two answers. This bet has high impact and needs little effort."], ["Role and routine", "Interviews are organized by target role, and a new interview is released each week to build a habit."], ["Trust", "Guests are verified and follow one standard format, because learners act only on advice they trust."]]],
-        ["Measurement framework", "The main measure is the number of learners who return in a later week, rather than the number of views. Views can rise through autoplay and short clips without anyone learning more."],
-        ["Experimental design", "The feature would be released to one group and compared with a control group that does not receive it. Without a control group, an improvement could come from learners who were already motivated. The practice question would be kept only if 20% of viewers begin it and seven-day return improves. The complete plan covers 90 days, in which the team measures, launches, and then expands the features that work."],
-        ["Limitations", "The proposal was written without company data and without learner interviews. The causes and targets are therefore assumptions, and the first month of the plan is used to test them."],
-        ["Conclusion", "The proposal treats growth as a series of small tests. The rule for stopping an idea should be set before its test begins."]
+      essay: [
+        ["Introduction",
+          "Product Space publishes interviews with product practitioners. Many learners watch an interview once and do not return.",
+          "This proposal explains how the company could bring more of these learners back. It suggests turning each interview into practice. The learner watches the interview, answers the same question, compares the two answers, and tracks progress over time.",
+          "I prepared it as a candidate proposal, without access to company data. Each suggestion is therefore written as an idea that can be tested."],
+        ["Problem statement",
+          "Free interviews are widely available, so producing more videos would not solve this problem. The proposal examines a different question: what would give a learner a reason to come back the following week?"],
+        ["Approach",
+          "Learners return to a product when it helps them improve and makes that improvement visible. Watching a video does not show progress, but practice does. The interview should therefore be the start of practice, not the end.",
+          "Final-year students and career switchers were selected as the first group, because their interviews are close and they need to practice now."],
+        ["Proposed strategy",
+          "The strategy has three product bets. The first is practice. The learner answers the same question as the guest and compares the two answers. This bet comes first, because it has high impact and needs little effort.",
+          "The second is role and routine. Interviews are organized by target role, and a new interview is released each week to build a habit. The third is trust. Guests are verified and follow one standard format, because learners act only on advice they trust.",
+          "The ideas were ranked with RICE, a method that compares reach, impact, confidence and effort. The scores reflect my own judgment rather than measured data."],
+        ["Measurement framework",
+          "The main measure is the number of learners who return in a later week, rather than the number of views. Views can rise through autoplay and short clips without anyone learning more."],
+        ["Experimental design",
+          "Each feature would be released to one group and compared with a control group that does not receive it. Without a control group, an improvement could come from learners who were already motivated.",
+          "Each experiment has a rule that is set before it begins. For example, the practice question would be kept only if 20% of viewers begin it and seven-day return improves. The complete plan has 5 experiments over 90 days, in which the team measures, launches, and then expands the features that work."],
+        ["Limitations",
+          "The proposal was written without company data and without learner interviews. The causes and targets are therefore assumptions, and the first month of the plan is used to test them."],
+        ["Conclusion",
+          "The proposal treats growth as a series of small tests. The rule for stopping an idea should be set before its test begins."]
       ],
       sections: [
         {title: "Learner journey", flow: [["Discover", "The learner finds a shelf for the target role."], ["Watch", "The learner watches a structured interview."], ["Practice", "The learner answers the same question."], ["Compare", "The learner sees the practitioner’s answer."], ["Track", "The learner sees progress and the next interview."], ["Ask", "The learner suggests a question for the next guest."]]},
@@ -230,17 +244,30 @@ const SITE = {
         ["Outcome", "1.62% average price error, but only 52% of up or down moves called right."],
         ["Main limit", "A simple guess, that tomorrow equals today, does better. So it should not be used for trading."]
       ],
-      short: "This study tests whether a long short-term memory (LSTM) network can predict the next day’s NIFTY 50 closing price from six years of historical prices. The model had a mean absolute percentage error of 1.62% and a directional accuracy of 52%. A naive baseline, which assumes that tomorrow’s price equals today’s, produced a lower error. This shows why a model must always be compared with a simple guess.",
-      story: [
-        ["Research question", "The study asks whether the next day’s NIFTY 50 closing price can be predicted from past prices alone. It was conducted by a team of two. I collected the data, wrote the code, trained the model and prepared the report."],
-        ["Basic principle", "Prices come in order, and that order may contain a pattern. However, each day’s price is usually close to the previous one, so a small error is easy to get and proves little about the model. A useful model must do better than the assumption that tomorrow’s price equals today’s."],
-        ["Model selection", "Three main decisions were made.", [["LSTM network", "This network reads data in order and can keep or forget earlier information."], ["Closing price only", "Using one input kept the first model simple."], ["Chronological split", "A random split would have let the model see the future."]]],
-        ["Methodology", "The dataset contains 1,477 trading days from 2019 to 2024. The model reads 60 days of closing prices and predicts the next day. It was trained on the earliest 80% of the data and tested on the most recent 274 days."],
-        ["Results", "The price error is low, but the directional accuracy is close to a guess.", [["1.62%", "was the mean absolute percentage error."], ["52%", "of upward or downward movements were predicted correctly, which is close to a coin toss."], ["About 0.7%", "was the error of the naive baseline, estimated from the test chart."]]],
-        ["Discussion", "The naive baseline has a lower error than the LSTM, so the model is not suitable for trading. I found this when I compared the two after the course."],
-        ["Limitations", "The prices were scaled using the full period before the data was divided, which gave the model a small amount of information about the future. Simpler models were also not compared at the start of the study."],
-        ["Future work", "A later study would predict the daily change rather than the price, so that the model cannot score well by staying close to the previous value. Each version would also be compared with the naive baseline over several time periods."],
-        ["Conclusion", "A low price error alone does not prove that a model is useful. Forecasting models should be compared with a naive baseline and tested on more than one measure."]
+      essay: [
+        ["Introduction",
+          "The NIFTY 50 is an index of 50 large companies on India’s National Stock Exchange. This study tests whether a neural network can predict its next closing price from six years of past prices.",
+          "The model had an average price error of 1.62%, which appears low. However, it predicted the direction of the movement correctly on only 52% of the days, and a simple baseline had a lower error. The study explains why both of these measures matter.",
+          "It was conducted by a team of two as a course project. I collected the data, wrote the code, trained the model and prepared the report."],
+        ["Research question",
+          "The study asks whether the next day’s closing price can be predicted from past prices alone.",
+          "Prices come in order, and that order may contain a pattern. However, each day’s price is usually close to the previous one, so a small error is easy to obtain and proves little about the model. A useful model must do better than the assumption that tomorrow’s price equals today’s. This assumption is called the naive baseline."],
+        ["Model selection",
+          "The study uses a [long short-term memory (LSTM) network](https://doi.org/10.1162/neco.1997.9.8.1735), because this type of network reads data in order and can keep or forget earlier information. Only the closing price was used as input, which kept the first model simple."],
+        ["Methodology",
+          "The dataset contains 1,477 trading days from January 2019 to December 2024. The model reads 60 days of closing prices and predicts the next day.",
+          "The data was divided by date and not at random, because a random split would have let the model see the future. The model was trained on the earliest 80% of the data and tested on the most recent 274 days."],
+        ["Results",
+          "The mean absolute percentage error on the test period was 1.62%. The model predicted 52% of the upward or downward movements correctly, which is close to a coin toss.",
+          "The error of the naive baseline was about 0.7%, estimated from the test chart. The baseline therefore had less than half the error of the model."],
+        ["Discussion",
+          "Because the naive baseline has a lower error, the model is not suitable for trading. I found this when I compared the two after the course.",
+          "The test chart helps to explain the difference. The predicted line is smooth, responds late, and remains below the actual price on most days."],
+        ["Limitations and future work",
+          "The prices were scaled using the full period before the data was divided, which gave the model a small amount of information about the future. Simpler models were also not compared at the start of the study.",
+          "Future work would predict the daily change rather than the price, so that the model cannot score well by staying close to the previous value. Each version would also be compared with the naive baseline over several time periods."],
+        ["Conclusion",
+          "A low price error alone does not prove that a model is useful. Forecasting models should be compared with a naive baseline and evaluated on more than one measure."]
       ],
       sections: [
         {title: "System workflow", flow: [["Collect", "The data covers 1,477 trading days from 2019 to 2024."], ["Clean and add indicators", "After this step, 1,428 days remain."], ["Explore", "Trends, returns and correlation are studied."], ["Make windows", "The model reads 60 days and predicts the next."], ["Train", "The oldest 80% of the data is used."], ["Test", "The most recent 20% is used."]]},
@@ -271,16 +298,25 @@ const SITE = {
         ["Outcome", "19 rungs of logic, with a 5-second wait between machines, documented in a report."],
         ["Main limit", "It moves on after a set time, without checking sensors."]
       ],
-      short: "This project is a programmable logic controller (PLC) program that starts nine thermal power plant machines in a fixed, safe sequence with one button. There is a 5-second gap between machines, and one Stop button switches off all the machines together. The work was completed as a course project.",
-      story: [
-        ["Problem statement", "The machines in a power plant must start in a defined order. If the burner lights before air is flowing, fuel and gases can collect, which is dangerous. A person can forget a step, so the sequence should be controlled by a program. The project was completed by a team of three. I planned the sequence, wrote the ladder logic, tested it and prepared the report."],
-        ["Basic principle", "A thermal power plant burns fuel to produce steam, and the steam drives a turbine to generate electricity. Fire needs air, steam needs fire, and the generator needs steam. Each machine therefore depends on an earlier one, and this gives the starting sequence."],
-        ["Design decisions", "Three decisions shaped the control program.", [["PLC platform", "The controller is built for heat, dust and vibration, and it repeats the same sequence every time."], ["Single control relay", "One Stop button can switch off the entire plant."], ["5-second interval", "A fixed delay is simple to test and explain."]]],
-        ["Methodology", "When the operator presses Start, a control relay switches on and stays on. The first fan starts, and a 5-second timer runs before the next machine starts. The order is the two fans, burner, boiler heater, steam valve, generator, cooling pump, conveyor and ash pump. When Stop is pressed, the relay switches off, all nine machines stop, and the timers reset."],
-        ["Results", "The program has 19 rungs and 8 timers, and a complete startup takes about 40 seconds. It was developed as a course project and has not been connected to a physical plant."],
-        ["Limitations", "The sequence is controlled by time and does not check the machines.", [["Machine fails to start", "The program continues to the next machine."], ["Stop wire breaks", "The program would not detect the fault."], ["Power failure", "Everything stays off until Start is pressed again, which is the safe behavior."]]],
-        ["Future work", "The first improvement would be to add sensors, starting with an airflow check before the burner, because that mistake is the most dangerous. The Stop button would be wired so that a broken wire also stops the plant, and cooling would start before steam flows."],
-        ["Conclusion", "The program gives the same startup sequence every time. It also shows that a timer alone does not confirm that a machine is ready, so a real plant would also need sensors."]
+      essay: [
+        ["Introduction",
+          "The machines in a thermal power plant must start in a defined order. This project is a control program that starts nine of these machines in a fixed, safe sequence with one button. One Stop button switches off all the machines together.",
+          "The program runs on a programmable logic controller (PLC), an industrial computer that controls machines. It was completed by a team of three as a course project. I planned the sequence, wrote the ladder logic, tested it and prepared the report."],
+        ["Problem statement",
+          "The starting order matters for safety. If the burner lights before air is flowing, fuel and gases can collect, which is dangerous. A person can forget a step, so the sequence should be controlled by a program."],
+        ["Approach",
+          "A thermal power plant burns fuel to produce steam, and the steam drives a turbine to generate electricity. Fire needs air, steam needs fire, and the generator needs steam. Each machine therefore depends on an earlier one, and this gives the starting sequence."],
+        ["System design",
+          "A PLC was used because it is built for heat, dust and vibration, and it repeats the same sequence every time. When the operator presses Start, a control relay switches on and stays on. The first fan starts, and a 5-second timer runs before the next machine starts.",
+          "The order is the two fans, burner, boiler heater, steam valve, generator, cooling pump, conveyor and ash pump. A fixed interval of 5 seconds was selected, because it is simple to test and explain.",
+          "Every machine depends on the same control relay. When Stop is pressed, the relay switches off, all nine machines stop, and the timers reset."],
+        ["Results",
+          "The program has 19 rungs, which are lines of ladder logic, and 8 timers. A complete startup takes about 40 seconds. It was developed as a course project and has not been connected to a physical plant."],
+        ["Limitations and future work",
+          "The sequence is controlled by time and does not check the machines. If a machine fails to start, the program continues to the next one. If the wire to the Stop button breaks, the program would not detect the fault. After a power failure, everything stays off until Start is pressed again, which is the safe behavior.",
+          "Future work would add sensors, starting with an airflow check before the burner, because that mistake is the most dangerous. The Stop button would be wired so that a broken wire also stops the plant, and cooling would start before steam flows."],
+        ["Conclusion",
+          "The program gives the same startup sequence every time. It also shows that a timer alone does not confirm that a machine is ready, so a real plant would also need sensors."]
       ],
       sections: [
         {title: "Startup sequence", flow: [["Induced draft fan", "This fan gets the air moving."], ["Forced draft fan", "This fan feeds air to the furnace."], ["Burner", "The burner lights the fuel."], ["Boiler heater", "The heater makes steam."], ["Steam valve", "The valve lets the steam through."], ["Generator", "The generator produces power."], ["Cooling pump", "The pump helps to cool the steam."], ["Conveyor", "The conveyor keeps the fuel coming."], ["Ash pump", "The pump clears the ash."]]},
@@ -309,18 +345,32 @@ const SITE = {
         ["Outcome", "A working prototype. In the demos, the image model labeled the test slice as moldy and the web page raised the alert."],
         ["Main limit", "The whole system was never measured, and the demos do not show the gas alarm."]
       ],
-      short: "This project is a low-cost prototype that detects bread spoilage by combining a gas sensor with a camera-based image model. In recorded demonstrations, the image model classified the test slice as moldy and the web page raised an alert. The image model reached a validation accuracy of about 93%. The accuracy of the complete system has not yet been measured.",
-      story: [
-        ["Problem statement", "Bread can begin to spoil before any change can be seen. The aim was to build a small, low-cost device that gives a warning. The project was completed by a team of four. I shared the wiring, trained the image model, developed the web page and prepared the report."],
-        ["Basic principle", "Spoiling food releases gases, and visible mold appears later. These are two different signs. A gas sensor can detect the first, and a camera can detect the second. Using both covers more cases than using only one."],
-        ["Design decisions", "Each task was placed where it works best.", [["Gas detection on the board", "It does not depend on the laptop or the Wi-Fi connection."], ["Image model on a laptop", "The board does not have enough memory to run the model."], ["Either sign is enough", "Missing spoiled food is worse than a false alarm."]]],
-        ["System design", "The ESP32-CAM board reads the MQ-135 gas sensor and is programmed to switch on a red light and a buzzer when gas is detected. Every five seconds, it also sends a photo to the laptop, where the model classifies it as fresh or moldy. A web page asks for both results every two seconds and shows the final decision."],
-        ["Model training", "The image model is based on MobileNetV2, which has already learned from general images. Only a small new part was trained on photos of bread, which come from a public dataset on Kaggle. Training stopped after 12 rounds, when the result no longer improved.", [["About 93%", "was the highest validation accuracy, read from the training graph."], ["0.25, not 0.5", "is the limit for mold. It catches more mold but gives more false alarms."]]],
-        ["Fault analysis", "In one test, the model classified the bread as moldy, but the event log ended with “FRESH”. The board was resetting the final result whenever the gas reading was normal. The web page now makes the final decision from both signals, and the log in the later demonstration ends with “SPOILED”."],
-        ["Results", "In the recorded demonstrations, the model classified the test slice as moldy and the web page displayed “SPOILED”. The gas sensor reported “FRESH” in the same recordings. The overall accuracy of the system was not measured."],
-        ["Limitations", "The prototype has four known limitations.", [["Gas alarm not yet proven", "The recorded demonstrations show only the camera raising an alert."], ["Mold without gas", "The result appears on the web page, but the buzzer remains silent and the green light stays on."], ["Delayed buzzer", "The code waits about four seconds after the red light before the buzzer starts."], ["Other odors", "They can cause a false alarm."]]],
-        ["Future work", "The gas alarm would first be tested separately with a known gas source. The camera result would then be connected to the buzzer, and errors would be counted on a fixed set of fresh and spoiled samples. The image classification work was developed further in SmartQC."],
-        ["Conclusion", "The prototype shows camera-based detection of mold on low-cost hardware. It also shows that each part must be tested separately, because one working part can hide a fault in another."]
+      essay: [
+        ["Introduction",
+          "Bread can begin to spoil before any change can be seen. This project is a low-cost prototype that detects spoilage by combining a gas sensor with a camera-based image model.",
+          "In recorded demonstrations, the image model classified the test slice as moldy and the web page raised an alert. The image model reached a validation accuracy of about 93%. The accuracy of the complete system has not yet been measured.",
+          "The project was completed by a team of four. I shared the wiring, trained the image model, developed the web page and prepared the report."],
+        ["Problem statement",
+          "The aim was to build a small, low-cost device that gives a warning when bread spoils. The warning should cover both an early stage, when the bread still looks normal, and a later stage, when mold is visible."],
+        ["Approach",
+          "Spoiling food releases gases, and visible mold appears later. These are two different signs. A gas sensor can detect the first, and a camera can detect the second. Using both covers more cases than using only one.",
+          "Either sign is enough to mark the bread as spoiled, because missing spoiled food is a more serious error than a false alarm."],
+        ["System design",
+          "An ESP32-CAM board reads the MQ-135 gas sensor. It is programmed to switch on a red light and a buzzer when gas is detected. This check runs on the board, so it does not depend on the laptop or the Wi-Fi connection.",
+          "Every five seconds, the board also sends a photo to a laptop, where the model classifies it as fresh or moldy. The model runs on the laptop because the board does not have enough memory. A web page asks for both results every two seconds and shows the final decision."],
+        ["Model training",
+          "The image model is based on [MobileNetV2](https://arxiv.org/abs/1801.04381), which has already learned from general images. Only a small new part was trained on photos of bread, which come from a public dataset on Kaggle. Training stopped after 12 rounds, when the result no longer improved.",
+          "The highest validation accuracy was about 93%, read from the training graph. The device uses a limit of 0.25 for mold, instead of the usual 0.5. This catches more mold but gives more false alarms."],
+        ["Fault analysis",
+          "In one test, the model classified the bread as moldy, but the event log ended with “FRESH”. The board was resetting the final result whenever the gas reading was normal.",
+          "The web page now makes the final decision from both signals, and the log in the later demonstration ends with “SPOILED”."],
+        ["Results",
+          "In the recorded demonstrations, the model classified the test slice as moldy and the web page displayed “SPOILED”. The gas sensor reported “FRESH” in the same recordings, so they show only the camera raising an alert."],
+        ["Limitations and future work",
+          "When the camera detects mold but the sensor detects no gas, the result appears on the web page, but the buzzer remains silent and the green light stays on. When gas is detected, the code waits about four seconds after the red light before the buzzer starts. Other odors can cause a false alarm.",
+          "Future work would first test the gas alarm separately with a known gas source. The camera result would then be connected to the buzzer, and errors would be counted on a fixed set of fresh and spoiled samples. The image classification work was developed further in [SmartQC](#smartqc)."],
+        ["Conclusion",
+          "The prototype shows camera-based detection of mold on low-cost hardware. It also shows that each part must be tested separately, because one working part can hide a fault in another."]
       ],
       sections: [
         {title: "System workflow", flow: [["Sense", "The MQ-135 checks for spoilage gases."], ["Capture", "The ESP32-CAM takes a photo every 5 seconds."], ["Classify", "A laptop labels it fresh or moldy."], ["Decide", "The dashboard says spoiled if either signal does."], ["Alert", "Gas triggers the red LED and buzzer. Both signals show on the dashboard."]]},
@@ -348,16 +398,25 @@ const SITE = {
         ["Outcome", "A bench prototype that reacts to “full” and “empty” distances."],
         ["Main limit", "It was tested on a bench, not on a real tank."]
       ],
-      short: "This project is an Arduino-based system that measures the water level in a tank with an ultrasonic sensor and controls the pump automatically. A distance of 20 cm or less from the sensor is treated as full, and 50 cm or more is treated as empty. Both limits were tested on a bench, with a card in place of the water surface.",
-      story: [
-        ["Problem statement", "Water pumps are often left running after a tank is full, which causes overflow and wastes water. The project was completed by a team of four. I wrote the Arduino code and the report, and I shared the wiring and testing."],
-        ["Basic principle", "Pump control needs only one measurement, which is the distance between the sensor above the tank and the water surface. Because sound travels at a known speed, the travel time of an echo gives this distance. A short distance means a full tank, and a long distance means an empty one."],
-        ["Design decisions", "Three decisions shaped the design.", [["Ultrasonic sensor", "It measures from above without touching the water, which reduces rust and dirt."], ["Arduino Uno", "The task is small, because it only reads one sensor and switches a few signals."], ["Two limits", "With a single limit, small waves would switch the pump on and off again and again."]]],
-        ["Methodology", "The sensor sends an ultrasonic pulse, and the Arduino measures the time until the echo returns. The distance is then calculated and compared with the two limits.", [["20 cm or less", "The tank is full, and the code sends the signal to stop the pump."], ["50 cm or more", "The tank is empty, and the code sends the signal to run the pump."], ["Between 20 and 50 cm", "The previous state does not change."]]],
-        ["Results", "The prototype responded correctly at both limits in a bench test that used a card in place of the water surface. The individual readings were not recorded, so the accuracy cannot be stated."],
-        ["Limitations", "Sensors of this type often cannot measure distances below 20 to 25 cm, so the “full” limit lies too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without a warning. If the water supply is empty, the pump would run dry."],
-        ["Future work", "The “full” limit would be moved to about 30 cm, several readings would be combined for each decision, and a warning would be given when no echo returns. The system would then be tested on a real tank with a backup float switch."],
-        ["Conclusion", "The bench test shows that two limits work for controlling the pump automatically. It also shows that the measuring range of a sensor must be checked before the limits are chosen."]
+      essay: [
+        ["Introduction",
+          "Water pumps are often left running after a tank is full, which causes overflow and wastes water. This project is an Arduino-based system that measures the water level with an ultrasonic sensor and controls the pump automatically.",
+          "It was completed by a team of four during a CPS and IoT internship at M.S. Ramaiah Institute of Technology. I wrote the Arduino code and the report, and I shared the wiring and testing."],
+        ["Problem statement",
+          "The aim was to stop the pump when the tank is full and start it when the tank is empty, without a person watching it. The sensor should also not touch the water, because contact can lead to rust and dirt."],
+        ["Approach",
+          "Pump control needs only one measurement, which is the distance between the sensor above the tank and the water surface. Because sound travels at a known speed, the travel time of an echo gives this distance. A short distance means a full tank, and a long distance means an empty one."],
+        ["System design",
+          "The sensor sends an ultrasonic pulse, and the Arduino Uno measures the time until the echo returns. The distance is then calculated and compared with two limits. An Arduino Uno was sufficient, because the task only reads one sensor and switches a few signals.",
+          "At 20 cm or less, the tank is treated as full, and the code sends the signal to stop the pump. At 50 cm or more, the tank is treated as empty, and the code sends the signal to run it. Between the two limits, the previous state does not change.",
+          "Two limits were used for a reason. With a single limit, small waves would switch the pump on and off again and again."],
+        ["Results",
+          "The prototype responded correctly at both limits in a bench test that used a card in place of the water surface. The individual readings were not recorded, so the accuracy cannot be stated."],
+        ["Limitations and future work",
+          "Sensors of this type often cannot measure distances below 20 to 25 cm, so the “full” limit lies too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without a warning. If the water supply is empty, the pump would run dry.",
+          "Future work would move the “full” limit to about 30 cm, combine several readings for each decision, and give a warning when no echo returns. The system would then be tested on a real tank with a backup float switch."],
+        ["Conclusion",
+          "The bench test shows that two limits work for controlling the pump automatically. It also shows that the measuring range of a sensor must be checked before the limits are chosen."]
       ],
       sections: [
         {title: "System workflow", flow: [["Measure", "The sensor sends a sound pulse and times the echo."], ["Calculate", "The Arduino turns that time into a water level."], ["Compare", "The level is checked against two limits."], ["Switch", "The pump turns on or off."], ["Repeat", "The level is checked continuously."]]},
@@ -371,8 +430,7 @@ const SITE = {
       media: [["media/water-level-control.jpg", "The Arduino, sensor and pump are shown on the bench."], ["media/water_code.jpg", "The Arduino code treats 20 cm or less as full and 50 cm or more as empty."], ["media/water_test.jpg", "In the bench test, a card takes the place of the water."], ["media/water_video.mp4", "This video shows the bench test in 43 s.", "media/water_video_cover.jpg"]]
     },
     {
-      id: "tic-tac-toe",
-      opening: "Overview", // name of the first section. Without this line it is "Abstract"
+      id: "tic-tac-toe", // name of the first section. Without this line it is "Abstract"
       title: "Tic-Tac-Toe",
       subtitle: "A small desktop game in Python",
       type: "Software",
@@ -387,13 +445,18 @@ const SITE = {
         ["Outcome", "A working game in one short file."],
         ["Main limit", "It has no computer opponent."]
       ],
-      short: "This project is a two-player Tic-Tac-Toe game for the desktop, developed in Python with Tkinter to learn how a program responds to user actions. The program checks each move, detects wins and draws, and resets automatically after every round.",
-      story: [
-        ["Objective", "The aim was to learn how a desktop application responds to user actions, such as mouse clicks."],
-        ["Basic principle", "The game has nine squares, and each one is empty, X or O. The program only needs to store these nine values and whose turn it is, and the screen shows them."],
-        ["Design decisions", "Python was used with Tkinter, because Tkinter comes with Python and makes simple windows and buttons. The game data was kept separate from the screen, so that the rules are easy to check."],
-        ["Methodology", "When a player selects an empty square, the program records the move, displays it, and checks the eight winning lines. A win is checked before a draw, because the final move can complete a line and fill the board at the same time."],
-        ["Future work", "Planned extensions are a computer opponent, a score record, and automated tests for wins and draws."]
+      essay: [
+        ["Introduction",
+          "This project is a two-player Tic-Tac-Toe game for the desktop, developed in Python with Tkinter. The program checks each move, detects wins and draws, and resets automatically after every round."],
+        ["Objective",
+          "The aim was to learn how a desktop application responds to user actions, such as mouse clicks."],
+        ["Approach",
+          "The game has nine squares, and each one is empty, X or O. The program only needs to store these nine values and whose turn it is, and the screen shows them."],
+        ["Program design",
+          "I used Tkinter because it comes with Python and makes simple windows and buttons. The game data was kept separate from the screen, so that the rules are easy to check.",
+          "When a player selects an empty square, the program records the move, displays it, and checks the eight winning lines. A win is checked before a draw, because the final move can complete a line and fill the board at the same time."],
+        ["Limitations and future work",
+          "The game needs two players and does not keep a score between rounds. Planned extensions are a computer opponent, a score record, and automated tests for wins and draws."]
       ],
       sections: [
         {title: "System workflow", flow: [["Click", "A player picks a square."], ["Validate", "Filled squares are ignored."], ["Update", "The move is saved and drawn."], ["Check", "The rows, columns and diagonals are checked, then a draw."], ["Continue", "The turn passes to the other player, or the game shows the result and resets."]]},
