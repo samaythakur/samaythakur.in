@@ -18,7 +18,7 @@
     qa: [["Question?", "Short answer"]]
     files: [["Name", "What is in it", "https://link"]]
   "essay" is "Project explanation": ["Heading", "Paragraph", "Paragraph"]. The contents list on the page is made from the headings.
-  For a link inside a paragraph, write [words](https://...). For bold words, write **words**. For bullet points, put them in their own brackets: ["Point", "Point"].
+  For a link inside a paragraph, write [words](https://...). A link to a file in "media" saves that file. For bold words, write **words**. For bullet points, put them in their own brackets: ["Point", "Point"].
   In "sections", under: "Results" puts that table or list under the heading "Results". Without "under", it becomes a part of its own at the end.
   "summary" says what the project is and "result" says what came out of it. Both appear on the cards and in the "Compare all projects" table. "brief" is only your own notes and is not shown on the site.
 */
@@ -70,7 +70,8 @@ const SITE = {
         ["Introduction",
           "Small food producers usually inspect bread by eye. Over a long shift, people become tired, and some moldy slices pass unnoticed.",
           "SmartQC is a [Windows application](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py) that supports this inspection. It classifies a photo of a slice as good or defective and shows which part of the photo influenced the decision. When its confidence is low, it leaves the decision to a person. In an evaluation on 98 photos, it classified 97 correctly.",
-          "I developed it for the Qualcomm Snapdragon AI Lab Build & Present Challenge. A [web demo](https://smartqc-on-device-visual-quality-inspection.streamlit.app/) is also available, and the [project report](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf) gives the complete method."],
+          "I developed it for the Qualcomm Snapdragon AI Lab Build & Present Challenge. The [project report](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf) gives the complete method.",
+          "The application can also be tried in a [web demo](https://smartqc-on-device-visual-quality-inspection.streamlit.app/). To test it, save this [sample photo of moldy bread](media/moldy_bread_slice.jpg) and upload it there. The demo may take a short time to start."],
         ["Problem statement",
           "Industrial inspection machines already exist, but they are too expensive for small producers. Cloud-based AI is an alternative. However, it needs an internet connection, and it sends the producer’s photos to outside servers.",
           "The project therefore examines one question: can a standard laptop perform this inspection on its own, with enough accuracy to be useful?"],
