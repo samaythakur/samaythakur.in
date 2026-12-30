@@ -19,6 +19,8 @@
     files: [["Name", "What is in it", "https://link"]]
   "essay" is "Project explanation": ["Heading", "Paragraph", "Paragraph"]. The contents list on the page is made from the headings.
   For a link inside a paragraph, write [words](https://...). A link to a file in "media" saves that file. For bold words, write **words**. For bullet points, put them in their own brackets: ["Point", "Point"].
+  To place a picture or video in the text, write {show: ["media/file.jpg"]} after a paragraph. Two or three files stand side by side. Each file also needs its caption in "media".
+  "cover" is the drawing at the top of the project page.
   In "sections", under: "Results" puts that table or list under the heading "Results". Without "under", it becomes a part of its own at the end.
   "summary" says what the project is and "result" says what came out of it. Both appear on the cards and in the "Compare all projects" table. "brief" is only your own notes and is not shown on the site.
 */
@@ -48,6 +50,7 @@ const SITE = {
   projects: [
     {
       id: "smartqc",
+      cover: "media/cover_smartqc.svg",
       title: "SmartQC: On-Device Visual Quality Inspection",
       subtitle: "Windows app for bread mold inspection",
       type: "AI and data",
@@ -57,7 +60,7 @@ const SITE = {
       // Drag-to-compare picture at the top of the page: before, after, caption
       compare: ["media/hero_photo.webp", "media/hero_heatmap.webp", "Drag the handle. Red marks the area the model used most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September – October 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
-      links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo (may need waking up first)", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo for the demo", "media/moldy_bread_slice.jpg"]],
+      links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo", "media/moldy_bread_slice.jpg"]],
       facts: [["99.0%", "accuracy on 98 validation photos"], ["40 of 40", "fresh slices classified correctly"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
       brief: [
         ["Problem", "Small food producers check quality by eye. Inspection machines cost too much, and cloud AI sends their photos off-site."],
@@ -69,54 +72,58 @@ const SITE = {
       essay: [
         ["Introduction",
           "Small food producers usually inspect bread by eye. Over a long shift, people become tired, and some moldy slices pass unnoticed.",
-          "SmartQC is a [Windows application](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py) that supports this inspection. It classifies a photo of a slice as good or defective and shows which part of the photo influenced the decision. When its confidence is low, it leaves the decision to a person. In an evaluation on 98 photos, it classified 97 correctly.",
+          "SmartQC is a Windows application that supports this inspection. It classifies a photo of a slice as good or defective and shows which part of the photo influenced the decision. When its confidence is low, it leaves the decision to a person. In an evaluation on 98 photos, it classified 97 correctly.",
           "I developed it for the Qualcomm Snapdragon AI Lab Build & Present Challenge. The [project report](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf) gives the complete method.",
-          "The application can also be tried in a [web demo](https://smartqc-on-device-visual-quality-inspection.streamlit.app/). To test it, save this [sample photo of moldy bread](media/moldy_bread_slice.jpg) and upload it there. The demo may take a short time to start."],
+          "The application can also be tried in a [web demo](https://smartqc-on-device-visual-quality-inspection.streamlit.app/). To test it, save this [sample photo of moldy bread](media/moldy_bread_slice.jpg) and upload it there. The demo may take a short time to start.",
+          {show: ["media/smartqc_web_demo.jpg"]}],
         ["Problem statement",
           "Industrial inspection machines already exist, but they are too expensive for small producers. Cloud-based AI is an alternative. However, it needs an internet connection, and it sends the producer’s photos to outside servers.",
           "The project therefore examines one question: can a standard laptop perform this inspection on its own, with enough accuracy to be useful?"],
         ["Approach",
           "Mold changes the color and the texture of bread, and a photo stores both as numbers. A model can therefore learn to separate the two classes, good and defective, from a set of labeled photos.",
-          "The dataset has 649 photos, of which 297 are fresh and 352 are moldy. This is small for training a network from the beginning, so I used transfer learning. I selected [MobileNetV2](https://arxiv.org/abs/1801.04381), a small network that has already learned from general images, and [trained it further](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/train.py) on the bread photos."],
+          "The dataset has 649 photos, of which 297 are fresh and 352 are moldy. This is small for training a network from the beginning, so I used transfer learning. I selected [MobileNetV2](https://arxiv.org/abs/1801.04381), a small network that has already learned from general images, and trained it further on the bread photos."],
         ["System design",
           "The user takes a webcam frame or uploads a photo. The application resizes it to 224 × 224 pixels and passes it to the model, which returns a class, a confidence score and the time taken. The model runs through ONNX Runtime, a tool that runs trained models on an ordinary processor.",
+          {show: ["media/smartqc_video.mp4"]},
           "If the confidence is below 70%, the photo is marked as uncertain and a person makes the decision. This limit was included because the two possible errors are not equal. Accepting a moldy slice is a more serious error than inspecting a good slice twice. The user can move the limit between 50% and 99%.",
+          {show: ["media/smartqc_result.jpg"]},
           "The application also displays a heatmap, produced with a method called [Grad-CAM](https://arxiv.org/abs/1610.02391). Red marks the area that influenced the decision most, so a person can verify whether the model used the mold or another part of the photo.",
+          {show: ["compare"]},
           "Three further features support daily use:",
           ["**Batch inspection** checks a whole folder of photos and exports the results as a file.",
            "**History** saves the time, class, confidence and speed of each inspection on the laptop.",
            "**A trend chart** shows how the share of defective items changes over time."]],
         ["Evaluation",
-          "A model must be evaluated on photos that were not used to train it. Otherwise, the result may only show what the model has memorized. The photos came from a public dataset on Kaggle, and they were divided into 80% for training and 20% for validation. On the 129 validation photos, the model [classified 128 correctly](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/eval_metrics.py), which is 99.2%.",
+          "A model must be evaluated on photos that were not used to train it. Otherwise, the result may only show what the model has memorized. The photos came from a public dataset on Kaggle, and they were divided into 80% for training and 20% for validation. On the 129 validation photos, the model classified 128 correctly, which is 99.2%.",
+          {show: ["media/confusion_matrix.jpg"]},
           "A later review found that this evaluation was not fully independent. Some photos appeared more than once in the dataset, so 31 validation photos had a copy or a near copy in the training set. These 31 photos were removed, and the evaluation was repeated on the remaining 98."],
         ["Results",
           "On these 98 photos, the model classified 97 correctly, which is an accuracy of 99.0%. It did not reject any of the 40 fresh slices. Of the 58 moldy slices, it caught 54, sent 3 to a person, and missed 1. A typical photo took 4.5 ms on a laptop CPU.",
           "This result should be interpreted with care, because 98 photos is a small sample. The 95% confidence interval is about 94% to 99.8%, so the true accuracy on similar photos could be lower than 99%.",
-          "An [earlier batch run](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_batch_results.csv) marked 343 of 352 moldy photos as defective. Most of those photos were also used for training, so this page does not treat it as an independent test. The report was written before this review, so where it differs from this page, for example on the number of fresh and moldy photos, the values here are the verified ones."],
+          "An earlier batch run marked 343 of 352 moldy photos as defective. Most of those photos were also used for training, so this page does not treat it as an independent test. The report was written before this review, so where it differs from this page, for example on the number of fresh and moldy photos, the values here are the verified ones."],
         ["Limitations and future work",
           "The validation photos were also used to choose the best version of the model, so the result may be slightly better than on completely new photos. The model was trained only on bread, and it would still label any other object as good or defective. It has not been tested under different lighting or in other kitchens.",
           "The model was compiled on Qualcomm AI Hub for a Snapdragon X Elite laptop, and the job finished successfully. My laptop does not have a Snapdragon chip, so this version has not yet been run, and every inspection currently uses the CPU.",
+          {show: ["media/smartqc_aihub.png"]},
           "Future work will evaluate the model on new photos from a working kitchen, and then with a small group of food producers."],
         ["Conclusion",
           "The project shows that mold on bread can be classified accurately on a standard laptop, within a small test. It also shows that a dataset must be checked for duplicate photos before a reported accuracy can be trusted."]
       ],
       sections: [
         {title: "Terms", table: [["Term", "Definition"], ["CNN", "A convolutional neural network is a model that learns patterns in images."], ["MobileNetV2", "MobileNetV2 is a small CNN designed for phones and laptops."], ["Transfer learning", "Transfer learning starts from a model that already knows general images and teaches it a new task."], ["ONNX", "Open Neural Network Exchange is a common file format for models."], ["NPU", "A neural processing unit is the part of a chip made for running AI models."], ["Grad-CAM", "Grad-CAM is a heatmap of the image areas that influenced the decision."], ["Validation set", "The validation set contains the photos kept aside to check the model during training."], ["Confidence interval", "A confidence interval is the range in which the true accuracy is likely to be."], ["Epoch", "An epoch is one full pass through the training photos."], ["Precision and recall", "Precision shows how often a “defective” result is correct. Recall shows how many of the moldy slices were found."], ["Quantization", "Quantization stores a model in smaller numbers so that it runs faster. It has not been done in this project yet."]]},
-        {title: "Source files and references", files: [["Report", "The report explains the method, results and limits.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["train.py", "This file contains the data split, model and training settings.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/train.py"], ["eval_metrics.py", "This file reproduces the 129-photo validation result.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/eval_metrics.py"], ["smartqc_main.py", "This file is the desktop application.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_main.py"], ["Batch results", "This file lists the result and confidence for all 352 photos.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/app/smartqc_batch_results.csv"], ["Sample photo", "This photo is also in the training set, so it shows how the demo works, not how accurate it is. Photo by Vincent van Zeijst, CC BY-SA 4.0.", "https://commons.wikimedia.org/wiki/File:Slice_of_bread_with_mould_%281%29.jpg"], ["MobileNetV2 paper", "Sandler et al. (2018) present the network used in this project, in “MobileNetV2: Inverted Residuals and Linear Bottlenecks”.", "https://arxiv.org/abs/1801.04381"], ["Grad-CAM paper", "Selvaraju et al. present the heatmap method used in this project, in “Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization”.", "https://arxiv.org/abs/1610.02391"]]}
+        {title: "Source files and references", files: [["Report", "The report explains the method, results and limits.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Repository", "The repository contains the code and the project files.", "https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection"], ["Sample photo", "This photo is also in the training set, so it shows how the demo works, not how accurate it is. Photo by Vincent van Zeijst, CC BY-SA 4.0.", "https://commons.wikimedia.org/wiki/File:Slice_of_bread_with_mould_%281%29.jpg"], ["MobileNetV2 paper", "Sandler et al. (2018) present the network used in this project, in “MobileNetV2: Inverted Residuals and Linear Bottlenecks”.", "https://arxiv.org/abs/1801.04381"], ["Grad-CAM paper", "Selvaraju et al. present the heatmap method used in this project, in “Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization”.", "https://arxiv.org/abs/1610.02391"]]}
       ],
       media: [
-        ["media/smartqc_result.jpg", "The application marks a moldy slice as defective and logs each inspection."],
-        ["media/smartqc_heatmap_app.jpg", "The heatmap is shown beside the inspected photo."],
-        ["media/smartqc_web_demo.jpg", "The web demo shows its result for the sample photo."],
-        ["media/moldy_bread_slice.jpg", "This sample photo can be used in the web demo. Photo by Vincent van Zeijst, CC BY-SA 4.0, resized."],
-        ["media/confusion_matrix.jpg", "The confusion matrix covers 129 validation images."],
-        ["media/roc_curve.jpg", "The ROC curve was measured on the validation set."],
-        ["media/smartqc_training.jpg", "The training log covers 12 epochs."], ["media/smartqc_aihub.png", "Qualcomm AI Hub shows the finished compile job for the Snapdragon X Elite."],
-        ["media/smartqc_video.mp4", "This video demonstrates the project in 2 min 48 s.", "media/smartqc_video_cover.jpg"]
+        ["media/smartqc_result.jpg", "The application marks a moldy slice as defective. The list on the right records each inspection."],
+        ["media/smartqc_web_demo.jpg", "The web demo classifies the sample photo as defective."],
+        ["media/smartqc_video.mp4", "This video demonstrates the project in 2 min 48 s.", "media/smartqc_video_cover.jpg"],
+        ["media/confusion_matrix.jpg", "The confusion matrix covers all 129 validation photos, before the 31 copies were removed. One moldy slice was classified as good."],
+        ["media/smartqc_aihub.png", "Qualcomm AI Hub shows the finished compile job for the Snapdragon X Elite."]
       ]
     },
     {
       id: "cynlr-program-plan",
+      cover: "media/cover_cynlr.svg",
       title: "CynLr Engineering Program Management (EPM) Proof of Concept",
       subtitle: "Program plan for robotic track and grasp",
       type: "Product and program",
@@ -144,12 +151,16 @@ const SITE = {
           "The order of the plan comes from two facts. A robot cannot pick up an object unless it knows where the object is, so tracking must come before picking up. Tracking is reliable only when the camera measures positions correctly, so calibration must come before tracking.",
           "For this reason, I divided the program into two phases. Phase 1 shows that the robot can track an object, and Phase 2 adds picking it up.",
           "**Phase 1** needs an estimated 124 hours. The team first defines the experiment and confirms that the robot and conveyor are available. A vision engineer then sets up and calibrates the camera, which takes 28 hours. Developing the tracking is the largest step, with 40 hours. The tracking is then connected to the robot and tested, with 24 hours for each step.",
+          {show: ["media/cynlr_plan.jpg"]},
           "**Phase 2** needs an estimated 192 hours. The robot is placed on a rail so that it can move, which takes 60 hours to prepare and connect. Developing the pick-up needs another 60 hours. The gripper is then added and the full process is tested, with 32 hours for each step.",
+          {show: ["media/cynlr_phase2.jpg"]},
           "Each phase ends with a review at which the team decides to continue, to stop, or to revise the plan."],
         ["Planning method",
           "The work was divided into tasks small enough for one role. This gave 41 activities and 97 subtasks, all recorded in an [Asana plan](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx). They are grouped into 9 workstreams, which cover the two phases, hardware and integration, testing, outside suppliers, risks, program management, effort planning and the final review. The links between tasks were then recorded, both inside the project and with outside suppliers.",
+          {show: ["media/cynlr_dependencies.png"]},
           "The [effort was estimated](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx) by the skill required, across 31 sub-activities. Phase 2 accounts for almost a third of the total. A review was therefore placed before it, so that the larger effort begins only after tracking works reliably.",
-          "Progress is measured with 21 key performance indicators (KPIs). Of these, 13 are leading indicators, which give an early warning, such as the number of open blockers. The other 8 are lagging indicators, which show the final result, such as how often the robot picks up the object successfully."],
+          "Progress is measured with 21 key performance indicators (KPIs). Of these, 13 are leading indicators, which give an early warning, such as the number of open blockers. The other 8 are lagging indicators, which show the final result, such as how often the robot picks up the object successfully.",
+          {show: ["media/cynlr_kpis.png"]}],
         ["Risk assessment",
           "The plan defines a response for each main risk:",
           ["**Late parts.** Imported parts and outside manufacturing can take longer than planned. The team tracks lead times, moves independent work forward, and looks for a substitute.",
@@ -159,27 +170,27 @@ const SITE = {
            "**Limited tools and support.** Simulation cannot show every problem, and the robot software may need help from its manufacturer, FANUC. The team records what simulation cannot show and contacts FANUC as soon as access blocks the work."],
           "For safety, the emergency stop, safe zones and movement limits are checked before full testing."],
         ["Limitations",
-          "Owners, dates and KPI targets have not been assigned, because they must be agreed with the project team. The hours are first estimates and must be confirmed by each team lead."],
+          "Owners, dates and KPI targets have not been assigned, because they must be agreed with the project team. The hours are first estimates and must be confirmed by each team lead.",
+          {show: ["media/cynlr_dashboard.jpg"]}],
         ["Conclusion",
           "The plan shows that the step with the most risk, which is tracking here, should be proven before money and time are spent on the step that depends on it."]
       ],
       sections: [
         {title: "Effort estimation by workstream", under: "Planning method", bars: [["Phase 2: track and grasp", 192], ["Phase 1: track moving objects", 124], ["Hardware and integration", 80], ["Testing and validation", 64], ["External dependencies", 52], ["Program management", 40], ["Final review", 36], ["Risks and decisions", 16]], barUnit: "hours"},
         {title: "Terms", table: [["Term", "Definition"], ["Track", "To track means to follow a moving object and know its position."], ["Grasp", "To grasp means to pick up an object and hold it."], ["PoC", "A proof of concept is a small build that shows an idea can work."], ["RTU", "A rail transfer unit is a rail that moves the robot. It is also called the seventh axis."], ["End-of-arm tooling", "End-of-arm tooling is the part on the robot’s hand, such as a gripper."], ["Calibration", "Calibration makes the position measurements of the camera, conveyor and robot agree."], ["KPI", "A key performance indicator is a number that shows progress."], ["Leading and lagging", "Leading indicators give an early warning. Lagging indicators show the final result."], ["Review gate", "A review gate is a meeting that decides go, no-go or revise."], ["Person-hour", "A person-hour is one person working for one hour."]]},
-        {title: "Source files and references", files: [["Report", "The report presents the full plan in 12 pages.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Asana export", "The export contains all tasks and subtasks.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "The workbook contains the hours by activity and all 21 KPIs.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
+        {title: "Source files and references", files: [["Report", "The report presents the full plan in 12 pages.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Repository", "The repository contains the code and the project files.", "https://github.com/samaythakur/CynLr-EPM-PoC"], ["Asana export", "The export contains all tasks and subtasks.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "The workbook contains the hours by activity and all 21 KPIs.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
       ],
       media: [
-        ["media/cynlr_plan.jpg", "Phase 1 of the plan is shown in Asana, with the number of subtasks beside each activity."],
-        ["media/cynlr_phase2.jpg", "This view shows the Phase 2 activities."],
-        ["media/asana_overview.png", "This view shows the nine workstreams."],
-        ["media/cynlr_dependencies.png", "This view shows the external dependencies."],
-        ["media/cynlr_effort.png", "This view shows the resource and effort planning."],
-        ["media/cynlr_kpis.png", "This view shows the program management tasks, with the KPI and progress-balancing subtasks."],
+        ["media/cynlr_plan.jpg", "Phase 1 is shown in Asana, with the number of subtasks beside each activity."],
+        ["media/cynlr_phase2.jpg", "Phase 2 adds the rail, the gripper and the pick-up tests."],
+        ["media/cynlr_dependencies.png", "The external dependencies are recorded in the Asana plan."],
+        ["media/cynlr_kpis.png", "The program management tasks include the definition of the KPIs."],
         ["media/cynlr_dashboard.jpg", "The Asana dashboard shows all 138 tasks as incomplete, because this was a plan and not a program that was carried out."]
       ]
     },
     {
       id: "product-space-growth",
+      cover: "media/cover_product_space.svg",
       title: "Product Space Interview Growth Strategy",
       subtitle: "Product strategy proposal",
       type: "Product and program",
@@ -205,6 +216,7 @@ const SITE = {
           "Free interviews are widely available, so producing more videos would not solve this problem. The proposal examines a different question: what would give a learner a reason to come back the following week?"],
         ["Approach",
           "Learners return to a product when it helps them improve and makes that improvement visible. Watching a video does not show progress, but practice does. The interview should therefore be the start of practice, not the end.",
+          {show: ["media/product_space_loop_thumb.jpg"]},
           "Final-year students and career switchers were selected as the first group, because their interviews are close and they need to practice now."],
         ["Proposed strategy",
           "The strategy has three product bets:",
@@ -219,7 +231,8 @@ const SITE = {
         ["Experimental design",
           "Each feature would be released to one group and compared with a control group that does not receive it. Without a control group, an improvement could come from learners who were already motivated.",
           "Each of the 5 experiments has a rule that is set before it begins. For example, the practice question would be kept only if 20% of viewers begin it and seven-day return improves. The shelf of interviews for each role would be kept only if interview opens rise by 20% within seven days.",
-          "The complete plan covers 90 days, in which the team measures, launches, and then expands the features that work."],
+          "The complete plan covers 90 days, in which the team measures, launches, and then expands the features that work.",
+          {show: ["media/product_space_metrics.jpg", "media/product_space_experiments.jpg", "media/product_space_plan.jpg"]}],
         ["Limitations",
           "The proposal was written without company data and without learner interviews. The causes and targets are therefore assumptions, and the first month of the plan is used to test them.",
           "The strategy also has risks. There may not be enough guests, so the plan begins with past learners and offers them ready-made clips. Quality may fall as more interviews are made, so ratings are reviewed every month. Free interviews may reduce course sales, so feedback and progress tracking need a sign-up or a paid plan."],
@@ -230,10 +243,16 @@ const SITE = {
         {title: "Terms", table: [["Term", "Definition"], ["North Star metric", "The North Star metric is the one number that best shows the value users receive."], ["RICE", "RICE ranks ideas by reach, impact, confidence and effort."], ["A/B test", "An A/B test shows two versions to two groups and compares the results."], ["Holdout group", "A holdout group does not get the change, which allows a fair comparison."], ["Retention", "Retention is the share of users who come back."], ["Guardrail", "A guardrail is a number that must not get worse while another improves."], ["Jobs-to-be-Done", "Jobs-to-be-Done is a framework that describes what a user is trying to achieve."]]},
         {title: "Source files and references", files: [["Proposal", "The proposal has 7 pages and gives the complete reasoning.", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["Notes", "The notes give a short explanation of each section.", "https://github.com/samaythakur/Product-Space-Interview-Growth-Strategy"]]}
       ],
-      media: [["media/product_space_summary.jpg", "Page 1 presents the thesis, bets and likely causes."], ["media/product_space_loop.jpg", "Page 3 presents the channels and the learner loop."], ["media/product_space_metrics.jpg", "Page 5 presents the content loop and metrics."], ["media/product_space_experiments.jpg", "Page 6 presents the priorities and experiments."], ["media/product_space_plan.jpg", "Page 7 presents the 90-day plan, costs and risks."]]
+      media: [
+        ["media/product_space_loop_thumb.jpg", "In the learning loop, each interview leads to practice and then to the next interview."],
+        ["media/product_space_metrics.jpg", "Page 5: content loop and metrics."],
+        ["media/product_space_experiments.jpg", "Page 6: priorities and experiments."],
+        ["media/product_space_plan.jpg", "Page 7: 90-day plan, costs and risks."]
+      ]
     },
     {
       id: "nifty-50-prediction",
+      cover: "media/cover_nifty.svg",
       thumb: "media/stock_thumb.jpg", // smaller picture for the homepage card
       title: "Stock Market Price Prediction & Analysis Using Python",
       subtitle: "Next-day NIFTY 50 forecasting with an LSTM",
@@ -253,7 +272,7 @@ const SITE = {
         ["Introduction",
           "The NIFTY 50 is an index of 50 large companies on India’s National Stock Exchange. This study tests whether a neural network can predict its next closing price from six years of past prices.",
           "The model had an average price error of 1.62%, which appears low. However, it predicted the direction of the movement correctly on only 52% of the days, and a simple baseline had a lower error. The study explains why both of these measures matter.",
-          "It was conducted by a team of two as a course project. I collected the data, wrote the code, trained the model and prepared the [report](https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf). The complete code and its output are in the [project notebook](https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Demonstration.ipynb)."],
+          "It was conducted by a team of two as a course project. I collected the data, wrote the code, trained the model and prepared the [report](https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf)."],
         ["Research question",
           "The study asks whether the next day’s closing price can be predicted from past prices alone.",
           "Prices come in order, and that order may contain a pattern. However, each day’s price is usually close to the previous one, so a small error is easy to obtain and proves little about the model. A useful model must do better than the assumption that tomorrow’s price equals today’s. This assumption is called the naive baseline."],
@@ -262,10 +281,12 @@ const SITE = {
           "The network has two LSTM layers. The first, with 128 units, reads the days in order, and the second, with 64 units, turns them into one summary. Two smaller layers then produce the predicted price. After each LSTM layer, 20% of the units are switched off at random during training, which helps to prevent the model from memorizing the data. In total, the network learns 118,081 values from 1,094 training examples."],
         ["Methodology",
           "The dataset contains 1,477 trading days from January 2019 to December 2024. It was checked for missing values and duplicates, and none were found. Common indicators, such as 20-day and 50-day averages, were added to study the data, which left 1,428 days.",
+          {show: ["media/image1.jpg"]},
           "The closing prices were scaled to between 0 and 1. The model reads 60 days of closing prices and predicts the next day. Training could run for up to 50 rounds, and it stopped early when the result no longer improved.",
           "The data was divided by date and not at random, because a random split would have let the model see the future. The model was trained on the earliest 80% of the data and tested on the most recent 274 days."],
         ["Results",
           "The mean absolute percentage error on the test period was 1.62%, or about 383 index points. The model predicted 52% of the upward or downward movements correctly, which is close to a coin toss.",
+          {show: ["media/result.jpg"]},
           "The model also had an R² of 0.91. This value shows how much of the movement a model explains, where 1 is perfect. It appears strong for the same reason as the low error: each day’s price is close to the one before it.",
           "The error of the naive baseline was about 0.7%, estimated from the test chart. The baseline therefore had less than half the error of the model."],
         ["Discussion",
@@ -280,12 +301,16 @@ const SITE = {
       ],
       sections: [
         {title: "Terms", table: [["Term", "Definition"], ["NIFTY 50", "The NIFTY 50 is an index of 50 large companies on India’s National Stock Exchange."], ["LSTM", "Long short-term memory is a type of neural network for data in sequence."], ["MAPE", "Mean absolute percentage error is the average error as a percentage."], ["RMSE", "Root mean squared error is an average error that gives more weight to large errors."], ["R²", "R² shows how much of the movement the model explains, where 1 is perfect."], ["Baseline", "A baseline is the simplest prediction that a model must beat."], ["Data leakage", "Data leakage happens when information from the test period enters the training."]]},
-        {title: "Source files and references", files: [["Notebook", "The notebook contains all the code and outputs from start to finish.", "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Demonstration.ipynb"], ["Report", "This is the written course report.", "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf"], ["LSTM paper", "Hochreiter and Schmidhuber (1997) present the network used in this project, in “Long Short-Term Memory”, Neural Computation 9(8), pages 1735 to 1780.", "https://doi.org/10.1162/neco.1997.9.8.1735"]]}
+        {title: "Source files and references", files: [["Report", "This is the written course report.", "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf"], ["Repository", "The repository contains the code and the project files.", "https://github.com/samaythakur/Stock-Market-Price-Prediction-and-Analysis-Using-Python"], ["LSTM paper", "Hochreiter and Schmidhuber (1997) present the network used in this project, in “Long Short-Term Memory”, Neural Computation 9(8), pages 1735 to 1780.", "https://doi.org/10.1162/neco.1997.9.8.1735"]]}
       ],
-      media: [["media/result.jpg", "The chart compares the actual and predicted price, with the training loss."], ["media/image2.jpg", "The charts show moving averages and Bollinger Bands. The sector chart uses hand-entered figures."], ["media/image1.jpg", "The charts show feature correlation and daily returns."]]
+      media: [
+        ["media/image1.jpg", "The charts show how the inputs are related and how the daily returns are distributed."],
+        ["media/result.jpg", "The left chart compares the actual and predicted price. The right chart shows the training loss."]
+      ]
     },
     {
       id: "thermal-power-plant-plc",
+      cover: "media/cover_plc.svg",
       thumb: "media/plc_ladder_1.png",
       title: "Automation of Thermal Power Plant Using PLC Ladder Logic",
       subtitle: "Safe startup and shutdown sequence",
@@ -312,9 +337,11 @@ const SITE = {
         ["System design",
           "A PLC was used because it is built for heat, dust and vibration, and it repeats the same sequence every time. When the operator presses Start, a control relay switches on and stays on. The first fan starts, and a 5-second timer runs before the next machine starts. A fixed interval was selected, because it is simple to test and explain. The complete sequence is shown below.",
           "The program is written in ladder logic, a programming style that looks like an electrical diagram. Each line is called a rung. The first rung holds the Start and Stop buttons. After it, each machine except the last has one rung that switches it on and one that starts its timer. The final rung resets the timers when the control relay is off.",
+          {show: ["media/plc_sequence.png", "media/plc_ladder_1.png"]},
           "Every machine depends on the same control relay. When Stop is pressed, the relay switches off, all nine machines stop together, and the timers return to zero. The next start begins again from the first fan."],
         ["Results",
-          "The program has 19 rungs and 8 timers, and a complete startup takes about 40 seconds. It was developed as a course project and has not been connected to a physical plant."],
+          "The program has 19 rungs and 8 timers, and a complete startup takes about 40 seconds. It was developed as a course project and has not been connected to a physical plant.",
+          {show: ["media/plc_video.mp4"]}],
         ["Limitations and future work",
           "The sequence is controlled by time and does not check the machines. If a machine fails to start, the program continues to the next one. If the wire to the Stop button breaks, the program would not detect the fault. After a power failure, everything stays off until Start is pressed again, which is the safe behavior.",
           "The order is also simplified. In a real plant, cooling water runs before steam reaches the turbine, and the coal supply is ready before the burner needs it.",
@@ -327,10 +354,15 @@ const SITE = {
         {title: "Terms", table: [["Term", "Definition"], ["PLC", "A programmable logic controller is a strong industrial computer that controls machines."], ["Ladder logic", "Ladder logic is a programming style that looks like an electrical relay diagram."], ["Rung", "A rung is one line of ladder logic, with a condition and an action."], ["TON", "An on-delay timer waits for a set time and then gives a signal."], ["Latch, or seal-in", "A latch keeps a signal on after the button is released."], ["Induced and forced draft fans", "The induced draft fan pulls gases out of the furnace, and the forced draft fan pushes fresh air in."], ["Interlock", "An interlock is a rule that blocks an action until it is safe."], ["Normally closed button", "A normally closed button sends a signal until it is pressed."]]},
         {title: "Source files and references", files: [["Report", "The report lists every rung, timer and address.", "https://github.com/samaythakur/Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"], ["Repository", "The repository contains the report and the walkthrough video.", "https://github.com/samaythakur/Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"]]}
       ],
-      media: [["media/plc_sequence.png", "The figure shows the startup sequence."], ["media/plc_ladder_1.png", "The ladder logic is shown for rungs 0 to 7."], ["media/plc_ladder_2.png", "The ladder logic is shown for rungs 8 to 18."], ["media/plc_video.mp4", "This video explains the program in 3 min 35 s.", "media/plc_video_cover.jpg"]]
+      media: [
+        ["media/plc_sequence.png", "Startup sequence"],
+        ["media/plc_ladder_1.png", "Ladder logic, rungs 0 to 7"],
+        ["media/plc_video.mp4", "This video explains the program in 3 min 35 s.", "media/plc_video_cover.jpg"]
+      ]
     },
     {
       id: "bread-quality-indicator",
+      cover: "media/cover_bread.svg",
       title: "AI-Based Bread Quality Indicator System",
       subtitle: "Gas sensing and camera AI on low-cost hardware",
       type: "Hardware",
@@ -357,16 +389,20 @@ const SITE = {
           "Either sign is enough to mark the bread as spoiled, because missing spoiled food is a more serious error than a false alarm."],
         ["System design",
           "The system uses an ESP32-CAM, a small, low-cost board with Wi-Fi and a camera. The board reads an MQ-135 gas sensor about ten times a second. It is programmed to switch on a red light and a buzzer when gas is detected. This check runs on the board, so it does not depend on the laptop or the Wi-Fi connection.",
-          "Every five seconds, the board also sends a photo to a laptop over Wi-Fi. The laptop resizes the photo to 128 × 128 pixels, and the model classifies it as fresh or moldy. The [model and its server](https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Software%20Implementation/Bread%20CNN%20Code.py) run on the laptop because the board does not have enough memory. A web page asks for both results every two seconds, shows the live video, and displays the final decision."],
+          {show: ["media/bread_camera.jpg", "media/bread_gas_sensor.jpg", "media/at_work.jpg"]},
+          "Every five seconds, the board also sends a photo to a laptop over Wi-Fi. The laptop resizes the photo to 128 × 128 pixels, and the model classifies it as fresh or moldy. The model and its server run on the laptop because the board does not have enough memory. A web page asks for both results every two seconds, shows the live video, and displays the final decision.",
+          {show: ["media/bread-quality-indicator.jpg"]}],
         ["Model training",
           "The image model is based on [MobileNetV2](https://arxiv.org/abs/1801.04381), which has already learned from general images. Only a small new part was trained on photos of bread. The photos come from a public dataset on Kaggle, which has 297 fresh and 352 moldy photos. They were divided into 80% for training and 20% for validation, and training stopped after 12 rounds, when the result no longer improved.",
           "The highest validation accuracy was about 93%, read from the training graph. A later review found that some photos appear more than once in the dataset, so a result on it would be overestimated.",
+          {show: ["media/bread_training.jpg"]},
           "The device uses a limit of 0.25 for mold, instead of the usual 0.5. This catches more mold but gives more false alarms."],
         ["Fault analysis",
           "In one test, the model classified the bread as moldy, but the event log ended with “FRESH”. The board was resetting the final result whenever the gas reading was normal.",
           "The web page now makes the final decision from both signals, and the log in the later demonstration ends with “SPOILED”."],
         ["Results",
-          "In the recorded demonstrations, the model classified the test slice as moldy and the web page displayed “SPOILED”. The gas sensor reported “FRESH” in the same recordings, so they show only the camera raising an alert."],
+          "In the recorded demonstrations, the model classified the test slice as moldy and the web page displayed “SPOILED”. The gas sensor reported “FRESH” in the same recordings, so they show only the camera raising an alert.",
+          {show: ["media/bread_video.mp4"]}],
         ["Limitations and future work",
           "When the camera detects mold but the sensor detects no gas, the result appears on the web page, but the buzzer remains silent and the green light stays on. When gas is detected, the code waits about four seconds after the red light before the buzzer starts, and nothing else is checked in that time.",
           "The sensor gives only a yes or no signal, so it cannot show how spoiled the bread is. Other odors can cause a false alarm, and the image result depends on the lighting and the position of the camera.",
@@ -376,12 +412,20 @@ const SITE = {
       ],
       sections: [
         {title: "Terms", table: [["Term", "Definition"], ["ESP32-CAM", "The ESP32-CAM is a small, low-cost board with Wi-Fi and a camera."], ["MQ-135", "The MQ-135 is a gas sensor that reacts to gases such as ammonia."], ["Flask", "Flask is a small Python tool for building web servers."], ["HTTP POST", "HTTP POST is a way for one device to send data to another over a network."], ["Frozen layers", "Frozen layers are the parts of a pretrained model that stay unchanged during training."], ["Validation", "Validation checks a model during training on photos that were kept aside."], ["GPIO", "General-purpose input/output pins read signals or switch devices."]]},
-        {title: "Source files and references", files: [["Report", "The report explains the design, wiring and code.", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Report%20%26%20PPT/Report.pdf"], ["Image model and server", "This folder contains the training code and the Flask server.", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Software%20Implementation/Bread%20CNN%20Code.py"], ["Repository", "The repository contains the dataset, hardware photos and demo videos.", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System"], ["MobileNetV2 paper", "Sandler et al. (2018) present the network used in this project, in “MobileNetV2: Inverted Residuals and Linear Bottlenecks”.", "https://arxiv.org/abs/1801.04381"]]}
+        {title: "Source files and references", files: [["Report", "The report explains the design, wiring and code.", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System/blob/main/Report%20%26%20PPT/Report.pdf"], ["Repository", "The repository contains the dataset, hardware photos and demo videos.", "https://github.com/samaythakur/AI-Based-Bread-Quality-Indicator-System"], ["MobileNetV2 paper", "Sandler et al. (2018) present the network used in this project, in “MobileNetV2: Inverted Residuals and Linear Bottlenecks”.", "https://arxiv.org/abs/1801.04381"]]}
       ],
-      media: [["media/bread-quality-indicator.jpg", "The full setup is shown on the test board."], ["media/at_work.jpg", "The camera is held while the prototype is wired."], ["media/bread_camera.jpg", "This is the ESP32-CAM module."], ["media/bread_gas_sensor.jpg", "This is the MQ-135 gas sensor."], ["media/bread_training.jpg", "The training graph shows accuracy and loss over 12 rounds."], ["media/bread_video.mp4", "In this 10 s demo, the model says moldy and the page shows spoiled.", "media/bread_video_cover.jpg"]]
+      media: [
+        ["media/bread_camera.jpg", "ESP32-CAM board"],
+        ["media/bread_gas_sensor.jpg", "MQ-135 gas sensor"],
+        ["media/at_work.jpg", "Wiring the prototype"],
+        ["media/bread-quality-indicator.jpg", "The full setup is shown on the test board."],
+        ["media/bread_training.jpg", "The training graph shows accuracy and loss over 12 rounds."],
+        ["media/bread_video.mp4", "In this 10 s demo, the model says moldy and the page shows spoiled.", "media/bread_video_cover.jpg"]
+      ]
     },
     {
       id: "water-level-control",
+      cover: "media/cover_water.svg",
       title: "Automatic Water Level Control System",
       subtitle: "Embedded sensing and pump control",
       type: "Hardware",
@@ -411,9 +455,11 @@ const SITE = {
            "**Between 20 and 50 cm.** The previous state does not change.",
            "**50 cm or more.** The tank is treated as empty. The code sends the signal to run the pump and sounds a 1-second tone."],
           "Two limits were used for a reason. With a single limit, small waves would switch the pump on and off again and again. The use of separate on and off points is called hysteresis.",
-          "An Arduino Uno was sufficient, because the task only reads one sensor and switches a few signals. Pins 2 and 3 connect the sensor, pin 5 connects the buzzer, and pins 7, 8 and 9 carry the output signals. The measurement repeats after a pause of 10 milliseconds."],
+          "An Arduino Uno was sufficient, because the task only reads one sensor and switches a few signals. Pins 2 and 3 connect the sensor, pin 5 connects the buzzer, and pins 7, 8 and 9 carry the output signals. The measurement repeats after a pause of 10 milliseconds.",
+          {show: ["media/water-level-control.jpg"]}],
         ["Results",
-          "The prototype responded correctly at both limits in a bench test that used a card in place of the water surface. The individual readings were not recorded, so the accuracy cannot be stated."],
+          "The prototype responded correctly at both limits in a bench test that used a card in place of the water surface. The individual readings were not recorded, so the accuracy cannot be stated.",
+          {show: ["media/water_video.mp4"]}],
         ["Limitations and future work",
           "Sensors of this type often cannot measure distances below 20 to 25 cm, so the “full” limit lies too close to the sensor. If the sensor is disconnected, the reading is probably zero, and the code would treat the tank as full without a warning. Each decision uses only one reading, so a single wrong echo can switch the pump.",
           "There is no sensor on the supply side, so the pump would run dry if the supply is empty. The speed of sound also changes with temperature, and a change of 10 °C moves the reading by about 2%.",
@@ -425,10 +471,14 @@ const SITE = {
         {title: "Terms", table: [["Term", "Definition"], ["CPS", "A cyber-physical system is software that senses and controls physical processes."], ["IoT", "The Internet of Things means everyday devices connected to a network."], ["Arduino Uno", "The Arduino Uno is a small board that runs one program continuously."], ["Ultrasonic", "Ultrasonic sound is above the range of human hearing."], ["Hysteresis", "Hysteresis uses separate on and off points, so that a switch does not change repeatedly."], ["Dry running", "Dry running means that a pump runs with no water, which can damage it."], ["Blind zone", "The blind zone is the space right in front of a sensor where it cannot measure."]]},
         {title: "Source files and references", files: [["Report", "The report explains the components, working principle and safety.", "https://github.com/samaythakur/Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"], ["Repository", "The repository contains hardware photos and the demo video that shows the code.", "https://github.com/samaythakur/Automatic-Water-Level-Control-System"]]}
       ],
-      media: [["media/water-level-control.jpg", "The Arduino, sensor and pump are shown on the bench."], ["media/water_code.jpg", "The Arduino code treats 20 cm or less as full and 50 cm or more as empty."], ["media/water_test.jpg", "In the bench test, a card takes the place of the water."], ["media/water_video.mp4", "This video shows the bench test in 43 s.", "media/water_video_cover.jpg"]]
+      media: [
+        ["media/water-level-control.jpg", "The Arduino, sensor and pump are shown on the bench."],
+        ["media/water_video.mp4", "This video shows the bench test in 43 s.", "media/water_video_cover.jpg"]
+      ]
     },
     {
       id: "tic-tac-toe", // name of the first section. Without this line it is "Abstract"
+      cover: "media/cover_tic_tac_toe.svg",
       title: "Tic-Tac-Toe",
       subtitle: "A small desktop game in Python",
       type: "Software",
@@ -445,7 +495,7 @@ const SITE = {
       ],
       essay: [
         ["Introduction",
-          "This project is a two-player Tic-Tac-Toe game for the desktop, developed in Python with Tkinter. The program checks each move, detects wins and draws, and resets automatically after every round. The [complete source code](https://github.com/samaythakur/Tic-Tac-Toe/blob/main/Software%20Implementation/Tic%20Tac%20Toe.py) is available on GitHub."],
+          "This project is a two-player Tic-Tac-Toe game for the desktop, developed in Python with Tkinter. The program checks each move, detects wins and draws, and resets automatically after every round."],
         ["Objective",
           "The aim was to learn how a desktop application responds to user actions, such as mouse clicks."],
         ["Approach",
@@ -453,15 +503,18 @@ const SITE = {
         ["Program design",
           "I used Tkinter because it comes with Python and makes simple windows and buttons. The game data was kept separate from the screen, so that the rules are easy to check.",
           "The game begins with an empty board, and X plays first. When a player selects a square, the program first checks whether it is empty. If it is already filled, nothing happens. Otherwise, the program records the move, displays it, and checks the eight winning lines: three rows, three columns and two diagonals.",
+          {show: ["media/tic_tac_toe.png"]},
           "A win is checked before a draw, because the final move can complete a line and fill the board at the same time. If the game continues, the turn passes to the other player."],
         ["Limitations and future work",
           "The game needs two players and does not keep a score between rounds. Planned extensions are a computer opponent, a score record, and automated tests for wins and draws."]
       ],
       sections: [
         {title: "Terms", table: [["Term", "Definition"], ["Tkinter", "Tkinter is the tool for windows and buttons that comes with Python."], ["Event", "An event is an action to which the program responds, such as a click."], ["State", "The state is the information held by the program, which is the board and the current player."], ["Minimax", "Minimax is a method that looks ahead at every possible move. It is useful for a computer opponent."]]},
-        {title: "Source files and references", files: [["Source code", "The file contains the full game.", "https://github.com/samaythakur/Tic-Tac-Toe/blob/main/Software%20Implementation/Tic%20Tac%20Toe.py"]]}
+        {title: "Source files and references", files: [["Repository", "The repository contains the full game.", "https://github.com/samaythakur/Tic-Tac-Toe"]]}
       ],
-      media: [["media/tic_tac_toe.png", "The picture shows a game in progress."]]
+      media: [
+        ["media/tic_tac_toe.png", "A game in progress."]
+      ]
     }
   ],
 

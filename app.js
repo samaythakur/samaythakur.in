@@ -50,31 +50,31 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
  ${s.flow?`<ol class="flow">${s.flow.map(f=>`<li><b>${e(f[0])}</b><span>${e(f[1])}</span></li>`).join('')}</ol>`:''}${s.qa?`<div class="qa">${s.qa.map(q=>`<details><summary>${e(q[0])}</summary><p>${e(q[1])}</p></details>`).join('')}</div>`:''}${s.files?`<ul class="files">${s.files.map(f=>`<li><a href="${e(f[2])}">${e(f[0])}</a><span>${e(f[1])}</span></li>`).join('')}</ul>`:''}
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table role="table"${s.even?' class="even"':''}><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
-let open=null,watch=null;
+let open=null,watch=null,past=null;
 // A project written as one continuous explanation: contents on the left, text in the middle, project facts beside it
 const say=t=>e(t).replace(/\[([^\]]+)\]\(((?:https:|#|media\/)[^)\s]+)\)/g,(m,w,u)=>`<a href="${u}"${u.startsWith('media/')?' download':''}>${w}</a>`).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+// Pictures and videos stand in the text, beside the paragraph they belong to
+const figure=(p,src)=>{if(src==='compare')return `<figure>${lens(p)}<figcaption>${e(p.compare[2])}</figcaption></figure>`;
+ const m=p.media.find(m=>m[0]===src),i=pics(p).indexOf(m),z=(typeof PICTURES==='object'&&PICTURES[isVid(m)?m[2]:src])||[16,9];
+ return `<figure style="--r:${(z[0]/z[1]).toFixed(3)};--w:${z[0]>16?z[0]:1200}px">${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:`<button class="shot" data-i="${i}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],'(min-width:801px) 760px, 94vw')}</button>`}<figcaption>${e(m[1])}</figcaption></figure>`};
+const piece=(p,t)=>Array.isArray(t)?`<ul class="points">${t.map(y=>`<li>${say(y)}</li>`).join('')}</ul>`:t.show?`<div class="figs${t.show.length>1?' row-of':''}">${t.show.map(x=>figure(p,x)).join('')}</div>`:`<p>${say(t)}</p>`;
 const article=p=>{const own=p.sections.filter(s=>!s.under),
-  parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>Array.isArray(t)?`<ul class="points">${t.map(y=>`<li>${say(y)}</li>`).join('')}</ul>`:`<p>${say(t)}</p>`).join('')+p.sections.filter(s=>s.under===x[0]).map(s=>sec(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
+  parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>piece(p,t)).join('')+p.sections.filter(s=>s.under===x[0]).map(s=>sec(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
  return `<div class="article"><nav aria-label="Contents"><ol>${parts.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></nav>
  <div class="prose">${parts.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x[1]}</section>`).join('')}</div>
  <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`};
-const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p);
- const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'',m===top)}</button>`;
- const media=p.media.filter(m=>m!==top);
- const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
- const ch=[['Project explanation',article(p)],[media.some(isVid)?'Figures and video':'Figures',gallery]].filter(c=>c[1]);
- $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
- <div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
- <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
- <div class="show">${p.compare?`<figure class="cover">${lens(p)}<figcaption>${e(p.compare[2])}</figcaption></figure>`:top?`<figure class="cover">${shot(top)}<figcaption>${e(top[1])}</figcaption></figure>`:p.diagram?`<figure class="cover"><div class="shot">${img(p.thumb,'The six-step learning loop: discover, watch, practise, compare, track, ask')}</div><figcaption>The figure shows the learning loop from the proposal.</figcaption></figure>`:''}${facts(p)}</div></div>
- ${ch.map((c,i)=>`<section class="chapter" id="sec${i}" aria-labelledby="ch${i}"><div class="wrap"><div class="top2"><h2 id="ch${i}">${c[0]}</h2></div>${c[1]}</div></section>`).join('')}
+// A project page: the cover with its own drawing, three numbers, then the explanation
+const page=p=>{open=p;const n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p);
+ $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><a class="btn main" href="${e(l[1])}">${e(l[0])}</a></div></nav>
+ <header class="front">${p.cover?`<img class="art" src="${e(p.cover)}" alt="" fetchpriority="high">`:''}<div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
+ <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div></div></header>
+ <div class="wrap numbers">${facts(p)}</div>
+ <section class="chapter" id="sec0" aria-labelledby="ch0"><div class="wrap"><div class="top2"><h2 id="ch0">Project explanation</h2></div>${article(p)}</div></section>
  <nav class="wrap" aria-label="More projects">${b?`<div class="turn">${[['Previous',b],['Next',n]].map(([w,x])=>`<div class="next"><div><span class="soft">${w} project</span><p>${e(x.title)}</p></div><a class="btn${w=='Next'?' main':''}" href="#${e(x.id)}" aria-label="View project: ${e(x.title)}">View project</a></div>`).join('')}</div>`:`<div class="next"><div><span class="soft">Next project</span><p>${e(n.title)}</p></div><div class="row"><a class="btn main" href="#${e(n.id)}" aria-label="View project: ${e(n.title)}">View project</a><a class="btn" href="#projects">All projects</a></div></div>`}</nav>`;
- watch?.disconnect();const tabs=[...$('case').querySelectorAll('.tabs button')],bar=$('case').querySelector('.tabs');
- watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting){const t=tabs[+y.target.id.slice(3)];tabs.forEach(b=>b===t?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));bar.scrollTo({left:t.offsetLeft-bar.offsetLeft-16})}}),{rootMargin:'-25% 0px -70%'});
- $('case').querySelectorAll('.chapter').forEach(s=>watch.observe(s));
- const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose>section')];
+ past?.disconnect();past=new IntersectionObserver(([x])=>$('case').querySelector('.local')?.classList.toggle('on',!x.isIntersecting&&x.boundingClientRect.top<0));past.observe($('case').querySelector('.front'));
+ watch?.disconnect();const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose>section')];
  keys.forEach((b,i)=>b.onclick=()=>parts[i].scrollIntoView());
- if(parts.length){const w=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting)keys.forEach((b,i)=>parts[i]===y.target?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-20% 0px -75%'});parts.forEach(s=>w.observe(s))}};
+ if(parts.length){watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting)keys.forEach((b,i)=>parts[i]===y.target?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-20% 0px -75%'});parts.forEach(s=>watch.observe(s))}};
 
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];
 const mark=id=>links.forEach(l=>l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
@@ -123,10 +123,9 @@ const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)ma
 // Image viewer
 let cur=[],at=0;
 const show=i=>{at=(i+cur.length)%cur.length;$('big').src=cur[at][0];$('big').alt=$('cap').textContent=cur[at][1];$('prev').hidden=$('next').hidden=cur.length<2};
-$('case').onclick=v=>{const s=v.target.closest('.shot'),t=v.target.closest('[data-s]');
+$('case').onclick=v=>{const s=v.target.closest('.shot');
  const k=v.target.closest('.play');if(k){const f=k.previousElementSibling;k.hidden=true;f.focus({preventScroll:true});f.play().catch(()=>{k.hidden=false})}
- if(s){cur=pics(open);show(+s.dataset.i);pop($('box'))}
- if(t)$('sec'+t.dataset.s).scrollIntoView()};
+ if(s){cur=pics(open);show(+s.dataset.i);pop($('box'))}};
 $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('shut').onclick=()=>$('box').close();
 $('box').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};
 
