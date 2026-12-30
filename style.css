@@ -371,3 +371,7 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 @media(min-width:601px) and (min-height:481px) and (max-height:780px){#peek .whole img{max-height:clamp(96px,100dvh - 454px,42dvh)}#peek .in{padding-block:20px 0;gap:12px}#peek .acts{position:sticky;bottom:0;background:var(--bg);padding-block:8px 20px}}
 /* About: each sentence on one line on computers; narrower screens fill the line before moving down */
 .cols #about p{text-wrap:pretty}@media(min-width:1100px){.cols #about p{font-size:min(24px,1.75vw)}}
+/* Phones show the computer layout: keep the browser from enlarging some paragraphs on its own */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Small project cards: a quiet link, so red marks only the main buttons */
+#rest .card .more,#rest .card:hover .more{background:none;color:var(--ink);padding:0;min-height:44px;border-radius:0;justify-self:start;width:max-content;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#rest .card:hover .more{text-decoration-thickness:2px;color:var(--button)}#rest .card{padding-bottom:12px}#rest .card .more{margin-top:8px}

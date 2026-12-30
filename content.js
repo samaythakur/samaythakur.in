@@ -34,11 +34,6 @@ const SITE = {
   // Your photo at the top: put a new one in the "media" folder and change the file name here
   photo: ["media/samay_thakur.webp", "Samay Thakur"],
   // [label, main line, second line]
-  quickFacts: [
-    ["Studying", "Bachelor of Engineering (B.E.) in Electronics and Instrumentation Engineering", "M.S. Ramaiah Institute of Technology"],
-    ["Interested in", "Product Management, Program Management and Artificial Intelligence", ""],
-    ["Based in", "Bengaluru, Karnataka, India", ""]
-  ],
   email: "samaythakur999@gmail.com",
   location: "Bengaluru, India",
   resume: "https://drive.google.com/file/d/1dLAncsIqZOieRxDnlTVM34cvk6quA7js/view",
