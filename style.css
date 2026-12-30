@@ -424,3 +424,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:3600px){:root{--w:2.8}}
 /* The sentence under Skills may use two lines on narrow windows */
 #skills .txt{white-space:normal}
+/* The two large project boxes on computers: same height, and pictures of the same size and shape */
+@media(min-width:1100px){
+#feat{grid-auto-rows:1fr}
+.tile,.tile:nth-child(odd){grid-template-columns:minmax(0,1fr) 440px;align-items:center}.tile:nth-child(even){grid-template-columns:440px minmax(0,1fr)}
+.tile .say{padding:18px 32px;gap:10px}.tile:nth-child(even) .say{padding-left:12px}
+.try,.tile .pic,.tile:nth-child(even) .pic{padding:18px}
+.try .lens,.tile .pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.tile .pic img{object-position:left top}
+.tile .say>p,.tile .res{max-width:62ch}.tile h3{text-wrap:balance}
+}

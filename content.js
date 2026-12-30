@@ -54,7 +54,7 @@ const SITE = {
       summary: "SmartQC is an offline Windows application that uses computer vision to detect mold on bread. It highlights the area behind each decision and sends uncertain cases to a person.",
       result: "The model classified 97 of 98 validation photos correctly, including all 40 fresh slices.",
       // Drag-to-compare picture at the top of the page: before, after, caption
-      compare: ["media/hero_photo.webp", "media/hero_heatmap.webp", "Drag the handle to see what SmartQC looked at. Red marks the area the model relied on most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
+      compare: ["media/hero_photo.webp", "media/hero_heatmap.webp", "Drag the handle. Red marks the area the model used most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September – October 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
       links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo (may need waking up first)", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo for the demo", "media/moldy_bread_slice.jpg"]],
       facts: [["99.0%", "accuracy on 98 validation photos"], ["40 of 40", "fresh slices classified correctly"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
