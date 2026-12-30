@@ -59,7 +59,7 @@ const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
  // The first diagram sits under the story. Everything else is there for people who want to check more.
  const flow=p.sections.find(s=>s.flow);
- const ch=[[p.opening||'Abstract',`<p class="short">${e(p.short)}</p><dl class="sheet">${[p.brief[1],...p.info].map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
+ const ch=[[p.opening||'Abstract',`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
   ['Methodology and results',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>${flow&&!p.diagram?sec({...flow,title:flow.title},' solo'):''}`],
   [media.some(isVid)?'Figures and video':'Figures',gallery],
   ['Supplementary details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);

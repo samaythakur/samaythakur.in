@@ -433,3 +433,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .try .lens,.tile .pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.tile .pic img{object-position:left top}
 .tile .say>p,.tile .res{max-width:62ch}.tile h3{text-wrap:balance}
 }
+/* Project facts under the abstract: up to four in one row */
+@media(min-width:801px){.sheet{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}}
