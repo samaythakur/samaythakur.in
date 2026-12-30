@@ -422,3 +422,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:2400px){:root{--w:1.85}}
 @media(min-width:3000px){:root{--w:2.3}}
 @media(min-width:3600px){:root{--w:2.8}}
+/* The sentence under Skills may use two lines on narrow windows */
+#skills .txt{white-space:normal}
