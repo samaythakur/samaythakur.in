@@ -375,3 +375,10 @@ main,section,footer,.wrap{height:auto!important;min-height:0!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Small project cards: a quiet link, so red marks only the main buttons */
 #rest .card .more,#rest .card:hover .more{background:none;color:var(--ink);padding:0;min-height:44px;border-radius:0;justify-self:start;width:max-content;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#rest .card:hover .more{text-decoration-thickness:2px;color:var(--button)}#rest .card{padding-bottom:12px}#rest .card .more{margin-top:8px}
+/* Homepage: the SmartQC slider sits where the still picture was */
+.try{margin:0;align-self:center;padding:clamp(20px,2.4vw,36px);padding-left:0;display:grid;gap:10px;min-width:0}.try .lens{aspect-ratio:4/3;border-radius:var(--r-pic)}.try .lens img{object-fit:cover}.try figcaption{font-size:15px;line-height:1.4;color:var(--soft);margin:0}
+/* Arrows on the round handle show that it can be dragged */
+.lens i::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 11l-6 6 6 6M21 11l6 6-6 6'/%3E%3C/svg%3E") center/100% no-repeat}
+@media(max-width:800px){.try{order:-1;padding:14px 14px 0}}
+@media print{.try{padding:10px 0 0!important}.try .lens{width:70mm}.try .lens i,.try .lens input{display:none!important}}
+.lens:focus-within:not(:has(:focus-visible)){outline:none}
