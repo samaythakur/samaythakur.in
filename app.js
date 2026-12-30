@@ -59,10 +59,10 @@ const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
  // The first diagram sits under the story. Everything else is there for people who want to check more.
  const flow=p.sections.find(s=>s.flow);
- const ch=[['In short',`<p class="short">${e(p.short)}</p><dl class="sheet">${[p.brief[1],...p.info].map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
-  ['Project walkthrough',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>${flow&&!p.diagram?sec({...flow,title:'In one picture'},' solo'):''}`],
-  [media.some(isVid)?'Images and video':'Images',gallery],
-  ['More details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
+ const ch=[['Abstract',`<p class="short">${e(p.short)}</p><dl class="sheet">${[p.brief[1],...p.info].map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
+  ['Methodology and results',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>${flow&&!p.diagram?sec({...flow,title:flow.title},' solo'):''}`],
+  [media.some(isVid)?'Figures and video':'Figures',gallery],
+  ['Supplementary details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
  <div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
