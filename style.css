@@ -185,7 +185,7 @@ p,li,dd,dt,td,figcaption{text-wrap:pretty}
 .fold{border-top:1px solid var(--field)}.chapter .fold+.fold,.sec+.fold,.pair+.fold{margin-top:calc(-1*clamp(32px,3.6vw,52px))}.sec+.fold,.pair+.fold{margin-top:0}.fold:not(:has(+.fold)){border-bottom:1px solid var(--field)}
 .fold summary{cursor:pointer;list-style:none;position:relative;padding:18px 44px 18px 0;font-size:clamp(20px,1.8vw,24px);font-weight:600;line-height:1.25}.fold summary::-webkit-details-marker{display:none}
 .fold summary::after{content:"+";position:absolute;right:8px;top:50%;translate:0 -50%;font-size:28px;font-weight:400;color:var(--accent)}.fold[open]>summary::after{content:"\2212"}.fold summary:hover{color:var(--accent)}
-.fold>.sec{padding-bottom:28px}.fold>.sec>h3{display:none}.fold .qa summary{font-size:17px;}
+.fold>.sec{padding-bottom:28px}.fold>.sec>h4{display:none}.fold .qa summary{font-size:17px;}
 .chapter .pics{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .next{padding-top:36px}
 /* Site directory at the bottom */
@@ -457,17 +457,17 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media(min-width:801px){.show .facts dt{max-width:none}}
 /* Projects written as one continuous explanation */
 .article{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px 40px;border-top:1px solid var(--field);padding-top:24px}
-.article ol{list-style:none;margin:0;padding:0;counter-reset:k}.article li{counter-increment:k;border-bottom:1px solid var(--line)}
+.article nav ol{list-style:none;margin:0;padding:0;counter-reset:k}.article nav li{counter-increment:k;border-bottom:1px solid var(--line)}
 .article button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:24px 1fr;padding-block:10px;font-size:15px;line-height:1.4;color:var(--soft)}
 .article button::before{content:counter(k)}.article button:hover,.article button[aria-current]{color:var(--ink,#1d1d1f)}.article button[aria-current]{font-weight:600}
 .article button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .about{margin:0;font-size:15px;line-height:1.45}.about div{padding-block:10px;border-bottom:1px solid var(--line)}.about dt{color:var(--soft)}.about dd{margin:2px 0 0}
-.prose{grid-column:2;grid-row:1/3}.prose section{scroll-margin-top:84px}.prose section+section{margin-top:34px}
+.prose{grid-column:2;grid-row:1/3}.prose>section{scroll-margin-top:84px}.prose>section+section{margin-top:34px}
 .prose h3{font-size:24px;margin:0 0 10px}.prose p{font-size:18px;line-height:1.65;margin:0;max-width:none}.prose p+p{margin-top:14px}.prose a{text-decoration:underline;text-underline-offset:3px}
 @media(min-width:1100px){.article{grid-template-columns:200px minmax(0,1fr) 210px;gap:0 56px}.article nav,.about{position:sticky;top:88px;align-self:start}.about{grid-column:3}.prose{grid-row:1}}
 @media(max-width:700px){.article{grid-template-columns:minmax(0,1fr)}.prose{grid-column:1;grid-row:auto}}
 @media print{.article{display:block}.article nav{display:none}}
-.article{grid-template-rows:auto 1fr}#case .article .prose h3{font-size:24px}.article nav{padding-top:0}.article li:first-child button,.about div:first-child{padding-top:5px}
+.article{grid-template-rows:auto 1fr}#case .prose>section>h3{font-size:24px}.article nav{padding-top:0}.article nav li:first-child button,.about div:first-child{padding-top:5px}
 .chapter:has(.article){background:#fff}
 /* Narrow windows and phones: facts first, then the contents list, which stays on screen while reading */
 @media(min-width:701px) and (max-width:1099px){.about{grid-row:1}.article nav{grid-row:2;position:sticky;top:76px;align-self:start}}
@@ -476,3 +476,12 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 .icon svg{width:28px;height:28px;fill:currentColor}.hero .icon:hover{color:var(--button)}.end .icon{color:#d2d2d7}.end .icon:hover{color:#fff}
 .icon:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:660px){.hero .row,.end .row{display:flex;flex-wrap:wrap;align-items:center}}
+/* Tables and lists inside the explanation: closed rows under the text, and the workflow as a numbered list */
+.prose .sec{margin:0;gap:10px}.prose .sec>*{max-width:none}.prose .sec h4{font-size:17px;margin:20px 0 0;font-weight:600}.prose .fold .sec h4,.prose>section>h3+.sec h4{display:none}
+.prose .sec :is(p,li,td,th){font-size:16px;line-height:1.5}
+.prose .fold{margin:0!important}.prose :is(p,.sec)+.fold{margin-top:20px!important}.prose .fold summary{font-size:17px;padding-block:12px}.prose .fold>.sec{padding-bottom:20px}
+.prose .sec .flow{grid-template-columns:minmax(0,1fr)!important;gap:0;border-top:1px solid var(--line)}
+.prose .sec .flow li{display:grid;grid-template-columns:24px 170px minmax(0,1fr);gap:12px;background:none!important;padding:9px 0;border-radius:0;border-bottom:1px solid var(--line)}
+.prose .sec .flow li::before{grid-row:auto;color:var(--soft)}.prose .sec .flow span{font-size:16px;color:inherit}
+@media(max-width:600px){.prose .sec .flow li{grid-template-columns:24px minmax(0,1fr);gap:2px 8px}.prose .sec .flow span{grid-column:2}}
+@media(min-width:701px){.prose table:not(:has(th:nth-child(3))){table-layout:fixed}.prose table:not(:has(th:nth-child(3))) th:first-child{width:32%}.prose .sec .files li{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:2px 0}}

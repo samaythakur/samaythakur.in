@@ -44,29 +44,27 @@ $('skl').innerHTML=S.skills.map(k=>`<li><b>${e(k[0])}</b><div>${e(k[1])}<br><spa
  +[['Other Skills',S.alsoFamiliar],['Coursework',S.coursework]].filter(x=>x[1]).map(x=>`<li${x[0]==='Coursework'?' class="full"':''}><b>${x[0]}</b><div>${e(x[1])}</div></li>`).join('');
 
 // Project pages
-const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<section class="sec${i}"><h3>${e(s.title)}</h3>
+const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `<section class="sec${i}"><h4>${e(s.title)}</h4>
  ${s.bars?`<div class="bars">${s.bars.map(b=>`<span>${e(b[0])}</span><i${b[1]===mx?' class="top1"':''} style="width:${b[1]/mx*100}%"></i><b>${e(b[1])} ${e(s.barUnit)}</b>`).join('')}</div>`:''}
  ${(s.text||[]).map(t=>`<p>${e(t)}</p>`).join('')}
  ${s.flow?`<ol class="flow">${s.flow.map(f=>`<li><b>${e(f[0])}</b><span>${e(f[1])}</span></li>`).join('')}</ol>`:''}${s.qa?`<div class="qa">${s.qa.map(q=>`<details><summary>${e(q[0])}</summary><p>${e(q[1])}</p></details>`).join('')}</div>`:''}${s.files?`<ul class="files">${s.files.map(f=>`<li><a href="${e(f[2])}">${e(f[0])}</a><span>${e(f[1])}</span></li>`).join('')}</ul>`:''}
  ${s.list?`<ul>${s.list.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
  ${s.table?`<table role="table"${s.even?' class="even"':''}><thead role="rowgroup"><tr role="row">${s.table[0].map(c=>`<th role="columnheader" scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${s.table.slice(1).map(r=>`<tr role="row">${r.map((c,i)=>`<td role="cell"${i&&r.length>2?` data-l="${e(s.table[0][i])}"`:''}>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}</section>`};
 let open=null,watch=null;
-// Every project page tells the same story: project explanation, pictures, then details that open with a click.
+// A table or list that opens with a click, under the heading it belongs to
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
 // A project written as one continuous explanation: contents on the left, text in the middle, project facts beside it
 const say=t=>e(t).replace(/\[([^\]]+)\]\(((?:https:|#)[^)\s]+)\)/g,'<a href="$2">$1</a>');
-const article=p=>`<div class="article"><nav aria-label="Contents"><ol>${p.essay.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></nav>
- <div class="prose">${p.essay.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x.slice(1).map(t=>`<p>${say(t)}</p>`).join('')}</section>`).join('')}</div>
- <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`;
+const article=p=>{const own=p.sections.filter(s=>!s.under),
+  parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>`<p>${say(t)}</p>`).join('')+p.sections.filter(s=>s.under===x[0]&&!(s.flow&&p.diagram)).map(s=>s.flow?sec(s):fold(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
+ return `<div class="article"><nav aria-label="Contents"><ol>${parts.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></nav>
+ <div class="prose">${parts.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x[1]}</section>`).join('')}</div>
+ <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`};
 const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'',m===top)}</button>`;
  const media=p.media.filter(m=>m!==top);
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
- // The first diagram sits under the story. Everything else is there for people who want to check more.
- const flow=p.sections.find(s=>s.flow);
- const ch=[['Project explanation',article(p)+(flow&&!p.diagram?sec({...flow,title:flow.title},' solo'):'')],
-  [media.some(isVid)?'Figures and video':'Figures',gallery],
-  ['Supplementary details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
+ const ch=[['Project explanation',article(p)],[media.some(isVid)?'Figures and video':'Figures',gallery]].filter(c=>c[1]);
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
  <div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <header class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></header>
@@ -76,7 +74,7 @@ const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(
  watch?.disconnect();const tabs=[...$('case').querySelectorAll('.tabs button')],bar=$('case').querySelector('.tabs');
  watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting){const t=tabs[+y.target.id.slice(3)];tabs.forEach(b=>b===t?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));bar.scrollTo({left:t.offsetLeft-bar.offsetLeft-16})}}),{rootMargin:'-25% 0px -70%'});
  $('case').querySelectorAll('.chapter').forEach(s=>watch.observe(s));
- const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose section')];
+ const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose>section')];
  keys.forEach((b,i)=>b.onclick=()=>parts[i].scrollIntoView());
  if(parts.length){const w=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting)keys.forEach((b,i)=>parts[i]===y.target?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-20% 0px -75%'});parts.forEach(s=>w.observe(s))}};
 
