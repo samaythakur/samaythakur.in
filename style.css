@@ -408,3 +408,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Long project names fit in the chapter bar; card titles stay easy to tap */
 @media(min-width:1241px){.local b{font-size:16px}.local .wrap{gap:16px}.tabs{gap:18px}.tabs button{font-size:15px}}
 @media(pointer:coarse){#rest .card h3 a{display:inline-block;min-height:26px}}
+/* Page width: reaches as close to the screen edges as before, with the tighter gaps kept */
+@media(min-width:1241px){.wrap{max-width:1320px}.hi{max-width:78ch;font-size:19px}.hero #photo{width:270px}.story>li{grid-template-columns:28px minmax(0,250px) minmax(0,1fr)}.story p,.keys{font-size:18px}.short{font-size:19px}.show .lens{aspect-ratio:16/11}}
