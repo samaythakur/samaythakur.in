@@ -467,5 +467,5 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media(min-width:1100px){.article{grid-template-columns:200px minmax(0,1fr) 210px;gap:0 56px}.article nav,.about{position:sticky;top:88px;align-self:start}.about{grid-column:3}.prose{grid-row:1}}
 @media(max-width:700px){.article{grid-template-columns:minmax(0,1fr)}.prose{grid-column:1;grid-row:auto}}
 @media print{.article{display:block}.article nav{display:none}}
-.article{grid-template-rows:auto 1fr}.article .prose h3{font-size:24px}.article nav{padding-top:0}.article li:first-child button,.about div:first-child{padding-top:5px}
+.article{grid-template-rows:auto 1fr}#case .article .prose h3{font-size:24px}.article nav{padding-top:0}.article li:first-child button,.about div:first-child{padding-top:5px}
 .chapter:has(.article){background:#fff}
