@@ -65,6 +65,33 @@ const SITE = {
         ["Main limit", "Trained and tested on bread only, and not yet run on a Snapdragon NPU."]
       ],
       short: "SmartQC is an offline Windows application that classifies photos of bread as good or defective using a convolutional neural network. It runs entirely on a standard laptop, shows a heatmap of the areas that influenced each decision, and sends unsure cases to a person. It classified 97 of 98 validation photos correctly.",
+      // Written as one continuous explanation: ["Heading", "Paragraph", "Paragraph"]. Links: [words](https://...)
+      essay: [
+        ["Introduction",
+          "Small food producers usually check bread by eye. This works for a while, but people become tired, and some moldy slices pass unnoticed.",
+          "SmartQC is a Windows application that helps with this check. It takes a photo of a slice, decides whether the bread is good or defective, and shows which part of the photo led to that decision. When it is not sure, it leaves the decision to a person. In a test on 98 photos, it classified 97 correctly.",
+          "I built it for the Qualcomm Snapdragon AI Lab Build & Present Challenge. This page explains why I made it this way, how it was tested, and what the result shows."],
+        ["The problem",
+          "Machines that inspect food already exist, but they are too expensive for a small producer. Cloud-based AI is another option. However, it needs the internet, and it sends the producer’s photos to outside servers.",
+          "This left one question to answer. Can an ordinary laptop do this check on its own, and do it well enough to be useful?"],
+        ["How a photo shows mold",
+          "Mold changes the color and the texture of bread, and a photo stores both as numbers. A model therefore does not need to know what mold is. It needs to see enough labeled photos, some good and some moldy, to learn which patterns belong to each group.",
+          "I had 649 photos, which is a small number for this kind of learning. For this reason, I did not train a model from the beginning. I started with [MobileNetV2](https://arxiv.org/abs/1801.04381), a small network that has already learned from general images, and trained it further on the bread photos."],
+        ["Building the application",
+          "The application takes a photo, resizes it, and gives it to the model. The model answers good or defective, with a confidence score. If the confidence is below 70%, the application marks the photo as uncertain and asks a person to decide.",
+          "This rule was an important decision. Passing a moldy slice is a worse mistake than checking a good slice twice, so the application should not guess when it is not sure.",
+          "It also shows a heatmap, made with a method called [Grad-CAM](https://arxiv.org/abs/1610.02391). Red marks the area the model used most. A person can then see whether the model looked at the mold or at something else in the photo."],
+        ["Testing the model",
+          "A model must be tested on photos that were not used to train it. Otherwise, the test may only show what the model remembers. The photos came from a public dataset on Kaggle, and they were divided into 80% for training and 20% for validation. On the 129 validation photos, the model classified 128 correctly.",
+          "A later review showed a problem with this result. Some photos appeared more than once in the dataset, so 31 of the validation photos had a copy or a near copy in the training set. In effect, the model had already seen them. These 31 photos were removed, and the test was repeated on the remaining 98."],
+        ["What the results show",
+          "On these 98 photos, the model classified 97 correctly, which is an accuracy of 99.0%. It did not reject any of the 40 fresh slices. Of the 58 moldy slices, it caught 54, sent 3 to a person, and missed 1. A typical photo took 4.5 ms on a laptop CPU.",
+          "This number should be read with care, because 98 photos is a small test. The 95% confidence interval is about 94% to 99.8%, so the true accuracy on similar photos could be lower than 99%."],
+        ["Limitations and next steps",
+          "The validation photos were also used to choose the best version of the model, so the result may be slightly better than on completely new photos. The model has learned only from bread, and it would still label any other object as good or defective. It has not been tested under different lighting or in other kitchens. It has been compiled for Snapdragon laptops, but it has not yet run on one.",
+          "The next step is to test it on new photos from a working kitchen, and then with a small group of food producers.",
+          "The project shows that mold on bread can be classified accurately on a standard laptop, within a small test. It also shows that a dataset must be checked for copies before its accuracy can be trusted."]
+      ],
       story: [
         ["Problem statement", "Small food producers usually check bread by eye. People become tired, so some defective pieces pass unnoticed. Industrial inspection machines are too expensive for them, and cloud-based AI needs the internet and sends their photos to outside servers."],
         ["Basic principle", "Mold can be recognized by its color and texture, and a photo stores both as numbers. A model trained on enough labeled photos can therefore learn the patterns that show mold."],

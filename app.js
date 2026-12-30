@@ -53,14 +53,19 @@ const sec=(s,i='')=>{const mx=s.bars?Math.max(...s.bars.map(b=>b[1])):0;return `
 let open=null,watch=null;
 // Every project page tells the same story: in short, project walkthrough, pictures, then details that open with a click.
 const fold=s=>`<details class="fold"><summary>${e(s.title)}</summary>${sec(s)}</details>`;
+// A project written as one continuous explanation: contents on the left, text in the middle, project facts beside it
+const say=t=>e(t).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g,'<a href="$2">$1</a>');
+const article=p=>`<div class="article"><nav aria-label="Contents"><ol>${p.essay.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></nav>
+ <div class="prose">${p.essay.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x.slice(1).map(t=>`<p>${say(t)}</p>`).join('')}</section>`).join('')}</div>
+ <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`;
 const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p);
  const shot=m=>`<button class="shot" data-i="${im.indexOf(m)}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],m===top?'(min-width:801px) 60vw, 94vw':'',m===top)}</button>`;
  const media=p.media.filter(m=>m!==top);
  const gallery=media.length?`<div class="pics">${media.map(m=>`<figure>${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:shot(m)}<figcaption>${e(m[1])}${isVid(m)?`<a class="vid" href="${e(m[0])}" target="_blank" rel="noopener">Open video in a new tab</a>`:''}</figcaption></figure>`).join('')}</div>`:'';
  // The first diagram sits under the story. Everything else is there for people who want to check more.
  const flow=p.sections.find(s=>s.flow);
- const ch=[[p.opening||'Abstract',`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
-  ['Project explanation',`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>${flow&&!p.diagram?sec({...flow,title:flow.title},' solo'):''}`],
+ const ch=[[p.opening||'Abstract',p.essay?'':`<p class="short">${e(p.short)}</p><dl class="sheet">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`],
+  ['Project explanation',(p.essay?article(p):`<ol class="story">${p.story.map(x=>`<li><h3>${e(x[0])}</h3><div><p>${e(x[1])}</p>${x[2]?`<dl class="keys">${x[2].map(y=>`<div><dt>${e(y[0])}</dt><dd>${e(y[1])}</dd></div>`).join('')}</dl>`:''}</div></li>`).join('')}</ol>`)+(flow&&!p.diagram?sec({...flow,title:flow.title},' solo'):'')],
   [media.some(isVid)?'Figures and video':'Figures',gallery],
   ['Supplementary details',p.sections.filter(s=>s!==flow).map(fold).join('')]].filter(c=>c[1]);
  $('case').innerHTML=`<nav class="local" aria-label="On this page"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><div class="tabs">${ch.map((c,i)=>`<button data-s="${i}">${c[0]}</button>`).join('')}</div><a class="btn main" href="${e(l[1])}">${e(l[0].replace(/^(Full|Project) (\w)/,(x,y,z)=>z.toUpperCase()).split(',')[0])}</a></div></nav>
@@ -71,7 +76,10 @@ const page=p=>{open=p;const im=pics(p),top=p.diagram||p.compare?null:im[0],n=P[(
  <nav class="wrap" aria-label="More projects">${b?`<div class="turn">${[['Previous',b],['Next',n]].map(([w,x])=>`<div class="next"><div><span class="soft">${w} project</span><p>${e(x.title)}</p></div><a class="btn${w=='Next'?' main':''}" href="#${e(x.id)}" aria-label="View project: ${e(x.title)}">View project</a></div>`).join('')}</div>`:`<div class="next"><div><span class="soft">Next project</span><p>${e(n.title)}</p></div><div class="row"><a class="btn main" href="#${e(n.id)}" aria-label="View project: ${e(n.title)}">View project</a><a class="btn" href="#projects">All projects</a></div></div>`}</nav>`;
  watch?.disconnect();const tabs=[...$('case').querySelectorAll('.tabs button')],bar=$('case').querySelector('.tabs');
  watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting){const t=tabs[+y.target.id.slice(3)];tabs.forEach(b=>b===t?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));bar.scrollTo({left:t.offsetLeft-bar.offsetLeft-16})}}),{rootMargin:'-25% 0px -70%'});
- $('case').querySelectorAll('.chapter').forEach(s=>watch.observe(s))};
+ $('case').querySelectorAll('.chapter').forEach(s=>watch.observe(s));
+ const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose section')];
+ keys.forEach((b,i)=>b.onclick=()=>parts[i].scrollIntoView());
+ if(parts.length){const w=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting)keys.forEach((b,i)=>parts[i]===y.target?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-20% 0px -75%'});parts.forEach(s=>w.observe(s))}};
 
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];
 const mark=id=>links.forEach(l=>l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
