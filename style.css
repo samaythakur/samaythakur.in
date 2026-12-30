@@ -469,3 +469,5 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media print{.article{display:block}.article nav{display:none}}
 .article{grid-template-rows:auto 1fr}#case .article .prose h3{font-size:24px}.article nav{padding-top:0}.article li:first-child button,.about div:first-child{padding-top:5px}
 .chapter:has(.article){background:#fff}
+/* Narrow windows and phones: facts first, then the contents list, which stays on screen while reading */
+@media(min-width:701px) and (max-width:1099px){.about{grid-row:1}.article nav{grid-row:2;position:sticky;top:76px;align-self:start}}
