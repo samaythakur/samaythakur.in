@@ -410,3 +410,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){#rest .card h3 a{display:inline-block;min-height:26px}}
 /* Page width: reaches as close to the screen edges as before, with the tighter gaps kept */
 @media(min-width:1241px){.wrap{max-width:1320px}.hi{max-width:78ch;font-size:19px}.hero #photo{width:270px}.story>li{grid-template-columns:28px minmax(0,250px) minmax(0,1fr)}.story p,.keys{font-size:18px}.short{font-size:19px}.show .lens{aspect-ratio:16/11}}
+/* Computers: the page fills the screen with thin side margins, like it does on a phone.
+   --w makes text, pictures and gaps grow together on wider screens, so nothing looks small or stretched */
+@media(min-width:1241px){.wrap{max-width:none;padding-inline:4%}.hero{column-gap:36px}.hero #photo{width:265px}.hi{max-width:none}}
+@media(min-width:1340px){:root{--w:1.06}.top,main,.end{zoom:var(--w)}html{scroll-padding-top:calc(76px*var(--w))}.reading{scroll-padding-top:calc(57px*var(--w))}}
+@media(min-width:1420px){:root{--w:1.12}}
+@media(min-width:1520px){:root{--w:1.18}}
+@media(min-width:1640px){:root{--w:1.26}}
+@media(min-width:1800px){:root{--w:1.36}}
+@media(min-width:2100px){:root{--w:1.55}}
+@media(min-width:2400px){:root{--w:1.85}}
+@media(min-width:3000px){:root{--w:2.3}}
+@media(min-width:3600px){:root{--w:2.8}}
