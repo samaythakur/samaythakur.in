@@ -28,6 +28,7 @@ const SITE = {
   name: "Samay Thakur",
   // The opening of the homepage, a short formal introduction
   hello: "Samay Thakur",
+  role: ["Final-year engineering student", "Product and program management, AI"], // under the name, on phones
   intro: [
     "Samay Thakur is a final-year engineering student at M.S. Ramaiah Institute of Technology, Bengaluru, interested in product management, program management and artificial intelligence.",
     "He built SmartQC, a Windows app that detects mold on bread from a photo, and planned a robotics proof of concept for CynLr’s hiring assessment. Previously, he was a CPS & IoT intern at his college, where his team built an automatic water-level control system.",

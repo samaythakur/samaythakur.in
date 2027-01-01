@@ -16,6 +16,7 @@ const isVid=m=>/\.(mp4|webm)$/i.test(m[0]), pics=p=>p.media.filter(m=>!isVid(m))
 const link=p=>`<a href="#${e(p.id)}">${e(p.title)}</a>`;
 
 // Homepage
+$('role').innerHTML=(S.role||[]).map(x=>`<span>${e(x)}</span>`).join('');
 $('intro').innerHTML=S.intro.map(x=>`<p>${e(x)}</p>`).join('');
 $('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}" ${S.projects.some(p=>'#'+p.id===location.hash)?'loading="lazy"':'fetchpriority="high"'}>`;
 // Pictures load only when they are about to be seen, in the lightest size that still looks sharp
