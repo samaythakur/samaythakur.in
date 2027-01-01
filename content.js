@@ -290,7 +290,7 @@ const SITE = {
           "The test chart helps to explain the difference. The predicted line is smooth, responds late, and remains below the actual price on most days."],
         ["Limitations and future work",
           "The prices were scaled using the full period before the data was divided, which gave the model a small amount of information about the future. Simpler models were also not compared at the start of the study. One index and one test period are not enough to draw a general conclusion.",
-          "Some figures in the report differ from the notebook, and this page uses the notebook. The saved training log and the loss chart come from different runs, so one complete run from start to end is still required.",
+          "The report first showed results from other runs, and it was corrected in January 2027 to match the notebook. The saved training log and the loss chart come from different runs, so one complete run from start to end is still required.",
           "Future work would predict the daily change rather than the price, so that the model cannot score well by staying close to the previous value. Each version would also be compared with the naive baseline over several time periods."],
         ["Conclusion",
           "A low price error alone does not prove that a model is useful. Forecasting models should be compared with a naive baseline and evaluated on more than one measure."]
