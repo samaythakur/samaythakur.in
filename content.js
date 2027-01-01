@@ -356,6 +356,7 @@ const SITE = {
     },
     {
       id: "bread-quality-indicator",
+      thumb: "media/bread-quality-indicator.jpg",
       title: "AI-Based Bread Quality Indicator System",
       subtitle: "Gas sensing and camera AI on low-cost hardware",
       type: "Hardware",

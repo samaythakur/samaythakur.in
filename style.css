@@ -514,19 +514,25 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media print{#case .local{display:none}}
 .figs .shot,.figs .cover .shot{aspect-ratio:auto!important}.figs .shot img{padding:0;aspect-ratio:auto}
 .numbers .facts div{align-items:flex-start}.numbers .facts :is(dt,dd){text-align:left;margin:0}
-/* Contents list: always open on a computer, one row to tap on a phone */
-.article nav summary{display:none}
+/* On a phone the bar shows the full project name and the section being read. Tap it to see every section */
+#case .local b{white-space:normal;overflow:visible;line-height:1.25;text-wrap:balance}
+.now{display:none}
 @media(max-width:700px){
-.article nav{border:1px solid var(--line);border-radius:var(--r-box,8px);padding:0 14px}
-.article nav summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}.article nav summary::-webkit-details-marker{display:none}
-.article nav summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}.article nav details[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.article nav ol{border-top:1px solid var(--line)}.article nav li:last-child{border:0}.article nav button{min-height:44px;align-items:center;font-size:16px}
+.article>nav{display:none}.reading{scroll-padding-top:0px}
+#case .local .wrap{min-height:0;gap:14px;padding-block:8px}#case .local b{font-size:16px}
+.now{display:block;position:relative;border-top:1px solid var(--line)}
+.now summary{display:flex;align-items:center;gap:14px;min-height:46px;padding-inline:16px;font-size:16px;cursor:pointer;list-style:none}.now summary::-webkit-details-marker{display:none}
+.now summary span{color:var(--soft);min-width:20px}.now summary strong{font-weight:500;flex:1}
+.now summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}.now[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.now ol{position:absolute;inset:100% 0 auto;margin:0;padding:4px 16px 10px;list-style:none;counter-reset:k;background:var(--bg);border-block:1px solid var(--line);max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain}
+.now li{counter-increment:k;border-top:1px solid var(--line)}.now li:first-child{border:0}
+.now button{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:46px;padding:0;border:0;border-radius:0;background:none;color:inherit;font-size:16px;font-weight:400;text-align:left}.now button::before{content:counter(k);color:var(--soft);min-width:20px}.now button[aria-current]{font-weight:600}
 /* Project pages on a phone */
 .article{gap:18px}.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;order:-1}.about div{border:0;padding-block:6px!important}.about div:last-child{grid-column:1/-1}
 .front .wrap{padding-top:14px}.front .head{padding:12px 0 22px!important;gap:12px}#case .front h1{font-size:28px;line-height:1.18}.front .lead{font-size:17px;line-height:1.5}
 .front .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.front .row .btn{justify-content:center;min-height:46px}.front .row .btn:only-child{grid-column:1/-1}
 .numbers .facts{gap:0 14px;padding:16px 0 18px}.numbers .facts dd{font-size:22px}.numbers .facts dt{font-size:13px;line-height:1.35}
-.prose>section{scroll-margin-top:68px}.prose>section+section{margin-top:30px}#case .prose>section>h3{font-size:22px}.prose p,.points{font-size:17px;line-height:1.6}
+.prose>section{scroll-margin-top:calc(var(--bar,104px) + 14px)}.prose>section+section{margin-top:30px}#case .prose>section>h3{font-size:22px}.prose p,.points{font-size:17px;line-height:1.6}
 .figs{margin:20px 0 24px}.figs figcaption{font-size:14px}.figs .lens{aspect-ratio:1}
 .row-of{gap:8px}.row-of figcaption{font-size:13px;line-height:1.35;margin-top:6px}
 }
