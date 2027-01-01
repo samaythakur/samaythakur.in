@@ -62,7 +62,7 @@ const article=p=>{const own=p.sections.filter(s=>!s.under),
   parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>piece(p,t)).join('')+p.sections.filter(s=>s.under===x[0]).map(s=>sec(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
  return [parts.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join(''),list=>`<div class="article"><nav aria-label="Contents"><ol>${list}</ol></nav>
  <div class="prose">${parts.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x[1]}</section>`).join('')}</div>
- <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`,parts[0][0]]};
+ <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1]).replace(/scikit-learn/g,'<span class="keep">$&</span>')}</dd></div>`).join('')}</dl></div>`,parts[0][0]]};
 // A project page: the header with three numbers, then the explanation
 const page=p=>{open=p;const n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p),[list,text,first]=article(p);
  $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><a class="btn main" href="${e(l[1])}">${e(l[0])}</a></div>

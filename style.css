@@ -528,7 +528,7 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 .now li{counter-increment:k;border-top:1px solid var(--line)}.now li:first-child{border:0}
 .now button{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:46px;padding:0;border:0;border-radius:0;background:none;color:inherit;font-size:16px;font-weight:400;text-align:left}.now button::before{content:counter(k);color:var(--soft);min-width:20px}.now button[aria-current]{font-weight:600}
 /* Project pages on a phone */
-.article{gap:18px}.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;order:-1}.about div{border:0;padding-block:6px!important}.about div:last-child{grid-column:1/-1}
+.article{gap:18px}.about{order:-1;font-size:16px;border-top:1px solid var(--line)}.about div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding-block:10px!important}.about dd{margin:0}#case .chapter:has(.article)>.wrap{gap:14px}#case .article{padding-top:0}
 .front .wrap{padding-top:14px}.front .head{padding:12px 0 22px!important;gap:12px}#case .front h1{font-size:28px;line-height:1.18}.front .lead{font-size:17px;line-height:1.5}
 .front .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.front .row .btn{justify-content:center;min-height:46px}.front .row .btn:only-child{grid-column:1/-1}
 .numbers .facts{gap:0 14px;padding:16px 0 18px}.numbers .facts dd{font-size:22px}.numbers .facts dt{font-size:13px;line-height:1.35}
@@ -538,3 +538,7 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 }
 @media(max-width:700px){#case .front .head .row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#case .front .head .row .btn{width:auto;min-width:0}#case .front .head .row .btn:only-child{grid-column:1/-1}}
 @media(max-width:700px){#case .front .head .row .btn:not(:only-child){grid-column:auto!important}}
+/* Homepage opening on a phone: photo and name in one tidy row, full lines of text, no second "Projects" above the Projects heading */
+@media(max-width:660px){.hero{--pic:96px;gap:16px}.hero .say h1{font-size:min(34px,8.3vw)}.hi p{text-wrap:wrap}.hero .row .btn{display:none}.hero .row .btn+.icon{margin-left:-10px}.hero .row{margin-top:-6px}}
+@media(max-width:350px){#case .numbers .facts dd{font-size:19px;white-space:nowrap}}
+.keep{white-space:nowrap}
