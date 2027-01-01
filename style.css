@@ -604,3 +604,5 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
  .hero #photo{width:100%;max-width:413px;align-self:flex-start;margin-top:14px}
  .hero #photo img{width:100%;height:auto;aspect-ratio:413/531;border-radius:14px}
 }
+/* Tablets held upright: space between the two columns in About */
+@media(min-width:601px) and (max-width:800px){.lists .rec{column-gap:28px}}
