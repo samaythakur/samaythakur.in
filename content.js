@@ -59,7 +59,7 @@ const SITE = {
       // Drag-to-compare picture at the top of the page: before, after, caption
       compare: ["media/hero_photo.webp", "media/hero_heatmap.webp", "Drag the handle. Red marks the area the model used most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
       info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September – October 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
-      links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"], ["Sample photo", "media/moldy_bread_slice.jpg"]],
+      links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"]],
       facts: [["99.0%", "accuracy on 98 validation photos"], ["40 of 40", "fresh slices classified correctly"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
       brief: [
         ["Problem", "Small food producers check quality by eye. Inspection machines cost too much, and cloud AI sends their photos off-site."],

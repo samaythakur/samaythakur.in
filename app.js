@@ -23,18 +23,20 @@ $('photo').innerHTML=`<img src="${e(S.photo[0])}" alt="${e(S.photo[1])}" ${S.pro
 const img=(src,alt,sizes,first)=>{const i=(typeof PICTURES==='object'&&PICTURES[src])||[];return `<img src="${e(i[2]||src)}" alt="${e(alt)}"${i[2]&&sizes&&i[0]>i[3]?` srcset="${e(i[2])} ${i[3]}w, ${e(i[4]||src)} ${i[0]}w" sizes="${sizes}"`:''}${i[0]?` width="${i[0]}" height="${i[1]}"`:''} ${first?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`};
 const card=p=>{const m=p.thumb?[p.thumb]:pics(p)[0];return `<article class="card"><div class="pic">${m?img(m[0],''):''}</div><span class="soft kind">${e(p.type)}</span><h3>${link(p)}</h3><p class="sum">${e(p.summary)}</p><b><span class="lab">Result</span>${e(p.result)}</b><span class="more" aria-hidden="true">Learn more</span></article>`};
 const facts=p=>`<dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>`;
+// Red is kept for the documents a manager should open: the resume, and a project's report or proposal
+const doc=l=>/report|proposal/i.test(l[0])?' main':'';
 // The button a manager needs first: the report if there is one
 const lead=p=>p.links.find(l=>/report|proposal/i.test(l[0]))||p.links[0];
 // The drag-to-compare picture: used in the SmartQC box on the homepage and at the top of its page
 const lens=(p,home)=>`<div class="lens"><img ${home?'loading="lazy"':'fetchpriority="high"'} src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img ${home?'loading="lazy" ':''}class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div>`;
-const tile=p=>{const m=pics(p)[0];return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p><p class="res"><span class="lab">Result</span>${e(p.result)}</p><div class="row"><a class="btn main" href="#${e(p.id)}">Learn more</a></div></div>${p.compare?`<figure class="try">${lens(p,1)}<figcaption>${e(p.compare[2])}</figcaption></figure>`:`<a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a>`}</article>`};
+const tile=p=>{const m=pics(p)[0];return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p><p class="res"><span class="lab">Result</span>${e(p.result)}</p><div class="row"><a class="btn" href="#${e(p.id)}">Learn more</a></div></div>${p.compare?`<figure class="try">${lens(p,1)}<figcaption>${e(p.compare[2])}</figcaption></figure>`:`<a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a>`}</article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(tile).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
 // Compare view: every project in one table, built from the same facts as the pages
 const inf=(p,k)=>(p.info.find(x=>x[0]===k)||[])[1]||'';
 $('compare').innerHTML=`<summary>Compare all projects</summary><table role="table"><thead role="rowgroup"><tr role="row">${['Project','What it is','Result','Made for'].map(h=>`<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead><tbody role="rowgroup">${P.map(p=>`<tr role="row"><td role="cell">${link(p)}<span class="soft">${e(p.type)}</span></td><td role="cell">${e(p.summary)}</td><td role="cell"><b>${e(p.result)}</b></td><td role="cell" class="soft">${e([inf(p,'Made for'),inf(p,'When')].filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table>`;
-$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details><details><summary><h3>This website</h3></summary><ul>${[['Home','#home'],['Projects','#projects'],['About','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details>`;
+$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details>`;
 // The link lists at the bottom are open on a computer and closed on a phone until tapped
 const wide=matchMedia('(min-width:801px)'),lists=[...$('dir').children],fit=()=>lists.forEach(d=>{d.open=wide.matches;d.firstChild.tabIndex=wide.matches?-1:0});
 wide.addEventListener('change',fit);fit();$('dir').addEventListener('click',v=>{if(wide.matches&&v.target.closest('summary'))v.preventDefault()});
@@ -66,12 +68,12 @@ const article=p=>{const own=p.sections.filter(s=>!s.under),
  <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1]).replace(/scikit-learn/g,'<span class="keep">$&</span>')}</dd></div>`).join('')}</dl></div>`,parts[0][0]]};
 // A project page: the header with three numbers, then the explanation
 const page=p=>{open=p;const n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p),[list,text,first]=article(p);
- $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title)}</b><a class="btn main" href="${e(l[1])}">${e(l[0])}</a></div>
+ $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title)}</b><a class="btn${doc(l)}" href="${e(l[1])}">${e(l[0])}</a></div>
  <details class="now"><summary><span>1</span><strong>${e(first)}</strong></summary><ol>${list}</ol></details></nav>
  <header class="front"><div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
- <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div><div class="numbers">${facts(p)}</div></div></header>
+ <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map(l=>`<a class="btn${doc(l)}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div><div class="numbers">${facts(p)}</div></div></header>
  <section class="chapter" id="sec0" aria-labelledby="ch0"><div class="wrap"><div class="top2"><h2 id="ch0">Project explanation</h2></div>${text(list)}</div></section>
- <nav class="wrap" aria-label="More projects">${b?`<div class="turn">${[['Previous',b],['Next',n]].map(([w,x])=>`<div class="next"><div><span class="soft">${w} project</span><p>${e(x.title)}</p></div><a class="btn${w=='Next'?' main':''}" href="#${e(x.id)}" aria-label="View project: ${e(x.title)}">View project</a></div>`).join('')}</div>`:`<div class="next"><div><span class="soft">Next project</span><p>${e(n.title)}</p></div><div class="row"><a class="btn main" href="#${e(n.id)}" aria-label="View project: ${e(n.title)}">View project</a><a class="btn" href="#projects">All projects</a></div></div>`}</nav>`;
+ <nav class="wrap" aria-label="More projects">${b?`<div class="turn">${[['Previous',b],['Next',n]].map(([w,x])=>`<div class="next"><div><span class="soft">${w} project</span><p>${e(x.title)}</p></div><a class="btn" href="#${e(x.id)}" aria-label="View project: ${e(x.title)}">View project</a></div>`).join('')}</div>`:`<div class="next"><div><span class="soft">Next project</span><p>${e(n.title)}</p></div><div class="row"><a class="btn" href="#${e(n.id)}" aria-label="View project: ${e(n.title)}">View project</a><a class="btn" href="#projects">All projects</a></div></div>`}</nav>`;
  past?.disconnect();past=new IntersectionObserver(([x])=>$('case').querySelector('.local')?.classList.toggle('on',!x.isIntersecting&&x.boundingClientRect.top<0));past.observe($('case').querySelector('.front'));
  // The section being read is marked in the contents list and, on a phone, named in the bar at the top
  watch?.disconnect();const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose>section')],bar=$('case').querySelector('.local'),now=bar.querySelector('.now'),line=innerWidth>700?Math.max(132,Math.round(innerHeight*.2)):132;
@@ -121,7 +123,7 @@ $('homepage').addEventListener('click',v=>{
  v.preventDefault();const m=pics(p)[0],g=lead(p);
  $('peek').innerHTML=`<div class="pic whole">${p.diagram?img(p.thumb,'The six-step learning loop'):m?img(m[0],m[1],'(min-width:720px) 660px, 94vw'):''}</div><div class="in"><div><h2 id="peekh">${e(p.title)}</h2><p class="soft">${e(p.subtitle)}</p></div><p>${e(p.summary)}</p>
  <dl class="facts">${p.facts.map(f=>`<div><dt>${e(f[1])}</dt><dd>${e(f[0])}</dd></div>`).join('')}</dl>
- <div class="row acts"><a class="btn main" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
+ <div class="row acts"><a class="btn main dark" href="#${e(p.id)}">View full project</a><a class="btn" href="${e(g[1])}">${e(g[0])}</a><button data-shut>Close</button></div></div>`;
  outside();homeY=scrollY;pop($('peek'));$('peek').scrollTop=0});
 $('peek').onclick=v=>{const a=v.target.closest('a[href^="#"]');if(a){v.preventDefault();quiet($('peek'));location.replace(a.hash);return}
  if(v.target===$('peek')||v.target.closest('[data-shut]'))$('peek').close()};
