@@ -591,3 +591,6 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 /* Phone footer: an arrow that points down when closed and up when open */
 @media(max-width:800px){.dir summary::after,.dir details[open] summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border:solid #c7c7cc;border-width:0 2px 2px 0;translate:0 -70%;transform:rotate(45deg);transition:transform .2s}.dir details[open] summary::after{translate:0 -25%;transform:rotate(225deg)}}
 @media(prefers-reduced-motion:reduce){.dir summary::after{transition:none!important}}
+/* Compare all projects: the same arrow as the footer lists */
+#compare>summary::after,#compare[open]>summary::after{content:"";right:8px;top:50%;width:10px;height:10px;border:solid var(--soft);border-width:0 2px 2px 0;translate:0 -70%;transform:rotate(45deg);transition:transform .2s}#compare[open]>summary::after{translate:0 -25%;transform:rotate(225deg)}
+@media(prefers-reduced-motion:reduce){#compare>summary::after{transition:none!important}}
