@@ -56,24 +56,24 @@ const say=t=>e(t).replace(/\[([^\]]+)\]\(((?:https:|#|media\/)[^)\s]+)\)/g,(m,w,
 // Pictures and videos stand in the text, beside the paragraph they belong to
 const figure=(p,src)=>{if(src==='compare')return `<figure>${lens(p)}<figcaption>${e(p.compare[2])}</figcaption></figure>`;
  const m=p.media.find(m=>m[0]===src),i=pics(p).indexOf(m),z=(typeof PICTURES==='object'&&PICTURES[isVid(m)?m[2]:src])||[16,9];
- return `<figure style="--r:${(z[0]/z[1]).toFixed(3)};--w:${z[0]>16?z[0]:1200}px">${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:`<button class="shot" data-i="${i}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],'(min-width:801px) 760px, 94vw')}</button>`}<figcaption>${e(m[1])}</figcaption></figure>`};
+ return `<figure style="--r:${(z[0]/z[1]).toFixed(3)};--w:${z[0]>16?z[0]:1200}px">${isVid(m)?`<div class="clip"><video controls playsinline preload="none" poster="${e(z[2]||m[2])}" aria-label="${e(m[1])}"><source src="${e(m[0])}" type="video/mp4"></video><button class="play" aria-label="Play: ${e(m[1])}"></button></div>`:`<button class="shot" data-i="${i}" aria-label="Enlarge: ${e(m[1])}">${img(m[0],m[1],'(min-width:801px) 760px, 94vw')}</button>`}<figcaption>${e(m[1])}</figcaption></figure>`};
 const piece=(p,t)=>Array.isArray(t)?`<ul class="points">${t.map(y=>`<li>${say(y)}</li>`).join('')}</ul>`:t.show?`<div class="figs${t.show.length>1?' row-of':''}">${t.show.map(x=>figure(p,x)).join('')}</div>`:`<p>${say(t)}</p>`;
 const article=p=>{const own=p.sections.filter(s=>!s.under),
   parts=[...p.essay.map(x=>[x[0],x.slice(1).map(t=>piece(p,t)).join('')+p.sections.filter(s=>s.under===x[0]).map(s=>sec(s)).join('')]),...own.map(s=>[s.title,sec(s)])];
- return `<div class="article"><nav aria-label="Contents"><ol>${parts.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></nav>
+ return `<div class="article"><nav aria-label="Contents"><details><summary>Contents</summary><ol>${parts.map((x,i)=>`<li><button data-k="${i}">${e(x[0])}</button></li>`).join('')}</ol></details></nav>
  <div class="prose">${parts.map((x,i)=>`<section id="part${i}"><h3>${e(x[0])}</h3>${x[1]}</section>`).join('')}</div>
  <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div>`};
-// A project page: the cover with its own drawing, three numbers, then the explanation
+// A project page: the header with three numbers, then the explanation
 const page=p=>{open=p;const n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p);
  $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><a class="btn main" href="${e(l[1])}">${e(l[0])}</a></div></nav>
- <header class="front">${p.cover?`<img class="art" src="${e(p.cover)}" alt="" fetchpriority="high">`:''}<div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
- <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div></div></header>
- <div class="wrap numbers">${facts(p)}</div>
+ <header class="front"><div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
+ <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div><div class="numbers">${facts(p)}</div></div></header>
  <section class="chapter" id="sec0" aria-labelledby="ch0"><div class="wrap"><div class="top2"><h2 id="ch0">Project explanation</h2></div>${article(p)}</div></section>
  <nav class="wrap" aria-label="More projects">${b?`<div class="turn">${[['Previous',b],['Next',n]].map(([w,x])=>`<div class="next"><div><span class="soft">${w} project</span><p>${e(x.title)}</p></div><a class="btn${w=='Next'?' main':''}" href="#${e(x.id)}" aria-label="View project: ${e(x.title)}">View project</a></div>`).join('')}</div>`:`<div class="next"><div><span class="soft">Next project</span><p>${e(n.title)}</p></div><div class="row"><a class="btn main" href="#${e(n.id)}" aria-label="View project: ${e(n.title)}">View project</a><a class="btn" href="#projects">All projects</a></div></div>`}</nav>`;
  past?.disconnect();past=new IntersectionObserver(([x])=>$('case').querySelector('.local')?.classList.toggle('on',!x.isIntersecting&&x.boundingClientRect.top<0));past.observe($('case').querySelector('.front'));
  watch?.disconnect();const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose>section')];
- keys.forEach((b,i)=>b.onclick=()=>parts[i].scrollIntoView());
+ const box=$('case').querySelector('.article nav details'),big=matchMedia('(min-width:701px)'),set=()=>{box.open=big.matches};set();big.onchange=()=>{if(box.isConnected)set()};
+ keys.forEach((b,i)=>b.onclick=()=>{if(!big.matches)box.open=false;parts[i].scrollIntoView()});
  if(parts.length){watch=new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting)keys.forEach((b,i)=>parts[i]===y.target?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-20% 0px -75%'});parts.forEach(s=>watch.observe(s))}};
 
 const links=[...document.querySelectorAll('.top a[href^="#"]:not(.me)')];

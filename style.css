@@ -487,16 +487,14 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media(min-width:701px){.prose table:not(:has(th:nth-child(3))){table-layout:fixed}.prose table:not(:has(th:nth-child(3))) th:first-child{width:32%}.prose .sec .files li{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:2px 0}}
 /* Bullet points inside the explanation */
 .points{margin:14px 0 0;padding-left:1.15em;font-size:18px;line-height:1.65}.points li+li{margin-top:8px}.points+p{margin-top:16px}
-/* Project pages: a black cover with a drawing made from the project itself */
-.front{position:relative;isolation:isolate;overflow:hidden;background:#0a0a0a;color:#fff;display:grid;min-height:clamp(400px,31vw,520px)}
-.front .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2;max-width:none;border-radius:0}
-.front::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0a0a 0 38%,rgba(10,10,10,.8) 52%,rgba(10,10,10,0) 76%)}
-.front .wrap{width:100%;display:flex;flex-direction:column;padding-block:18px 40px}.front .crumb{padding:0;margin:0}.front .crumb a{color:#fff}
-.front .head{margin-top:auto;padding:36px 0 0!important;display:grid;gap:16px;max-width:680px}
-#case .front h1{font-size:46px;line-height:1.08;max-width:none;text-wrap:balance}.front .lead{max-width:34em!important;font-size:19px;line-height:1.55;color:#e8e8ed;margin:0}
-.front .row{display:flex!important;flex-wrap:wrap;gap:10px;margin-top:6px}.front .btn:not(.main){border-color:#fff;color:#fff;background:rgba(10,10,10,.55)}.front .btn:not(.main):hover{background:#fff;color:#0a0a0a}.front .btn.main{border-color:var(--button);background:var(--button);color:#fff}
-.front :focus-visible{outline-color:#fff}
-.numbers .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;padding:26px 0;border-bottom:1px solid var(--field)}.numbers .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding:0;border:0}
+/* Project pages: a light header with the name, a summary, the links and three numbers */
+.front{background:#f5f5f7;border-bottom:1px solid var(--line)}
+.front .wrap{padding-block:22px 0}.front .crumb{padding:0;margin:0}
+.front .head{padding:22px 0 30px!important;display:grid;gap:14px;max-width:none}
+#case .front h1{font-size:42px;line-height:1.12;max-width:none;text-wrap:balance}.front .lead{max-width:38em!important;font-size:19px;line-height:1.55;margin:0}
+.front .row{display:flex!important;flex-wrap:wrap;gap:10px;margin-top:8px}.front .btn:not(.main){background:#fff}
+.numbers{border-top:1px solid #d2d2d7}
+.numbers .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;padding:22px 0 24px;border:0}.numbers .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding:0;border:0}
 .numbers .facts dd{font-size:32px;line-height:1.2;order:0}.numbers .facts dt{font-size:16px;line-height:1.45;max-width:none}
 .article{border-top:0;padding-top:8px}.local b{display:block!important}
 /* Pictures and videos inside the text */
@@ -507,9 +505,8 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 .figs .lens{max-width:none;aspect-ratio:16/10;border-radius:var(--r-pic)}
 .row-of{display:flex;gap:16px;align-items:flex-start}.row-of figure{flex:var(--r) 1 0;min-width:0;margin:0}
 .prose>section>h3+.figs{margin-top:14px}
-@media(max-width:1099px){#case .front h1{font-size:38px}.front{min-height:400px}.front .head{max-width:560px}.front .lead{font-size:18px}}
-@media(max-width:700px){#case .front h1{font-size:30px}.front::before{background:linear-gradient(0deg,#0a0a0a 45%,rgba(10,10,10,.55))}.numbers .facts{gap:0 16px}.numbers .facts dd{font-size:24px}.numbers .facts dt{font-size:14px}.row-of{flex-wrap:wrap}.row-of figure{flex-basis:220px}}
-@media print{.front{background:none;color:#000}.front .art,.front::before{display:none}}
+@media(max-width:1099px){#case .front h1{font-size:36px}}
+@media print{.front{background:none}}
 /* The bar with the project name appears after the cover has scrolled away */
 #case .local{position:fixed;inset:0 0 auto;z-index:20;transform:translateY(-100%);visibility:hidden;transition:transform .2s,visibility .2s}#case .local.on{transform:none;visibility:visible}
 .local .wrap{display:flex;justify-content:space-between;align-items:center}
@@ -517,3 +514,21 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media print{#case .local{display:none}}
 .figs .shot,.figs .cover .shot{aspect-ratio:auto!important}.figs .shot img{padding:0;aspect-ratio:auto}
 .numbers .facts div{align-items:flex-start}.numbers .facts :is(dt,dd){text-align:left;margin:0}
+/* Contents list: always open on a computer, one row to tap on a phone */
+.article nav summary{display:none}
+@media(max-width:700px){
+.article nav{border:1px solid var(--line);border-radius:var(--r-box,8px);padding:0 14px}
+.article nav summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:16px;font-weight:600;cursor:pointer;list-style:none}.article nav summary::-webkit-details-marker{display:none}
+.article nav summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:4px}.article nav details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.article nav ol{border-top:1px solid var(--line)}.article nav li:last-child{border:0}.article nav button{min-height:44px;align-items:center;font-size:16px}
+/* Project pages on a phone */
+.article{gap:18px}.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;order:-1}.about div{border:0;padding-block:6px!important}.about div:last-child{grid-column:1/-1}
+.front .wrap{padding-top:14px}.front .head{padding:12px 0 22px!important;gap:12px}#case .front h1{font-size:28px;line-height:1.18}.front .lead{font-size:17px;line-height:1.5}
+.front .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.front .row .btn{justify-content:center;min-height:46px}.front .row .btn:only-child{grid-column:1/-1}
+.numbers .facts{gap:0 14px;padding:16px 0 18px}.numbers .facts dd{font-size:22px}.numbers .facts dt{font-size:13px;line-height:1.35}
+.prose>section{scroll-margin-top:68px}.prose>section+section{margin-top:30px}#case .prose>section>h3{font-size:22px}.prose p,.points{font-size:17px;line-height:1.6}
+.figs{margin:20px 0 24px}.figs figcaption{font-size:14px}.figs .lens{aspect-ratio:1}
+.row-of{gap:8px}.row-of figcaption{font-size:13px;line-height:1.35;margin-top:6px}
+}
+@media(max-width:700px){#case .front .head .row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#case .front .head .row .btn{width:auto;min-width:0}#case .front .head .row .btn:only-child{grid-column:1/-1}}
+@media(max-width:700px){#case .front .head .row .btn:not(:only-child){grid-column:auto!important}}

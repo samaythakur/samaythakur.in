@@ -20,7 +20,6 @@
   "essay" is "Project explanation": ["Heading", "Paragraph", "Paragraph"]. The contents list on the page is made from the headings.
   For a link inside a paragraph, write [words](https://...). A link to a file in "media" saves that file. For bold words, write **words**. For bullet points, put them in their own brackets: ["Point", "Point"].
   To place a picture or video in the text, write {show: ["media/file.jpg"]} after a paragraph. Two or three files stand side by side. Each file also needs its caption in "media".
-  "cover" is the drawing at the top of the project page.
   In "sections", under: "Results" puts that table or list under the heading "Results". Without "under", it becomes a part of its own at the end.
   "summary" says what the project is and "result" says what came out of it. Both appear on the cards and in the "Compare all projects" table. "brief" is only your own notes and is not shown on the site.
 */
@@ -50,7 +49,6 @@ const SITE = {
   projects: [
     {
       id: "smartqc",
-      cover: "media/cover_smartqc.svg",
       title: "SmartQC: On-Device Visual Quality Inspection",
       subtitle: "Windows app for bread mold inspection",
       type: "AI and data",
@@ -123,7 +121,6 @@ const SITE = {
     },
     {
       id: "cynlr-program-plan",
-      cover: "media/cover_cynlr.svg",
       title: "CynLr Engineering Program Management (EPM) Proof of Concept",
       subtitle: "Program plan for robotic track and grasp",
       type: "Product and program",
@@ -190,7 +187,6 @@ const SITE = {
     },
     {
       id: "product-space-growth",
-      cover: "media/cover_product_space.svg",
       title: "Product Space Interview Growth Strategy",
       subtitle: "Product strategy proposal",
       type: "Product and program",
@@ -252,7 +248,6 @@ const SITE = {
     },
     {
       id: "nifty-50-prediction",
-      cover: "media/cover_nifty.svg",
       thumb: "media/stock_thumb.jpg", // smaller picture for the homepage card
       title: "Stock Market Price Prediction & Analysis Using Python",
       subtitle: "Next-day NIFTY 50 forecasting with an LSTM",
@@ -310,7 +305,6 @@ const SITE = {
     },
     {
       id: "thermal-power-plant-plc",
-      cover: "media/cover_plc.svg",
       thumb: "media/plc_ladder_1.png",
       title: "Automation of Thermal Power Plant Using PLC Ladder Logic",
       subtitle: "Safe startup and shutdown sequence",
@@ -362,7 +356,6 @@ const SITE = {
     },
     {
       id: "bread-quality-indicator",
-      cover: "media/cover_bread.svg",
       title: "AI-Based Bread Quality Indicator System",
       subtitle: "Gas sensing and camera AI on low-cost hardware",
       type: "Hardware",
@@ -425,7 +418,6 @@ const SITE = {
     },
     {
       id: "water-level-control",
-      cover: "media/cover_water.svg",
       title: "Automatic Water Level Control System",
       subtitle: "Embedded sensing and pump control",
       type: "Hardware",
@@ -478,7 +470,6 @@ const SITE = {
     },
     {
       id: "tic-tac-toe", // name of the first section. Without this line it is "Abstract"
-      cover: "media/cover_tic_tac_toe.svg",
       title: "Tic-Tac-Toe",
       subtitle: "A small desktop game in Python",
       type: "Software",
