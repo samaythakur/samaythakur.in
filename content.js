@@ -535,7 +535,7 @@ const SITE = {
     ["Product Management", "User segmentation, prioritization with RICE, North Star metric, success metrics, experiment design", ["product-space-growth"]],
     ["Artificial Intelligence", "Machine learning, computer vision, transfer learning, time-series prediction, model evaluation, Python, PyTorch, TensorFlow/Keras, OpenCV, ONNX", ["smartqc", "bread-quality-indicator", "nifty-50-prediction"]],
     ["Data Analysis", "Data cleaning, exploratory analysis, visualization, Python, Pandas, NumPy, scikit-learn", ["nifty-50-prediction"]],
-    ["Automation and Embedded Systems", "PLC ladder logic, Studio 5000, sequence control, sensor integration, Arduino, ESP32-CAM, C/C++", ["thermal-power-plant-plc", "bread-quality-indicator", "water-level-control"]]
+    ["Automation and Embedded Systems", "PLC ladder logic, Studio 5000, sequence control, sensor integration, Arduino, ESP32‑CAM, C/C++", ["thermal-power-plant-plc", "bread-quality-indicator", "water-level-control"]]
   ],
   alsoFamiliar: "SQL, Tableau, Power BI, PowerPoint, Git and GitHub, NLP, large language models, generative and agentic AI, prompt engineering",
   coursework: "Data structures and algorithms, object-oriented programming, databases, operating systems, computer networks"
