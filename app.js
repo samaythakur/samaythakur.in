@@ -29,7 +29,7 @@ const doc=l=>/report|proposal/i.test(l[0])?' main':'';
 const lead=p=>p.links.find(l=>/report|proposal/i.test(l[0]))||p.links[0];
 // The drag-to-compare picture: used in the SmartQC box on the homepage and at the top of its page
 const lens=(p,home)=>`<div class="lens"><img ${home?'loading="lazy"':'fetchpriority="high"'} src="${e(p.compare[0])}" alt="${e(p.compare[3]||'Before')}"><img ${home?'loading="lazy" ':''}class="heat" src="${e(p.compare[1])}" alt="${e(p.compare[4]||'After')}"><i></i><input type="range" min="4" max="96" value="46" aria-label="Compare the two pictures"></div>`;
-const tile=p=>{const m=pics(p)[0];return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p><p class="res"><span class="lab">Result</span>${e(p.result)}</p><div class="row"><a class="btn" href="#${e(p.id)}">Learn more</a></div></div>${p.compare?`<figure class="try">${lens(p,1)}<figcaption>${e(p.compare[2])}</figcaption></figure>`:`<a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a>`}</article>`};
+const tile=p=>{const m=pics(p)[0];return `<article class="tile"><div class="say"><span class="soft">${e(p.type)}</span><h3>${link(p)}</h3><p>${e(p.summary)}</p><p class="res"><span class="lab">Result</span>${e(p.result)}</p><a class="text" href="#${e(p.id)}">Learn more</a></div>${p.compare?`<figure class="try">${lens(p,1)}<figcaption>${e(p.compare[2])}</figcaption></figure>`:`<a class="pic" href="#${e(p.id)}" tabindex="-1" aria-hidden="true">${img(m[0],'','(min-width:801px) 48vw, 94vw')}</a>`}</article>`};
 $('feat').innerHTML=P.filter(p=>p.featured).map(tile).join('');
 $('rest').innerHTML=P.filter(p=>!p.featured).map(card).join('');
 $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
@@ -73,14 +73,16 @@ const page=p=>{open=p;const n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l
  <header class="front"><div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map(l=>`<a class="btn${doc(l)}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div><div class="numbers">${facts(p)}</div></div></header>
  <section class="chapter" id="sec0" aria-labelledby="ch0"><div class="wrap"><div class="top2"><h2 id="ch0">Project explanation</h2></div>${text(list)}</div></section>
- <nav class="wrap" aria-label="More projects">${b?`<div class="turn">${[['Previous',b],['Next',n]].map(([w,x])=>`<div class="next"><div><span class="soft">${w} project</span><p>${e(x.title)}</p></div><a class="btn" href="#${e(x.id)}" aria-label="View project: ${e(x.title)}">View project</a></div>`).join('')}</div>`:`<div class="next"><div><span class="soft">Next project</span><p>${e(n.title)}</p></div><div class="row"><a class="btn" href="#${e(n.id)}" aria-label="View project: ${e(n.title)}">View project</a><a class="btn" href="#projects">All projects</a></div></div>`}</nav>`;
+ <nav class="wrap hops" aria-label="More projects">${[b?['Previous project',e(b.title),'#'+e(b.id)]:['All projects','Back to the project list','#projects'],['Next project',e(n.title),'#'+e(n.id)]].map(x=>`<a href="${x[2]}"><span>${x[0]}</span><b>${x[1]}</b></a>`).join('')}</nav>`;
  past?.disconnect();past=new IntersectionObserver(([x])=>$('case').querySelector('.local')?.classList.toggle('on',!x.isIntersecting&&x.boundingClientRect.top<0));past.observe($('case').querySelector('.front'));
  // The section being read is marked in the contents list and, on a phone, named in the bar at the top
  watch?.disconnect();const keys=[...$('case').querySelectorAll('[data-k]')],parts=[...$('case').querySelectorAll('.prose>section')],bar=$('case').querySelector('.local'),now=bar.querySelector('.now'),line=innerWidth>700?Math.max(132,Math.round(innerHeight*.2)):132;
- keys.forEach(b=>b.onclick=()=>{now.open=false;$('case').style.setProperty('--bar',bar.offsetHeight+'px');parts[b.dataset.k].scrollIntoView()});
- watch=new IntersectionObserver(()=>{let k=parts.findIndex(s=>s.getBoundingClientRect().bottom>line+1);if(k<0)k=parts.length-1;
+ keys.forEach(b=>b.onclick=()=>{now.open=false;$('case').style.setProperty('--bar',bar.offsetHeight+'px');parts[b.dataset.k].scrollIntoView();asked=+b.dataset.k;show();setTimeout(()=>asked=-1,300)});
+ // A tapped section stays marked even when the page is too short to bring it to the top
+ let asked=-1;const show=()=>{let k=asked<0?parts.findIndex(s=>s.getBoundingClientRect().bottom>line+1):asked;if(k<0)k=parts.length-1;
   keys.forEach(b=>+b.dataset.k===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
-  now.querySelector('span').textContent=k+1;now.querySelector('strong').textContent=parts[k].querySelector('h3').textContent},{rootMargin:`-${line}px 0px 0px`});parts.forEach(s=>watch.observe(s))};
+  now.querySelector('span').textContent=k+1;now.querySelector('strong').textContent=parts[k].querySelector('h3').textContent};
+ watch=new IntersectionObserver(show,{rootMargin:`-${line}px 0px 0px`});parts.forEach(s=>watch.observe(s))};
 // A tap outside the open list, or the Escape key, closes it
 const shut=()=>{const d=document.querySelector('.now[open]');if(d)d.open=false;return d};
 document.addEventListener('click',x=>{if(!x.target.closest('.now'))shut()});
