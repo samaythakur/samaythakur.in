@@ -58,9 +58,9 @@ const SITE = {
       result: "The model classified 97 of 98 validation photos correctly, including all 40 fresh slices.",
       // Drag-to-compare picture at the top of the page: before, after, caption
       compare: ["media/hero_photo.webp", "media/hero_heatmap.webp", "Drag the handle. Red marks the area the model used most.", "A slice of bread with patches of mold", "The same slice with a heatmap, hottest over the largest patch of mold"],
-      info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September – October 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit-learn, SQLite"]],
+      info: [["Made for", "Qualcomm Snapdragon AI Lab Build & Present Challenge"], ["When", "September – October 2026"], ["Tools", "Python, PyTorch, ONNX, Qualcomm AI Hub, PyQt5, OpenCV, scikit‑learn, SQLite"]],
       links: [["GitHub", GH + "SmartQC-On-Device-Visual-Quality-Inspection"], ["Report", GH + "SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf"], ["Web demo", "https://smartqc-on-device-visual-quality-inspection.streamlit.app/"]],
-      facts: [["99.0%", "accuracy on 98 validation photos"], ["40 of 40", "fresh slices classified correctly"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
+      facts: [["99.0%", "accuracy on 98 validation photos"], ["40 of 40", "fresh slices classified correctly"], ["4.5 ms", "typical time per photo on a laptop CPU"]],
       brief: [
         ["Problem", "Small food producers check quality by eye. Inspection machines cost too much, and cloud AI sends their photos off-site."],
         ["Contribution", "I took the project from problem definition to a trained model, a working Windows application and a written report."],
@@ -71,7 +71,7 @@ const SITE = {
       essay: [
         ["Introduction",
           "Small food producers usually inspect bread by eye. Over a long shift, people become tired, and some moldy slices pass unnoticed.",
-          "SmartQC is a Windows application that supports this inspection. It classifies a photo of a slice as good or defective and shows which part of the photo influenced the decision. When its confidence is low, it leaves the decision to a person. In an evaluation on 98 photos, it classified 97 correctly.",
+          "SmartQC is a Windows application that supports this inspection. It classifies a photo of a slice as good or defective and shows which part of the photo influenced the decision. When its confidence is low, it leaves the decision to a person. In an evaluation on 98 photos, it classified 97 correctly.",
           "I developed it for the Qualcomm Snapdragon AI Lab Build & Present Challenge. The [project report](https://github.com/samaythakur/SmartQC-On-Device-Visual-Quality-Inspection/blob/main/SmartQC_Project_Report.pdf) gives the complete method.",
           "The application can also be tried in a [web demo](https://smartqc-on-device-visual-quality-inspection.streamlit.app/). To test it, save this [sample photo of moldy bread](media/moldy_bread_slice.jpg) and upload it there. The demo may take a short time to start.",
           {show: ["media/smartqc_web_demo.jpg"]}],
@@ -80,7 +80,7 @@ const SITE = {
           "The project therefore examines one question: can a standard laptop perform this inspection on its own, with enough accuracy to be useful?"],
         ["Approach",
           "Mold changes the color and the texture of bread, and a photo stores both as numbers. A model can therefore learn to separate the two classes, good and defective, from a set of labeled photos.",
-          "The dataset has 649 photos, of which 297 are fresh and 352 are moldy. This is small for training a network from the beginning, so I used transfer learning. I selected [MobileNetV2](https://arxiv.org/abs/1801.04381), a small network that has already learned from general images, and trained it further on the bread photos."],
+          "The dataset has 649 photos, of which 297 are fresh and 352 are moldy. This is small for training a network from the beginning, so I used transfer learning. I selected [MobileNetV2](https://arxiv.org/abs/1801.04381), a small network that has already learned from general images, and trained it further on the bread photos."],
         ["System design",
           "The user takes a webcam frame or uploads a photo. The application resizes it to 224 × 224 pixels and passes it to the model, which returns a class, a confidence score and the time taken. The model runs through ONNX Runtime, a tool that runs trained models on an ordinary processor.",
           {show: ["media/smartqc_video.mp4"]},
@@ -95,10 +95,10 @@ const SITE = {
         ["Evaluation",
           "A model must be evaluated on photos that were not used to train it. Otherwise, the result may only show what the model has memorized. The photos came from a public dataset on Kaggle, and they were divided into 80% for training and 20% for validation. On the 129 validation photos, the model classified 128 correctly, which is 99.2%.",
           {show: ["media/confusion_matrix.jpg"]},
-          "A later review found that this evaluation was not fully independent. Some photos appeared more than once in the dataset, so 31 validation photos had a copy or a near copy in the training set. These 31 photos were removed, and the evaluation was repeated on the remaining 98."],
+          "A later review found that this evaluation was not fully independent. Some photos appeared more than once in the dataset, so 31 validation photos had a copy or a near copy in the training set. These 31 photos were removed, and the evaluation was repeated on the remaining 98."],
         ["Results",
-          "On these 98 photos, the model classified 97 correctly, which is an accuracy of 99.0%. It did not reject any of the 40 fresh slices. Of the 58 moldy slices, it caught 54, sent 3 to a person, and missed 1. A typical photo took 4.5 ms on a laptop CPU.",
-          "This result should be interpreted with care, because 98 photos is a small sample. The 95% confidence interval is about 94% to 99.8%, so the true accuracy on similar photos could be lower than 99%.",
+          "On these 98 photos, the model classified 97 correctly, which is an accuracy of 99.0%. It did not reject any of the 40 fresh slices. Of the 58 moldy slices, it caught 54, sent 3 to a person, and missed 1. A typical photo took 4.5 ms on a laptop CPU.",
+          "This result should be interpreted with care, because 98 photos is a small sample. The 95% confidence interval is about 94% to 99.8%, so the true accuracy on similar photos could be lower than 99%.",
           "An earlier batch run marked 343 of 352 moldy photos as defective. Most of those photos were also used for training, so this page does not treat it as an independent test. The report was written before this review, so where it differs from this page, for example on the number of fresh and moldy photos, the values here are the verified ones."],
         ["Limitations and future work",
           "The validation photos were also used to choose the best version of the model, so the result may be slightly better than on completely new photos. The model was trained only on bread, and it would still label any other object as good or defective. It has not been tested under different lighting or in other kitchens.",
@@ -127,7 +127,7 @@ const SITE = {
       type: "Product and program",
       featured: true,
       summary: "This is an engineering program plan for a robotic system that tracks moving objects and picks them up. It covers work breakdown, dependencies, effort, risks, KPIs and review gates.",
-      result: "The plan organizes 138 tasks across 9 workstreams, with 604 estimated hours and 21 KPIs.",
+      result: "The plan organizes 138 tasks across 9 workstreams, with 604 estimated hours and 21 KPIs.",
       info: [["Made for", "CynLr engineering program management assignment"], ["When", "October 2026"], ["Tools", "Asana, Microsoft Excel"]],
       links: [["GitHub", GH + "CynLr-EPM-PoC"], ["Report", GH + "CynLr-EPM-PoC/blob/main/Report.pdf"]],
       facts: [["138", "tasks: 41 activities and 97 subtasks"], ["604", "person-hours estimated"], ["21", "KPIs: 13 leading and 8 lagging"]],
@@ -140,7 +140,7 @@ const SITE = {
       essay: [
         ["Introduction",
           "A robot that picks up a moving object needs the work of many teams. Robotics, vision, software, mechanical, electronics and purchasing teams all take part, along with outside suppliers. If their work is done in the wrong order, time and money are lost.",
-          "This project is a [program plan](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf) for such a system. The robot first follows an object on a conveyor and then picks it up. The plan has 138 tasks, 604 estimated hours, a risk assessment, and reviews at which the team decides whether to continue.",
+          "This project is a [program plan](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf) for such a system. The robot first follows an object on a conveyor and then picks it up. The plan has 138 tasks, 604 estimated hours, a risk assessment, and reviews at which the team decides whether to continue.",
           "I prepared it for an engineering program management assignment from CynLr. My responsibility was the program plan, not the robot itself."],
         ["Problem statement",
           "The main question was one of order: which work must be finished before the next work can begin? Many tasks in the program depend on tasks from another team or on parts from a supplier, so a delay in one place can stop work in another.",
@@ -148,13 +148,13 @@ const SITE = {
         ["Approach",
           "The order of the plan comes from two facts. A robot cannot pick up an object unless it knows where the object is, so tracking must come before picking up. Tracking is reliable only when the camera measures positions correctly, so calibration must come before tracking.",
           "For this reason, I divided the program into two phases. Phase 1 shows that the robot can track an object, and Phase 2 adds picking it up.",
-          "**Phase 1** needs an estimated 124 hours. The team first defines the experiment and confirms that the robot and conveyor are available. A vision engineer then sets up and calibrates the camera, which takes 28 hours. Developing the tracking is the largest step, with 40 hours. The tracking is then connected to the robot and tested, with 24 hours for each step.",
+          "**Phase 1** needs an estimated 124 hours. The team first defines the experiment and confirms that the robot and conveyor are available. A vision engineer then sets up and calibrates the camera, which takes 28 hours. Developing the tracking is the largest step, with 40 hours. The tracking is then connected to the robot and tested, with 24 hours for each step.",
           {show: ["media/cynlr_plan.jpg"]},
-          "**Phase 2** needs an estimated 192 hours. The robot is placed on a rail so that it can move, which takes 60 hours to prepare and connect. Developing the pick-up needs another 60 hours. The gripper is then added and the full process is tested, with 32 hours for each step.",
+          "**Phase 2** needs an estimated 192 hours. The robot is placed on a rail so that it can move, which takes 60 hours to prepare and connect. Developing the pick-up needs another 60 hours. The gripper is then added and the full process is tested, with 32 hours for each step.",
           {show: ["media/cynlr_phase2.jpg"]},
           "Each phase ends with a review at which the team decides to continue, to stop, or to revise the plan."],
         ["Planning method",
-          "The work was divided into tasks small enough for one role. This gave 41 activities and 97 subtasks, all recorded in an [Asana plan](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx). They are grouped into 9 workstreams, which cover the two phases, hardware and integration, testing, outside suppliers, risks, program management, effort planning and the final review. The links between tasks were then recorded, both inside the project and with outside suppliers.",
+          "The work was divided into tasks small enough for one role. This gave 41 activities and 97 subtasks, all recorded in an [Asana plan](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx). They are grouped into 9 workstreams, which cover the two phases, hardware and integration, testing, outside suppliers, risks, program management, effort planning and the final review. The links between tasks were then recorded, both inside the project and with outside suppliers.",
           {show: ["media/cynlr_dependencies.png"]},
           "The [effort was estimated](https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx) by the skill required, across 31 sub-activities. Phase 2 accounts for almost a third of the total. A review was therefore placed before it, so that the larger effort begins only after tracking works reliably.",
           "Progress is measured with 21 key performance indicators (KPIs). Of these, 13 are leading indicators, which give an early warning, such as the number of open blockers. The other 8 are lagging indicators, which show the final result, such as how often the robot picks up the object successfully.",
@@ -175,15 +175,15 @@ const SITE = {
       ],
       sections: [
         {title: "Effort estimation by workstream", under: "Planning method", bars: [["Phase 2: track and grasp", 192], ["Phase 1: track moving objects", 124], ["Hardware and integration", 80], ["Testing and validation", 64], ["External dependencies", 52], ["Program management", 40], ["Final review", 36], ["Risks and decisions", 16]], barUnit: "hours"},
-        {title: "Terms", table: [["Term", "Definition"], ["Track", "To track means to follow a moving object and know its position."], ["Grasp", "To grasp means to pick up an object and hold it."], ["PoC", "A proof of concept is a small build that shows an idea can work."], ["RTU", "A rail transfer unit is a rail that moves the robot. It is also called the seventh axis."], ["End-of-arm tooling", "End-of-arm tooling is the part on the robot’s hand, such as a gripper."], ["Calibration", "Calibration makes the position measurements of the camera, conveyor and robot agree."], ["KPI", "A key performance indicator is a number that shows progress."], ["Leading and lagging", "Leading indicators give an early warning. Lagging indicators show the final result."], ["Review gate", "A review gate is a meeting that decides go, no-go or revise."], ["Person-hour", "A person-hour is one person working for one hour."]]},
-        {title: "Source files and references", files: [["Report", "The report presents the full plan in 12 pages.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Repository", "The repository contains the code and the project files.", "https://github.com/samaythakur/CynLr-EPM-PoC"], ["Asana export", "The export contains all tasks and subtasks.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "The workbook contains the hours by activity and all 21 KPIs.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
+        {title: "Terms", table: [["Term", "Definition"], ["Track", "To track means to follow a moving object and know its position."], ["Grasp", "To grasp means to pick up an object and hold it."], ["PoC", "A proof of concept is a small build that shows an idea can work."], ["RTU", "A rail transfer unit is a rail that moves the robot. It is also called the seventh axis."], ["End-of-arm tooling", "End-of-arm tooling is the part on the robot’s hand, such as a gripper."], ["Calibration", "Calibration makes the position measurements of the camera, conveyor and robot agree."], ["KPI", "A key performance indicator is a number that shows progress."], ["Leading and lagging", "Leading indicators give an early warning. Lagging indicators show the final result."], ["Review gate", "A review gate is a meeting that decides go, no‑go or revise."], ["Person-hour", "A person-hour is one person working for one hour."]]},
+        {title: "Source files and references", files: [["Report", "The report presents the full plan in 12 pages.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/Report.pdf"], ["Repository", "The repository contains the code and the project files.", "https://github.com/samaythakur/CynLr-EPM-PoC"], ["Asana export", "The export contains all tasks and subtasks.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Asana.xlsx"], ["Effort and KPI workbook", "The workbook contains the hours by activity and all 21 KPIs.", "https://github.com/samaythakur/CynLr-EPM-PoC/blob/main/CynLr_EPM_PoC_Resource_Effort.xlsx"]]}
       ],
       media: [
         ["media/cynlr_plan.jpg", "Phase 1 is shown in Asana, with the number of subtasks beside each activity."],
         ["media/cynlr_phase2.jpg", "Phase 2 adds the rail, the gripper and the pick-up tests."],
         ["media/cynlr_dependencies.png", "The external dependencies are recorded in the Asana plan."],
         ["media/cynlr_kpis.png", "The program management tasks include the definition of the KPIs."],
-        ["media/cynlr_dashboard.jpg", "The Asana dashboard shows all 138 tasks as incomplete, because this was a plan and not a program that was carried out."]
+        ["media/cynlr_dashboard.jpg", "The Asana dashboard shows all 138 tasks as incomplete, because this was a plan and not a program that was carried out."]
       ]
     },
     {
@@ -193,7 +193,7 @@ const SITE = {
       type: "Product and program",
       thumb: "media/product_space_loop_thumb.jpg", // smaller picture for the homepage card
       summary: "This product growth strategy turns one-time interview videos into weekly practice. It covers target users, prioritized bets, success metrics and experiments.",
-      result: "The 7-page proposal sets out 3 bets, 5 experiments and a 90-day plan.",
+      result: "The 7-page proposal sets out 3 bets, 5 experiments and a 90-day plan.",
       info: [["Made for", "Product Space, as a candidate proposal"], ["When", "October 2026"], ["Methods", "Jobs-to-be-Done, RICE, North Star metric, A/B test design"]],
       links: [["Proposal", GH + "Product-Space-Interview-Growth-Strategy/blob/main/Documentation.pdf"], ["GitHub", GH + "Product-Space-Interview-Growth-Strategy"]],
       facts: [["3", "bets, chosen because each can be tested in weeks"], ["5", "experiments with a ship or kill rule"], ["90", "days, from baseline to scale"]],
@@ -227,8 +227,8 @@ const SITE = {
           "Other measures follow the learner’s path. The proposal aims for at least 40% of viewers to watch most of an interview and 25% to start practicing. It also aims for an average rating of 4.3 out of 5. These values are first estimates to be tested, not results."],
         ["Experimental design",
           "Each feature would be released to one group and compared with a control group that does not receive it. Without a control group, an improvement could come from learners who were already motivated.",
-          "Each of the 5 experiments has a rule that is set before it begins. For example, the practice question would be kept only if 20% of viewers begin it and seven-day return improves. The shelf of interviews for each role would be kept only if interview opens rise by 20% within seven days.",
-          "The complete plan covers 90 days, in which the team measures, launches, and then expands the features that work.",
+          "Each of the 5 experiments has a rule that is set before it begins. For example, the practice question would be kept only if 20% of viewers begin it and seven-day return improves. The shelf of interviews for each role would be kept only if interview opens rise by 20% within seven days.",
+          "The complete plan covers 90 days, in which the team measures, launches, and then expands the features that work.",
           {show: ["media/product_space_metrics.jpg", "media/product_space_experiments.jpg", "media/product_space_plan.jpg"]}],
         ["Limitations",
           "The proposal was written without company data and without learner interviews. The causes and targets are therefore assumptions, and the first month of the plan is used to test them.",
@@ -255,7 +255,7 @@ const SITE = {
       type: "AI and data",
       summary: "This project uses an LSTM neural network to forecast the next day’s NIFTY 50 closing price from past prices. It was evaluated on both price error and direction.",
       result: "The model reached an average price error of 1.62% and a directional accuracy of 52% over 274 test days.",
-      info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit-learn, yfinance"]],
+      info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit‑learn, yfinance"]],
       links: [["GitHub", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"], ["Report", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf"]],
       facts: [["1.62%", "average price error (MAPE)"], ["52%", "of up or down moves called right"], ["274", "trading days in the test period"]],
       brief: [
@@ -274,12 +274,12 @@ const SITE = {
           "Prices come in order, and that order may contain a pattern. However, each day’s price is usually close to the previous one, so a small error is easy to obtain and proves little about the model. A useful model must do better than the assumption that tomorrow’s price equals today’s. This assumption is called the naive baseline."],
         ["Model selection",
           "The study uses a [long short-term memory (LSTM) network](https://doi.org/10.1162/neco.1997.9.8.1735), because this type of network reads data in order and can keep or forget earlier information. Only the closing price was used as input, which kept the first model simple.",
-          "The network has two LSTM layers. The first, with 128 units, reads the days in order, and the second, with 64 units, turns them into one summary. Two smaller layers then produce the predicted price. After each LSTM layer, 20% of the units are switched off at random during training, which helps to prevent the model from memorizing the data. In total, the network learns 118,081 values from 1,094 training examples."],
+          "The network has two LSTM layers. The first, with 128 units, reads the days in order, and the second, with 64 units, turns them into one summary. Two smaller layers then produce the predicted price. After each LSTM layer, 20% of the units are switched off at random during training, which helps to prevent the model from memorizing the data. In total, the network learns 118,081 values from 1,094 training examples."],
         ["Methodology",
-          "The dataset contains 1,477 trading days from January 2019 to December 2024. It was checked for missing values and duplicates, and none were found. Common indicators, such as 20-day and 50-day averages, were added to study the data, which left 1,428 days.",
+          "The dataset contains 1,477 trading days from January 2019 to December 2024. It was checked for missing values and duplicates, and none were found. Common indicators, such as 20-day and 50-day averages, were added to study the data, which left 1,428 days.",
           {show: ["media/image1.jpg"]},
-          "The closing prices were scaled to between 0 and 1. The model reads 60 days of closing prices and predicts the next day. Training could run for up to 50 rounds, and it stopped early when the result no longer improved.",
-          "The data was divided by date and not at random, because a random split would have let the model see the future. The model was trained on the earliest 80% of the data and tested on the most recent 274 days."],
+          "The closing prices were scaled to between 0 and 1. The model reads 60 days of closing prices and predicts the next day. Training could run for up to 50 rounds, and it stopped early when the result no longer improved.",
+          "The data was divided by date and not at random, because a random split would have let the model see the future. The model was trained on the earliest 80% of the data and tested on the most recent 274 days."],
         ["Results",
           "The mean absolute percentage error on the test period was 1.62%, or about 383 index points. The model predicted 52% of the upward or downward movements correctly, which is close to a coin toss.",
           {show: ["media/result.jpg"]},
@@ -311,14 +311,14 @@ const SITE = {
       subtitle: "Safe startup and shutdown sequence",
       type: "Automation",
       summary: "This PLC ladder logic program automates the startup of nine thermal power plant machines in a fixed, safe sequence. A single Stop control switches everything off.",
-      result: "The program completes the full startup sequence in about 40 seconds, using 19 rungs and 8 timers.",
+      result: "The program completes the full startup sequence in about 40 seconds, using 19 rungs and 8 timers.",
       info: [["Made for", "Course project, sixth semester"], ["When", "April – May 2026"], ["Team", "3 students"], ["Tools", "Allen-Bradley CompactLogix, Studio 5000, ladder logic"]],
       links: [["GitHub", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic"], ["Report", GH + "Automation-of-Thermal-Power-Plant-Using-PLC-Ladder-Logic/blob/main/Report/Report.pdf"]],
-      facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
+      facts: [["9", "machines, from draft fan to ash pump"], ["8", "timers of 5 seconds between stages"], ["19", "rungs of ladder logic"]],
       brief: [
         ["Problem", "Power plant machines must start in a strict order. Starting them by hand invites mistakes."],
         ["Contribution", "In a team of three, I planned the machine order, wrote the ladder logic, tested it and wrote the report."],
-        ["Outcome", "19 rungs of logic, with a 5-second wait between machines, documented in a report."],
+        ["Outcome", "19 rungs of logic, with a 5-second wait between machines, documented in a report."],
         ["Main limit", "It moves on after a set time, without checking sensors."]
       ],
       essay: [
@@ -335,7 +335,7 @@ const SITE = {
           {show: ["media/plc_sequence.png", "media/plc_ladder_1.png"]},
           "Every machine depends on the same control relay. When Stop is pressed, the relay switches off, all nine machines stop together, and the timers return to zero. The next start begins again from the first fan."],
         ["Results",
-          "The program has 19 rungs and 8 timers, and a complete startup takes about 40 seconds. It was developed as a course project and has not been connected to a physical plant.",
+          "The program has 19 rungs and 8 timers, and a complete startup takes about 40 seconds. It was developed as a course project and has not been connected to a physical plant.",
           {show: ["media/plc_video.mp4"]}],
         ["Limitations and future work",
           "The sequence is controlled by time and does not check the machines. If a machine fails to start, the program continues to the next one. If the wire to the Stop button breaks, the program would not detect the fault. After a power failure, everything stays off until Start is pressed again, which is the safe behavior.",
@@ -423,7 +423,7 @@ const SITE = {
       title: "Automatic Water Level Control System",
       subtitle: "Embedded sensing and pump control",
       type: "Hardware",
-      summary: "This Arduino-based control system measures the water level in a tank with a non-contact ultrasonic sensor. It operates the pump automatically at set limits.",
+      summary: "This Arduino-based control system measures the water level in a tank with a non‑contact ultrasonic sensor. It operates the pump automatically at set limits.",
       result: "The bench prototype responded correctly at both the full and empty limits.",
       info: [["Made for", "CPS & IoT internship, MSRIT"], ["When", "August 2024"], ["Team", "4 students"], ["Tools", "Arduino Uno, ultrasonic sensor, small pump, C/C++"]],
       links: [["GitHub", GH + "Automatic-Water-Level-Control-System"], ["Report", GH + "Automatic-Water-Level-Control-System/blob/main/Report/Report.pdf"]],
@@ -513,7 +513,7 @@ const SITE = {
 
   // [dates, title, place, note or list of points]
   experience: [
-    ["Aug 2024", "CPS & IoT Intern", "Intra-Institutional Internship, M.S. Ramaiah Institute of Technology", ["He worked in a team of four to design a system that measures the water level and controls the pump. It uses an Arduino Uno and a non-contact ultrasonic sensor.", "He wrote the control logic in C++, which switches the pump signal on and off at set limits to prevent overflow.", "He tested the system at the full and empty limits on a bench and wrote the project report."]]
+    ["Aug 2024", "CPS & IoT Intern", "Intra-Institutional Internship, M.S. Ramaiah Institute of Technology", ["He worked in a team of four to design a system that measures the water level and controls the pump. It uses an Arduino Uno and a non‑contact ultrasonic sensor.", "He wrote the control logic in C++, which switches the pump signal on and off at set limits to prevent overflow.", "He tested the system at the full and empty limits on a bench and wrote the project report."]]
   ],
   education: [
     ["Oct 2023 – May 2027", "B.E. in Electronics & Instrumentation Engineering", "M.S. Ramaiah Institute of Technology, Bengaluru", "His CGPA is 7.25 up to the 6th semester.\nHis SGPA was 7.95 in the 6th semester."],
@@ -534,7 +534,7 @@ const SITE = {
     ["Program Management", "Program planning, cross-functional planning, dependency and risk management, milestone and KPI tracking, resource planning, Asana, Excel", ["cynlr-program-plan"]],
     ["Product Management", "User segmentation, prioritization with RICE, North Star metric, success metrics, experiment design", ["product-space-growth"]],
     ["Artificial Intelligence", "Machine learning, computer vision, transfer learning, time-series prediction, model evaluation, Python, PyTorch, TensorFlow/Keras, OpenCV, ONNX", ["smartqc", "bread-quality-indicator", "nifty-50-prediction"]],
-    ["Data Analysis", "Data cleaning, exploratory analysis, visualization, Python, Pandas, NumPy, scikit-learn", ["nifty-50-prediction"]],
+    ["Data Analysis", "Data cleaning, exploratory analysis, visualization, Python, Pandas, NumPy, scikit‑learn", ["nifty-50-prediction"]],
     ["Automation and Embedded Systems", "PLC ladder logic, Studio 5000, sequence control, sensor integration, Arduino, ESP32‑CAM, C/C++", ["thermal-power-plant-plc", "bread-quality-indicator", "water-level-control"]]
   ],
   alsoFamiliar: "SQL, Tableau, Power BI, PowerPoint, Git and GitHub, NLP, large language models, generative and agentic AI, prompt engineering",

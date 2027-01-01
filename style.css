@@ -606,3 +606,11 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 }
 /* Tablets held upright: space between the two columns in About */
 @media(min-width:601px) and (max-width:800px){.lists .rec{column-gap:28px}}
+/* Every line is filled before the text moves down, so no gaps are left at the end of a line */
+:is(h1,h2,h3,h4,p,li,dd,dt,td,th,figcaption,span,b,strong,summary,a){text-wrap:wrap!important}
+/* Project boxes: the text starts exactly where the picture starts */
+#rest .card>:not(.pic){margin-inline:0}
+@media(max-width:800px){.tile .say,.tile:nth-child(even) .say{padding-inline:14px}.tile .say>p,.tile .res{max-width:none}}
+#rest .pic img[src*="bread-quality-indicator"]{object-fit:cover}
+/* Computers: the longest project name fits on one line, and the introduction uses more of the width */
+@media(min-width:901px){#case .head h1{font-size:min(40px,2.72vw)!important}#case .head .lead{max-width:96ch!important}}
