@@ -36,7 +36,7 @@ $('about').innerHTML=S.about.map(t=>`<p>${e(t)}</p>`).join('');
 // Compare view: every project in one table, built from the same facts as the pages
 const inf=(p,k)=>(p.info.find(x=>x[0]===k)||[])[1]||'';
 $('compare').innerHTML=`<summary>Compare all projects</summary><table role="table"><thead role="rowgroup"><tr role="row">${['Project','What it is','Result','Made for'].map(h=>`<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead><tbody role="rowgroup">${P.map(p=>`<tr role="row"><td role="cell">${link(p)}<span class="soft">${e(p.type)}</span></td><td role="cell">${e(p.summary)}</td><td role="cell"><b>${e(p.result)}</b></td><td role="cell" class="soft">${e([inf(p,'Made for'),inf(p,'When')].filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table>`;
-$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details>`;
+$('dir').innerHTML=`<details class="wide"><summary><h3>Projects</h3></summary><ul>${P.map(p=>`<li>${link(p)}</li>`).join('')}</ul></details><details><summary><h3>This website</h3></summary><ul>${[['Home','#home'],['Projects','#projects'],['About','#education'],['Skills','#skills']].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details>`;
 // The link lists at the bottom are open on a computer and closed on a phone until tapped
 const wide=matchMedia('(min-width:801px)'),lists=[...$('dir').children],fit=()=>lists.forEach(d=>{d.open=wide.matches;d.firstChild.tabIndex=wide.matches?-1:0});
 wide.addEventListener('change',fit);fit();$('dir').addEventListener('click',v=>{if(wide.matches&&v.target.closest('summary'))v.preventDefault()});
@@ -129,8 +129,12 @@ $('homepage').addEventListener('click',v=>{
  outside();homeY=scrollY;pop($('peek'));$('peek').scrollTop=0});
 $('peek').onclick=v=>{const a=v.target.closest('a[href^="#"]');if(a){v.preventDefault();quiet($('peek'));location.replace(a.hash);return}
  if(v.target===$('peek')||v.target.closest('[data-shut]'))$('peek').close()};
-const io=new IntersectionObserver(n=>n.forEach(x=>{if(!open&&x.isIntersecting)mark(x.target.id)}),{rootMargin:'-30% 0px -60%'});
+// The menu marks the section that is now about a third of the way down the screen, or Contact at the very end
+const spots=['projects','education','skills','contact'].map($);
+const here=()=>{if(open)return;const y=innerHeight*.4,end=scrollY+innerHeight>=document.documentElement.scrollHeight-4,s=end?spots[3]:spots.filter(x=>x.getBoundingClientRect().top<=y).pop();mark(s?s.id:'')};
+const io=new IntersectionObserver(here,{rootMargin:'-40% 0px -60%'});
 ['home','projects','education','skills','contact'].forEach(i=>io.observe($(i)));
+new IntersectionObserver(here,{threshold:[0,1]}).observe($('foot'));
 
 // Image viewer
 let cur=[],at=0;
