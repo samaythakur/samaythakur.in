@@ -588,3 +588,6 @@ b{font-weight:600}.top .me,.card b,.bars b{font-weight:600}
 @media(min-width:641px){.hero #photo{align-self:start;margin-top:8px}}
 @media(max-width:800px){#compare table,#compare :is(th,td,td a,td b,td .soft){font-size:15px}.end .dir summary h3{font-size:17px}}
 #skl span,#skl span a{line-height:1.5!important}
+/* Phone footer: an arrow that points down when closed and up when open */
+@media(max-width:800px){.dir summary::after,.dir details[open] summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border:solid #c7c7cc;border-width:0 2px 2px 0;translate:0 -70%;transform:rotate(45deg);transition:transform .2s}.dir details[open] summary::after{translate:0 -25%;transform:rotate(225deg)}}
+@media(prefers-reduced-motion:reduce){.dir summary::after{transition:none!important}}
