@@ -256,7 +256,7 @@ const SITE = {
       summary: "This project uses an LSTM neural network to forecast the next day’s NIFTY 50 closing price from past prices. It was evaluated on both price error and direction.",
       result: "The model reached an average price error of 1.62% and a directional accuracy of 52% over 274 test days.",
       info: [["Made for", "Course project, sixth semester"], ["When", "March – May 2026"], ["Team", "2 students"], ["Tools", "Python, TensorFlow/Keras, Pandas, NumPy, scikit-learn, yfinance"]],
-      links: [["GitHub", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"]],
+      links: [["GitHub", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python"], ["Report", GH + "Stock-Market-Price-Prediction-and-Analysis-Using-Python/blob/main/Report%20%26%20PPT/Report.pdf"]],
       facts: [["1.62%", "average price error (MAPE)"], ["52%", "of up or down moves called right"], ["274", "trading days in the test period"]],
       brief: [
         ["Problem", "Can a neural network use past prices to say something useful about tomorrow’s NIFTY 50 close?"],
@@ -364,7 +364,7 @@ const SITE = {
       summary: "This low-cost embedded system combines a gas sensor with a camera-based image model. It detects bread spoilage and raises an alert on a web page.",
       result: "The prototype works, and its image model reached about 93% accuracy in validation.",
       info: [["Made for", "Mini project, sixth semester"], ["When", "February – June 2026"], ["Team", "4 students"], ["Tools", "ESP32-CAM, MQ-135, Arduino IDE, Python, TensorFlow/Keras, MobileNetV2, Flask"]],
-      links: [["GitHub", GH + "AI-Based-Bread-Quality-Indicator-System"]],
+      links: [["GitHub", GH + "AI-Based-Bread-Quality-Indicator-System"], ["Report", GH + "AI-Based-Bread-Quality-Indicator-System/blob/main/Report%20%26%20PPT/Report.pdf"]],
       facts: [["2", "signals combined: gas and image"], ["5 s", "between image checks"], ["About 93%", "image accuracy in validation, read from the training graph"]],
       brief: [
         ["Problem", "A camera sees mold only once it is visible. A gas sensor can react to spoilage but cannot see it."],

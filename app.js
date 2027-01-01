@@ -66,7 +66,7 @@ const article=p=>{const own=p.sections.filter(s=>!s.under),
  <dl class="about">${p.info.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1]).replace(/scikit-learn/g,'<span class="keep">$&</span>')}</dd></div>`).join('')}</dl></div>`,parts[0][0]]};
 // A project page: the header with three numbers, then the explanation
 const page=p=>{open=p;const n=P[(P.indexOf(p)+1)%P.length],b=P[P.indexOf(p)-1],l=lead(p),[list,text,first]=article(p);
- $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title.split(':')[0])}</b><a class="btn main" href="${e(l[1])}">${e(l[0])}</a></div>
+ $('case').innerHTML=`<nav class="local" aria-label="This project"><div class="wrap"><b>${e(p.title)}</b><a class="btn main" href="${e(l[1])}">${e(l[0])}</a></div>
  <details class="now"><summary><span>1</span><strong>${e(first)}</strong></summary><ol>${list}</ol></details></nav>
  <header class="front"><div class="wrap"><p class="crumb"><a href="#projects">All projects</a></p>
  <div class="head"><h1 tabindex="-1">${e(p.title)}</h1><p class="lead">${e(p.summary)}</p><div class="row">${[l,...p.links.filter(x=>x!==l)].map((l,i)=>`<a class="btn${i?'':' main'}" href="${e(l[1])}">${e(l[0])}</a>`).join('')}</div></div><div class="numbers">${facts(p)}</div></div></header>
